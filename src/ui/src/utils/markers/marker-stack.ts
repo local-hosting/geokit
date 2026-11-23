@@ -38,6 +38,11 @@ import {
   sharedPointSelectionLiftLayerIds,
   trySetLayerFilter,
 } from './marker-shape';
+import {
+  applySharedPointFloatedVenueLayersAboveBasemap,
+  ensureSharedPointFloatingBadgeCircleDepth,
+  isSharedPointTerrainDraped,
+} from '../paint/shared-point/layer-ids';
 
 export type FloatingBadgeStack = {
   /** Soft circle ground glow — casts for every marker shape. */
@@ -188,6 +193,8 @@ export type EnsureFloatingBadgeMarkerStackOptions = {
   map: MapInstance;
   ids: SharedPointLayerIds;
   paint: ApplySharedPointPaintOptions;
+  /** Feature property for selection exclusion filters (e.g. `mapPromoteId`). */
+  promoteId?: string;
   setupCircleChrome: (
     map: MapInstance,
     ids: SharedPointLayerIds,
@@ -199,7 +206,7 @@ export type EnsureFloatingBadgeMarkerStackOptions = {
 export async function ensureFloatingBadgeMarkerStack(
   options: EnsureFloatingBadgeMarkerStackOptions
 ): Promise<void> {
-  const { map, ids, paint, setupCircleChrome } = options;
+  const { map, ids, paint, setupCircleChrome, promoteId = 'mapPromoteId' } = options;
   if (!paint.selectionGroundBadge) return;
 
   await setupCircleChrome(map, ids, paint);
@@ -223,8 +230,13 @@ export async function ensureFloatingBadgeMarkerStack(
     selectionIconTranslate: paint.selectedTranslate,
   });
   raiseSharedPointBadgeIconLayersOnTop(map, ids.pointLayerId);
-  syncFloatingBadgeStackFilters(map, ids);
+  syncFloatingBadgeStackFilters(map, ids, promoteId);
   applySharedPointRoundedRectChromePaint(map, ids.pointLayerId, paint);
+  ensureSharedPointFloatingBadgeCircleDepth(map, ids.pointLayerId);
+  applySharedPointFloatedVenueLayersAboveBasemap(map, { pointLayerId: ids.pointLayerId }, {
+    venueTopSlot: isSharedPointTerrainDraped(map),
+    circleEmissive: true,
+  });
 
   if (!map.setPaintProperty) return;
   for (const layerId of [

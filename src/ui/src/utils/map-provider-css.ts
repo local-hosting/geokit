@@ -38,13 +38,17 @@ export function isMapboxGlCssLoaded(): boolean {
   return false;
 }
 
+function mapboxGlCssReady(): boolean {
+  return isMapboxGlCssApplied() || isMapboxGlCssLoaded();
+}
+
 /** Poll until Mapbox's canary probe passes (Vite may resolve CSS before styles apply). */
 export function waitForMapboxGlCssApplied(timeoutMs = 3000): Promise<void> {
-  if (isMapboxGlCssApplied()) return Promise.resolve();
+  if (mapboxGlCssReady()) return Promise.resolve();
   const deadline = performance.now() + timeoutMs;
   return new Promise((resolve) => {
     const tick = () => {
-      if (isMapboxGlCssApplied() || performance.now() >= deadline) {
+      if (mapboxGlCssReady() || performance.now() >= deadline) {
         resolve();
         return;
       }
@@ -58,7 +62,7 @@ let mapboxCssImportPromise: Promise<void> | null = null;
 
 /** Import mapbox-gl.css and wait until Mapbox would accept layout CSS as loaded. */
 export async function ensureMapboxGlCss(): Promise<void> {
-  if (isMapboxGlCssApplied()) return;
+  if (mapboxGlCssReady()) return;
   if (!mapboxCssImportPromise) {
     mapboxCssImportPromise = (async () => {
       await import('mapbox-gl/dist/mapbox-gl.css');

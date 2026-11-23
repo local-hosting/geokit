@@ -6,10 +6,27 @@ import {
 } from '../../../src/utils/paint/shared-point/layer-ids';
 
 describe('moveSharedPointLayer (Mapbox Standard slots)', () => {
-  it('uses setSlot top instead of moveLayer when beforeId is omitted', () => {
+  it('uses moveLayer without top slot when terrain is off and beforeId is omitted', () => {
     const moveLayer = vi.fn();
     const setSlot = vi.fn();
     const map = {
+      getTerrain: () => null,
+      getLayer: vi.fn((id: string) =>
+        id === 'canvas-places-glow' ? { id, slot: 'middle' } : null,
+      ),
+      moveLayer,
+      setSlot,
+    };
+    moveSharedPointLayer(map as never, 'canvas-places-glow');
+    expect(setSlot).not.toHaveBeenCalled();
+    expect(moveLayer).toHaveBeenCalledWith('canvas-places-glow');
+  });
+
+  it('uses setSlot top when terrain drapes and beforeId is omitted', () => {
+    const moveLayer = vi.fn();
+    const setSlot = vi.fn();
+    const map = {
+      getTerrain: () => ({ source: 'dem' }),
       getLayer: vi.fn((id: string) =>
         id === 'canvas-places-glow' ? { id, slot: 'middle' } : null,
       ),
