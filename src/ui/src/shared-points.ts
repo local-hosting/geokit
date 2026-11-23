@@ -125,6 +125,8 @@ export {
   isSharedPoint3dSurfaceActive,
   revertSharedPointLayersFrom3dExtrusions,
   syncSharedPointLayersFor3dSurface,
+  ensureSharedPointFloatingBadgeCircleDepth,
+  SHARED_POINT_FLOATING_BADGE_CIRCLE_OCCLUSION_OPACITY,
   literalNumberFromPaintExpression,
   sharedPointRadiusPlusStrokeWidth,
   sharedPointFloatingBadgeOuterDiscRadius,

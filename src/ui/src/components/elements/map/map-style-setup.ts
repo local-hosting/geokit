@@ -577,6 +577,11 @@ export class MapStyleSetup extends MapConnectedInit {
     this._buildingsZoomHandler = createBuildingsZoomHandler({
       getAttribute: (n) => this.getAttribute(n),
       map: this.map,
+      afterBuildingsUpdate: () => {
+        this.dispatchEvent(
+          new CustomEvent('buildings-overlay-updated', { bubbles: true, composed: true })
+        );
+      },
     });
   }
 

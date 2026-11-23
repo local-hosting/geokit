@@ -14,6 +14,8 @@ describe('Mapbox GL CSS load detection (Vite injects style tags without href)', 
     expect(source).toMatch(/export function isMapboxGlCssApplied/);
     expect(source).toMatch(/export function isMapboxGlCssLoaded/);
     expect(source).toMatch(/waitForMapboxGlCssApplied/);
+    expect(source).toMatch(/mapboxGlCssReady/);
+    expect(source).toMatch(/isMapboxGlCssLoaded/);
     expect(source).toMatch(/mapboxgl-canary/);
     expect(source).toMatch(/ensureMapboxGlCss/);
     expect(source).toMatch(/mapbox-gl\/dist\/mapbox-gl\.css/);

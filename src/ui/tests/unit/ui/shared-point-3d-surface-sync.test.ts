@@ -1,8 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import {
+  ensureSharedPointFloatingBadgeCircleDepth,
   isSharedPoint3dSurfaceActive,
   revertSharedPointLayersFrom3dExtrusions,
+  SHARED_POINT_FLOATING_BADGE_CIRCLE_OCCLUSION_OPACITY,
   syncSharedPointLayersFor3dSurface,
 } from '../../../src/utils/paint/shared-point/layer-ids';
 
@@ -32,7 +34,29 @@ describe('shared point 3D surface sync', () => {
     ).toBe(false);
   });
 
-  it('revertSharedPointLayersFrom3dExtrusions clears emissive heal on flat map', () => {
+  it('ensureSharedPointFloatingBadgeCircleDepth pins viewport occlusion on badge stack', () => {
+    const layers = new Set([pointLayerId, `${pointLayerId}-glass`]);
+    const setPaintProperty = vi.fn();
+    const map = {
+      getLayer: (id: string) => (layers.has(id) ? { id, type: 'circle' } : null),
+      setPaintProperty,
+    };
+    ensureSharedPointFloatingBadgeCircleDepth(map as never, pointLayerId);
+    for (const id of [pointLayerId, `${pointLayerId}-glass`]) {
+      expect(setPaintProperty).toHaveBeenCalledWith(
+        id,
+        'circle-occlusion-opacity',
+        SHARED_POINT_FLOATING_BADGE_CIRCLE_OCCLUSION_OPACITY,
+      );
+    }
+    expect(setPaintProperty).not.toHaveBeenCalledWith(
+      glowLayerId,
+      'circle-occlusion-opacity',
+      expect.anything(),
+    );
+  });
+
+  it('revertSharedPointLayersFrom3dExtrusions keeps floated badge occlusion off on flat map', () => {
     const layers = new Set([glowLayerId, pointLayerId]);
     const setPaintProperty = vi.fn();
     const setLayoutProperty = vi.fn();
@@ -43,10 +67,43 @@ describe('shared point 3D surface sync', () => {
       setLayoutProperty,
       setSlot,
     };
-    revertSharedPointLayersFrom3dExtrusions(map as never, ids);
-    expect(setPaintProperty).toHaveBeenCalledWith(pointLayerId, 'circle-emissive-strength', 0);
-    expect(setPaintProperty).toHaveBeenCalledWith(pointLayerId, 'circle-occlusion-opacity', 1);
+    const removePaintProperty = vi.fn();
+    const mapWithRemove = { ...map, removePaintProperty };
+    revertSharedPointLayersFrom3dExtrusions(mapWithRemove as never, ids);
+    expect(setPaintProperty).toHaveBeenCalledWith(pointLayerId, 'circle-occlusion-opacity', 0);
+    expect(setPaintProperty).toHaveBeenCalledWith(glowLayerId, 'circle-occlusion-opacity', 1);
+    expect(setSlot).not.toHaveBeenCalled();
+    expect(setPaintProperty).not.toHaveBeenCalledWith(
+      pointLayerId,
+      'circle-emissive-strength',
+      expect.anything(),
+    );
+    expect(removePaintProperty).toHaveBeenCalledWith(
+      pointLayerId,
+      'circle-emissive-strength',
+    );
+  });
+
+  it('syncSharedPointLayersFor3dSurface keeps badges in basemap slot when only gk-3d-buildings are active', () => {
+    const layers = new Set([glowLayerId, pointLayerId]);
+    const setPaintProperty = vi.fn();
+    const setSlot = vi.fn();
+    const map = {
+      getTerrain: () => null,
+      getLayer: (id: string) => {
+        if (id === 'gk-3d-buildings') return { id };
+        return layers.has(id) ? { id, type: 'circle' } : null;
+      },
+      setPaintProperty,
+      setLayoutProperty: vi.fn(),
+      setSlot,
+    };
+    syncSharedPointLayersFor3dSurface(map as never, ids);
     expect(setSlot).toHaveBeenCalledWith(pointLayerId, null);
+    expect(setSlot).not.toHaveBeenCalledWith(pointLayerId, 'top');
+    expect(setPaintProperty).toHaveBeenCalledWith(pointLayerId, 'circle-emissive-strength', 1);
+    expect(setPaintProperty).toHaveBeenCalledWith(pointLayerId, 'circle-occlusion-opacity', 0);
+    expect(setPaintProperty).toHaveBeenCalledWith(glowLayerId, 'circle-occlusion-opacity', 1);
   });
 
   it('syncSharedPointLayersFor3dSurface reverts emissive on flat map and heals on terrain', () => {
@@ -64,7 +121,24 @@ describe('shared point 3D surface sync', () => {
       { ...baseMap, getTerrain: () => null, getLayer: baseMap.getLayer } as never,
       ids,
     );
-    expect(setPaintProperty).toHaveBeenCalledWith(pointLayerId, 'circle-emissive-strength', 0);
+    expect(setPaintProperty).toHaveBeenCalledWith(
+      pointLayerId,
+      'circle-emissive-strength',
+      1,
+    );
+    expect(setSlot).toHaveBeenCalledWith(pointLayerId, null);
+    expect(setSlot).not.toHaveBeenCalledWith(pointLayerId, 'top');
+    expect(setPaintProperty).toHaveBeenCalledWith(
+      pointLayerId,
+      'circle-occlusion-opacity',
+      SHARED_POINT_FLOATING_BADGE_CIRCLE_OCCLUSION_OPACITY,
+    );
+    expect(setPaintProperty).toHaveBeenCalledWith(glowLayerId, 'circle-occlusion-opacity', 1);
+    expect(setPaintProperty).not.toHaveBeenCalledWith(
+      pointLayerId,
+      'circle-emissive-strength',
+      0,
+    );
 
     setPaintProperty.mockClear();
     setSlot.mockClear();

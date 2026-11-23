@@ -475,7 +475,7 @@ export async function syncExistingSharedPointLayers(
     if (scaled.paint.glowBlur == null && resolvedGlowBlur != null) {
       applySharedPointGlowBlur(map, ids.glowLayerId, resolvedGlowBlur);
     }
-    await ensureFloatingBadgeChrome(map, ids, scaled.paint);
+    await ensureFloatingBadgeChrome(map, ids, scaled.paint, options.promoteId);
     await attachSharedPointHoverAfterMount(map, ids, {
       promoteId: options.promoteId,
       paint: scaled.paint,
@@ -706,7 +706,7 @@ export async function createSharedPointLayersFromPaint(
     applySharedPointLayerPaint
   );
 
-  await ensureFloatingBadgeChrome(map, ids, scaled.paint);
+  await ensureFloatingBadgeChrome(map, ids, scaled.paint, promoteId);
 
   // Layers may mount async (MapTiler helper) — re-attach after wait/heal so hits work.
   await attachSharedPointHoverAfterMount(map, ids, {
@@ -721,12 +721,14 @@ export async function createSharedPointLayersFromPaint(
 async function ensureFloatingBadgeChrome(
   map: MapInstance,
   ids: SharedPointLayerIds,
-  paint: ApplySharedPointPaintOptions
+  paint: ApplySharedPointPaintOptions,
+  promoteId?: string
 ): Promise<void> {
   await ensureFloatingBadgeMarkerStack({
     map,
     ids,
     paint,
+    promoteId,
     setupCircleChrome: async (mapInstance, layerIds, paintConfig) => {
       const styles = await getLayerStylesModule();
       if (

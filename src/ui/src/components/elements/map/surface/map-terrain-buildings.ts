@@ -5,13 +5,18 @@
 import { debug } from '../../../../utils/map-surface/logger';
 import { getProviderConfig } from '../../../../providers/registry';
 import type { MapInstance } from '../../../../providers/types';
-import { healOverlayLayerAbove3dTerrain } from '../../../../utils/paint/shared-point/layer-ids';
+import {
+  healOverlayLayerAbove3dTerrain,
+  isSharedPointTerrainDraped,
+} from '../../../../utils/paint/shared-point/layer-ids';
 
 export interface MapTerrainContext {
   getAttribute(name: string): string | null;
   map: MapInstance | null;
   /** Fired after each terrain enable/disable application (setTerrain). */
   afterTerrainUpdate?: () => void;
+  /** Fired after `gk-3d-buildings` is added or removed. */
+  afterBuildingsUpdate?: () => void;
 }
 
 const TERRAIN_SOURCE_ID = 'gk-terrain-dem';
@@ -69,7 +74,7 @@ export function ensureGeoJsonOverlaysAbove3dBuildings(map: MapInstance | null | 
     if (!m.getLayer(layer.id)) continue;
     try {
       healOverlayLayerAbove3dTerrain(m as never, layer.id, t);
-      if (!m.setSlot) {
+      if (!m.setSlot || !isSharedPointTerrainDraped(m as never)) {
         m.moveLayer(layer.id);
       }
     } catch {
@@ -451,6 +456,7 @@ export function createBuildingsZoomHandler(ctx: MapTerrainContext): (() => void)
               map.addLayer(layerSpec as any);
             }
             ensureGeoJsonOverlaysAbove3dBuildings(map);
+            ctx.afterBuildingsUpdate?.();
           } catch {
             // Layer add failed
           }
@@ -458,6 +464,7 @@ export function createBuildingsZoomHandler(ctx: MapTerrainContext): (() => void)
       } else if (!shouldShow && existingLayer) {
         try {
           map.removeLayer(BUILDINGS_LAYER_ID);
+          ctx.afterBuildingsUpdate?.();
         } catch {
           // ignore
         }

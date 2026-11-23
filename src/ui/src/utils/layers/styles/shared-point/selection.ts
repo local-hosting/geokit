@@ -48,7 +48,7 @@ import {
   SHARED_POINT_FLOATING_BADGE_SELECTED_COLOR_PROPERTY,
   SHARED_POINT_FLOATING_BADGE_KEY_COLOR_PROPERTY,
   syncSharedPointSelectedLayerFilter,
-  hideFloatingBadgeCircleSelectionLayers,
+  hideAllFloatingBadgeSelectionLayers,
   SHARED_POINT_FLOATING_BADGE_FALLBACK_COLOR,
 } from '../../../paint/shared-point-paint';
 import { syncBadgeChrome } from '../../../markers/badge';
@@ -477,7 +477,7 @@ export function setSharedPointSelection(
       });
       if (options?.selectionGroundBadge) {
         cancelSelectionBadgeAnimation(map, pointLayerId);
-        hideFloatingBadgeCircleSelectionLayers(map, pointLayerId);
+        hideAllFloatingBadgeSelectionLayers(map, pointLayerId);
         const tokens = resolveSharedPointFloatingBadgeTokens();
         setSelectionBadgeTranslate(
           map,

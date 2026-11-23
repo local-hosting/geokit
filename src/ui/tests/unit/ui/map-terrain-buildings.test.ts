@@ -360,6 +360,32 @@ describe('map-terrain-buildings', () => {
     expect(setPaintProperty).toHaveBeenCalledWith('mesh', 'line-occlusion-opacity', 0);
   });
 
+  it('ensureGeoJsonOverlaysAbove3dBuildings raises circles when only buildings are active', () => {
+    const moveLayer = vi.fn();
+    const setPaintProperty = vi.fn();
+    const setSlot = vi.fn();
+    const map = {
+      getLayer: vi.fn((id: string) => {
+        if (id === 'gk-3d-buildings') return { id };
+        return id === 'places-point' ? { id, type: 'circle' } : null;
+      }),
+      getTerrain: vi.fn(() => null),
+      getStyle: vi.fn(() => ({
+        sources: { places: { type: 'geojson' } },
+        layers: [{ id: 'places-point', type: 'circle', source: 'places' }],
+      })),
+      moveLayer,
+      setPaintProperty,
+      setSlot,
+    };
+    ensureGeoJsonOverlaysAbove3dBuildings(map as never);
+    expect(moveLayer).toHaveBeenCalledWith('places-point');
+    expect(setSlot).toHaveBeenCalledWith('places-point', null);
+    expect(setSlot).not.toHaveBeenCalledWith('places-point', 'top');
+    expect(setPaintProperty).toHaveBeenCalledWith('places-point', 'circle-emissive-strength', 1);
+    expect(setPaintProperty).toHaveBeenCalledWith('places-point', 'circle-occlusion-opacity', 0);
+  });
+
   it('ensureGeoJsonOverlaysAbove3dBuildings heals circles when only terrain is active', () => {
     const moveLayer = vi.fn();
     const setPaintProperty = vi.fn();
