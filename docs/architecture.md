@@ -1,6 +1,8 @@
 # Architecture
 
-Geokit uses **provider** in three layers. Each has its own registry — they are not interchangeable.
+Geokit uses **provider** in three meanings (HTTP plugin, map engine, env key). Each registry is separate — they are not interchangeable.
+
+Vendor code lives under [`src/providers/`](../src/providers/README.md) (`util` | `service` | `ui` per vendor).
 
 | Layer | Location | Role |
 |-------|----------|------|
@@ -29,7 +31,7 @@ Three **public scopes** in one npm package (`@local-hosting/geokit`). See [utils
 | **ui** | `src/ui/` | `components/{foundation,atoms,molecules,organisms}` + `core/` (facades, loaders, storage); no `_impl` in export map |
 | **service** | `src/service/` + `src/providers/*/service` | HTTP capabilities |
 
-Legacy paths `src/utils/geo/`, `src/utils/h3/`, etc. remain during migration.
+Import aliases `./core`, `./h3`, `./env`, `./crosswalk` point at `src/utils/*` slices.
 
 | Package (legacy import) | Path |
 |---------|------|
@@ -99,7 +101,7 @@ class HerePlacesProvider extends Service {
 export const herePlacesPlugin: GeokitServicePlugin = {
   name: 'here-places',
   capabilities: ['placeSearch'],
-  createProvider: () => new HerePlacesProvider(),
+  createService: () => new HerePlacesProvider(),
   chain: { placeSearch: 'append' },
 };
 
@@ -115,7 +117,7 @@ Thin lifecycle glue over Web Components — optional peer deps per framework:
 - `@local-hosting/geokit/ui/svelte`
 - `@local-hosting/geokit/ui/adapters/shared`
 
-Import vendor service classes from `src/providers/*` packages, not from `@local-hosting/geokit/service`.
+Import vendor service classes from `@local-hosting/geokit/<vendor>` (under `src/providers/<vendor>/service`), not from `@local-hosting/geokit/service`.
 
 ## Import tiers (tree-shaking)
 

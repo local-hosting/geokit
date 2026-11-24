@@ -26,6 +26,6 @@ Host basemap/proxy config is **utils-only**: `@local-hosting/geokit/utils/config
 
 ## Repo layout
 
-Sources live under `src/utils/` (geo, h3, env, crosswalk, formats). Map UI is `src/ui/`. HTTP capabilities are `src/service/` and `src/providers/*`.
+Sources: `src/utils/`, `src/ui/`, `src/service/`, and `src/providers/<vendor>/{util,service,ui}` — see [providers README](../src/providers/README.md).
 
 See [architecture.md](./architecture.md) for the full package map.

@@ -14,7 +14,7 @@ Layer overview (detail: cheat sheet below and [`geokit-swift/docs/module-map.md`
 | Contract | `src/utils/geo/src/contract/` | `GeoKitContract` |
 | UI | `src/ui/` | `GeoKitUI`, `GeoKitUIMapbox` |
 | Env | `src/utils/env/src/` | — |
-| Services | `src/service/`, `src/providers/*/` | — |
+| Services | `src/service/`, `src/providers/*/service` | — |
 
 ## Fixture contract
 

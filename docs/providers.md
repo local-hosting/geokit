@@ -1,6 +1,6 @@
 # UI providers (map backends)
 
-Map rendering only. HTTP geocoding, isochrones, and place search use `@local-hosting/geokit/service` and `src/providers/*` — see [architecture.md](architecture.md).
+Map rendering only. HTTP geocoding, isochrones, and place search use `@local-hosting/geokit/service` and `src/providers/*/service` — see [architecture.md](architecture.md) and [src/providers/README.md](../src/providers/README.md).
 
 Swift mirror: [`geokit-swift/docs/providers.md`](../../geokit-swift/docs/providers.md).
 

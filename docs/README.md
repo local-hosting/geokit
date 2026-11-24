@@ -1,22 +1,22 @@
 # Geokit docs
 
+**Start here:** [architecture.md](architecture.md) — `src/` layout (`utils` | `service` | `ui` | `providers`), install subpaths, bootstrap.
+
+## Guides
+
 | Doc | Contents |
 |-----|----------|
-| [architecture.md](architecture.md) | Three-layer model, package graph, import tiers |
-| [providers.md](providers.md) | Map UI backends (MapTiler / Mapbox) |
-| [events.md](events.md) | `gk-*` custom events |
-| [parity.md](parity.md) | TypeScript ↔ Swift layout and fixture parity |
-| [offline.md](offline.md) | Offline map contract (`@local-hosting/geokit/core/contract`, `@local-hosting/geokit/ui/storage`) |
+| [architecture.md](architecture.md) | Package graph, capability routers, import tiers |
+| [utils-package.md](utils-package.md) | `@local-hosting/geokit/utils` and legacy `core`/`h3`/`env` aliases |
+| [ui-architecture.md](ui-architecture.md) | Atomic UI layers, facades, map engines |
+| [providers.md](providers.md) | Map backends (MapTiler / Mapbox / Protomaps) vs HTTP plugins |
+| [EVENTS.md](EVENTS.md) | `gk-*` custom events |
+| [offline.md](offline.md) | Offline map contract |
+| [parity.md](parity.md) | TypeScript ↔ Swift fixtures |
 
-## Package READMEs
+## In-repo references
 
-| Package | README |
-|---------|--------|
-| `@local-hosting/geokit/core` | [core-package.md](core-package.md) — geo utilities |
-| `@local-hosting/geokit/ui` | Map Web Components (see architecture + events) |
-| `@local-hosting/geokit/env` | `src/utils/env/` — service keys and map credentials |
-| `@local-hosting/geokit/h3` | `src/utils/h3/` — H3 geometry (`h3-js` peer) |
-| `@local-hosting/geokit/service` | `src/service/` — registry and routing |
-| `@local-hosting/geokit/crosswalk` | `src/utils/crosswalk/` — ZIP / DMA / H3 identity (`@local-hosting/geokit/crosswalk/us`, etc.) |
-
-Start with [architecture.md](architecture.md) for the three-layer model (services, plugins, UI providers).
+| Topic | Path |
+|-------|------|
+| Vendor plugins (`util` / `service` / `ui`) | [src/providers/README.md](../src/providers/README.md) |
+| UI `gk-*` layer catalog | [src/ui/core/gk-tag-layers.json](../src/ui/core/gk-tag-layers.json) |

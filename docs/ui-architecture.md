@@ -7,33 +7,42 @@ Layer model for `src/ui/`. Only **`gk-*` tags** are catalog atoms/molecules/orga
 | Slice | Folder | Role |
 |-------|--------|------|
 | **tokens** | `tokens/` | Semantic theme: `--gk-popup-*`, `--gk-marker-color`, map chrome |
-| **ions** | `tokens/ions/` | CSS primitives reused by tokens (shadow levels, radii) — **no component names** |
-| **foundation** | `components/foundation/` | `BaseElement`, `MapChildElement`, `BaseControl` — **not in catalog** |
+| **ions** | `tokens/ions/` | CSS primitives reused by tokens (shadow levels, radii) |
+| **foundation** | `components/foundation/` | `BaseElement`, `MapChildElement`, `BaseControl` — not in catalog |
 | **atoms** | `components/atoms/` | On-map units: `gk-marker` (`gk-point` alias), `gk-h3`, `gk-isochrone`, … |
 | **molecules** | `components/molecules/` | Control bar: all `gk-control-*` |
 | **organisms** | `components/organisms/` | Hosts: `gk-map`, `gk-layer`, `gk-popup`, … |
-| **core** | `core/` | Facades, shared-points, storage, geojson-loader, view scope, elements-lite |
+| **core** | `core/` | Facades, shared-points, storage, geojson-loader, view scope, `elements-lite` |
 
-**Marker vs geo:** `gk-marker` is the canonical tag; `gk-point` registers the same class (legacy).
+**Marker vs geo:** `gk-marker` is canonical; `gk-point` is a legacy alias tag.
 
-**Engines vs frameworks** (not atomic layers):
+## Engines, adapters, bootstrap
 
-| Folder | Role |
-|--------|------|
-| `src/providers/<vendor>/ui/` | Map **engines** (MapTiler, Mapbox, Protomaps); `src/ui/providers/` = thin re-exports |
-| `adapters/` | Vue / React / Svelte glue |
-| `dev/` | Bootstrap (`@local-hosting/geokit/ui/bootstrap/*`) |
+| Area | Path | Role |
+|------|------|------|
+| Map engines | `src/providers/<vendor>/ui/` | MapTiler, Mapbox GL, Protomaps |
+| UI shims | `src/ui/providers/` | Re-exports only — no new vendor logic |
+| Framework glue | `src/ui/adapters/` | Vue / React / Svelte |
+| Bootstrap | `src/ui/dev/` | `ensureMapReady` → `@local-hosting/geokit/ui/bootstrap/*` |
 
-**Host / basemap config (not UI):** `@local-hosting/geokit/utils/config/*`.
+Host basemap/proxy config: `@local-hosting/geokit/utils/config/*` (not UI).
 
-**CI metadata:** `core/gk-tag-layers.json` (tag → layer). Not imported at runtime.
+**CI:** `core/gk-tag-layers.json` (tag → layer). **Imports:** `scripts/check-gk-atomic-imports.mjs` on `components/{atoms,molecules,organisms}`.
 
-Implementation detail stays under `organisms/*/_impl` or in package **utils** when not UI.
+## Folder migration (`refactor/atomic`)
 
-Import boundaries: `scripts/check-gk-atomic-imports.mjs` on `components/{atoms,molecules,organisms}`.
+`src/ui/src/` is flattened; custom element tag names are unchanged.
 
-Folder move notes: [ui/MIGRATION.md](ui/MIGRATION.md).
+| Before (conceptual) | After |
+|---------------------|--------|
+| `components/elements/map/` | `components/organisms/map/` |
+| `components/controls/` | `components/molecules/controls/` |
+| `components/elements/point/` | `components/atoms/point/` |
+| `src/ui/src/providers/` | `src/providers/<vendor>/ui/` + `src/ui/providers/` shims |
+| `src/bootstrap/` | `src/ui/dev/` |
 
-## Exports (target)
+Prefer npm keys (`@local-hosting/geokit/ui/…` facades) over deep relative imports into geokit source.
 
-`@local-hosting/geokit/ui/theme.css` · `ui/ions/*` · allowlisted `ui/*` facades · `ui/{vue,react,svelte}` · `ui/bootstrap/*`.
+## Exports
+
+`@local-hosting/geokit/ui/theme.css` · `ui/*` facades (`map-utils`, `shared-points`, …) · `ui/{vue,react,svelte}` · `ui/bootstrap/*`.

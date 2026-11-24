@@ -35,4 +35,4 @@ yarn typecheck
 yarn demo           # interactive map demos (demo/)
 ```
 
-Package API reference: [docs/core-package.md](docs/core-package.md).
+Utils and export map: [docs/utils-package.md](docs/utils-package.md).
