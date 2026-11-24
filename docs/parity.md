@@ -8,20 +8,20 @@ Layer overview (detail: cheat sheet below and [`geokit-swift/docs/module-map.md`
 
 | Layer | TypeScript | Swift |
 |-------|------------|-------|
-| Core utils | `src/core/src/utils/*` | `GeoKitCore` |
-| H3 | `src/h3/src/` | `GeoKitCore` H3 subset |
-| Turf | `src/core/src/utils/turf/` | `GeoKitCore/Utils/*` |
-| Contract | `src/core/src/contract/` | `GeoKitContract` |
-| UI | `src/ui/src/` | `GeoKitUI`, `GeoKitUIMapbox` |
-| Env | `src/env/src/` | — |
+| Core utils | `src/utils/geo/src/utils/*` | `GeoKitCore` |
+| H3 | `src/utils/h3/src/` | `GeoKitCore` H3 subset |
+| Turf | `src/utils/geo/src/utils/turf/` | `GeoKitCore/Utils/*` |
+| Contract | `src/utils/geo/src/contract/` | `GeoKitContract` |
+| UI | `src/ui/` | `GeoKitUI`, `GeoKitUIMapbox` |
+| Env | `src/utils/env/src/` | — |
 | Services | `src/service/`, `src/providers/*/` | — |
 
 ## Fixture contract
 
 - **File:** `geokit-swift/Tests/GeoKitCoreTests/Fixtures/parity-fixtures.json`
-- **Full verify:** `bash geokit/src/core/scripts/verify-parity.sh` from repo root, or `yarn verify:parity` from `geokit/`
-- **Export only:** `yarn link-self` in `geokit/`, then `yarn build:h3 && yarn build:core:bundle`, then `node geokit/src/core/scripts/export-parity-fixtures.mjs` → fixture path above
-- **Drift check:** `yarn link-self` (if needed), then `node geokit/src/core/scripts/check-parity-fixtures.mjs` from `geokit/src/core/` (after core dist exists)
+- **Full verify:** `bash geokit/src/utils/geo/scripts/verify-parity.sh` from repo root, or `yarn verify:parity` from `geokit/`
+- **Export only:** `yarn link-self` in `geokit/`, then `yarn build:h3 && yarn build:core:bundle`, then `node geokit/src/utils/geo/scripts/export-parity-fixtures.mjs` → fixture path above
+- **Drift check:** `yarn link-self` (if needed), then `node geokit/src/utils/geo/scripts/check-parity-fixtures.mjs` from `geokit/src/utils/geo/` (after core dist exists)
 
 ## API cheat sheet (cross-platform)
 

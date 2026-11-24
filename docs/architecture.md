@@ -4,9 +4,9 @@ Geokit uses **provider** in three layers. Each has its own registry — they are
 
 | Layer | Location | Role |
 |-------|----------|------|
-| **Service** | `@local-hosting/geokit/service` + `src/providers/*` | HTTP: place search, geocoding, isochrones, directions |
-| **Plugin** | `GeokitServicePlugin` in each `src/providers/*` package | npm install boundary + `registerGeokitPlugin()` |
-| **UI provider** | `@local-hosting/geokit/ui` (`src/providers/`) | Map rendering (MapTiler SDK, Mapbox GL JS) |
+| **Service** | `@local-hosting/geokit/service` + `src/providers/*/service` | HTTP: place search, geocoding, isochrones, directions |
+| **Plugin** | `GeokitServicePlugin` in each `src/providers/*/service` package | npm install boundary + `registerGeokitPlugin()` |
+| **Map engine (ui)** | `src/providers/<vendor>/ui` + `_shared/ui/registry` | Map rendering (MapTiler SDK, Mapbox GL JS) |
 
 ```text
 @local-hosting/geokit/foursquare          ← service package
@@ -21,14 +21,22 @@ Say **service**, **plugin**, or **UI provider** — not bare "provider".
 
 ## Monorepo layout
 
-| Package | Path |
+Three **public scopes** in one npm package (`@local-hosting/geokit`). See [utils-package.md](./utils-package.md).
+
+| Scope | Path | Role |
+|-------|------|------|
+| **utils** | `src/utils/` (`geo`, `h3`, `env`, `crosswalk`, `formats`) | Geo, H3, env, host config — no map CEs |
+| **ui** | `src/ui/` | `components/{foundation,atoms,molecules,organisms}` + `core/` (facades, loaders, storage); no `_impl` in export map |
+| **service** | `src/service/` + `src/providers/*/service` | HTTP capabilities |
+
+Legacy paths `src/utils/geo/`, `src/utils/h3/`, etc. remain during migration.
+
+| Package (legacy import) | Path |
 |---------|------|
-| `@local-hosting/geokit/env` | `src/env/` |
-| `@local-hosting/geokit/h3` | `src/h3/` |
-| `@local-hosting/geokit/core` | `src/core/` |
-| `@local-hosting/geokit/ui` | `src/ui/` |
-| `@local-hosting/geokit/service` | `src/service/` |
-| `@local-hosting/geokit/crosswalk` | `src/crosswalk/` |
+| `@local-hosting/geokit/env` | `src/utils/env/` → `utils/env` |
+| `@local-hosting/geokit/h3` | `src/utils/h3/` → `utils/h3` |
+| `@local-hosting/geokit/core` | `src/utils/geo/` → `utils/geo` |
+| `@local-hosting/geokit/crosswalk` | `src/utils/crosswalk/` → `utils/crosswalk` |
 | `@local-hosting/geokit/foursquare`, `@local-hosting/geokit/google`, `@local-hosting/geokit/mapbox`, `@local-hosting/geokit/maptiler`, `@local-hosting/geokit/here`, `@local-hosting/geokit/osm`, `@local-hosting/geokit/esri` | `src/providers/*/` |
 
 ## Install
@@ -37,7 +45,7 @@ npm ships **one** dependency: `@local-hosting/geokit` (all dist slices in the ta
 
 | Need | Import subpath |
 |------|----------------|
-| Geo utils only | `@local-hosting/geokit/core` |
+| Geo utils only | `@local-hosting/geokit/utils` (legacy `…/core`, `…/h3`, …) |
 | Map UI | `@local-hosting/geokit/ui` |
 | Place search / geocoding / isochrones | `@local-hosting/geokit/service` |
 | Vendor APIs | `@local-hosting/geokit/foursquare`, `/mapbox`, `/maptiler`, … (see layout table above) |

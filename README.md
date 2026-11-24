@@ -6,12 +6,12 @@
 
 | Package | Path | Description |
 |---------|------|-------------|
-| `@local-hosting/geokit/env` | `src/env/` | Service keys and map credential bootstrap |
-| `@local-hosting/geokit/h3` | `src/h3/` | H3 hex grid geometry (peer: `h3-js`) |
-| `@local-hosting/geokit/core` | `src/core/` | Core geo utilities (slim; no map UI) |
+| `@local-hosting/geokit/env` | `src/utils/env/` | Service keys and map credential bootstrap |
+| `@local-hosting/geokit/h3` | `src/utils/h3/` | H3 hex grid geometry (peer: `h3-js`) |
+| `@local-hosting/geokit/core` | `src/utils/geo/` | Core geo utilities (slim; no map UI) |
 | `@local-hosting/geokit/ui` | `src/ui/` | Map Web Components, storage, adapters |
 | `@local-hosting/geokit/service` | `src/service/` | API registry, composite routing, plugin hooks |
-| `@local-hosting/geokit/crosswalk` | `src/crosswalk/` | Geo identity crosswalk (H3, ZIP, DMA, …) |
+| `@local-hosting/geokit/crosswalk` | `src/utils/crosswalk/` | Geo identity crosswalk (H3, ZIP, DMA, …) |
 | `@local-hosting/geokit/foursquare` | `src/providers/foursquare/` | Foursquare Places search |
 | `@local-hosting/geokit/google` | `src/providers/google/` | Google Places search |
 | `@local-hosting/geokit/mapbox` | `src/providers/mapbox/` | Mapbox geocoding, isochrone, directions |

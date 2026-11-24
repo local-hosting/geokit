@@ -1,6 +1,6 @@
-# @local-hosting/geokit/core
+# @local-hosting/geokit/core (legacy)
 
-Slim geospatial utilities for browser and Node.js. Map UI lives in `@local-hosting/geokit/ui`; H3 geometry in `@local-hosting/geokit/h3`; env keys in `@local-hosting/geokit/env`. See [docs/architecture.md](../../docs/architecture.md) for package layout and import tiers.
+Prefer **`@local-hosting/geokit/utils`** for new code — same geo toolkit as the former `core` slice. Map UI: `@local-hosting/geokit/ui`; H3/env/crosswalk: `…/utils/h3`, `…/utils/env`, … See [utils-package.md](./utils-package.md) and [architecture.md](./architecture.md).
 
 A functional, curried geospatial utility toolkit for browser and Node.js.
 

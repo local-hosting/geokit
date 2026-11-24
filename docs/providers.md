@@ -11,7 +11,7 @@ Swift mirror: [`geokit-swift/docs/providers.md`](../../geokit-swift/docs/provide
 | Primary GL backend | MapTiler (`@maptiler/sdk`) | Mapbox (`MapboxMaps`) |
 | Alternate backend | Mapbox GL JS, Protomaps (`maplibre-gl`) | Apple MapKit |
 | Static snapshot ids | `maptiler` \| `mapbox` | `mapbox` \| `apple` |
-| Registry | `configure()`, `src/ui/src/providers/registry.ts` | `GeoKitMapProviderRegistry` |
+| Registry | `configure()`, `src/providers/_shared/ui/registry.ts` | `GeoKitMapProviderRegistry` |
 | Env default | `GEOKIT_MAP_PROVIDER`, `MAP_PROVIDER` (`@local-hosting/geokit/env`) | same + `Info.plist` |
 | Per-map override | `<gk-map provider="…">` | `MapContentRequest.mapProviderId` |
 
@@ -38,11 +38,11 @@ Env: `GEOKIT_MAP_PROVIDER=protomaps` and `PROTOMAPS_KEY` (alias `GEOKIT_PROTOMAP
 
 | Backend | TypeScript path | Swift |
 |---------|-----------------|-------|
-| MapTiler | `src/ui/src/providers/maptiler-provider.ts` | — |
-| Mapbox GL | `src/ui/src/providers/mapbox-provider.ts` | `GeoKitUIMapbox/` |
-| Protomaps | `src/ui/src/providers/protomaps-provider.ts` | — |
+| MapTiler | `src/providers/maptiler/ui/maptiler-provider.ts` | — |
+| Mapbox GL | `src/providers/mapbox/ui/mapbox-provider.ts` | `GeoKitUIMapbox/` |
+| Protomaps | `src/providers/protomaps/ui/protomaps-provider.ts` | — |
 | Apple Maps | — | `GeoKitUI/Providers/Apple/` |
-| Bootstrap | `ensureMapReady` (`@local-hosting/geokit/ui/bootstrap/ensure-map-ready`) | `GeoKitMapBootstrap.prepare()` |
+| Dev (`dev/`, export `ui/bootstrap/*`) | `ensureMapReady` (`@local-hosting/geokit/ui/bootstrap/ensure-map-ready`) | `GeoKitMapBootstrap.prepare()` |
 
 ## Choropleth fills
 
