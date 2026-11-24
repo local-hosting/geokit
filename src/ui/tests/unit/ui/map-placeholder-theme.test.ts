@@ -6,14 +6,14 @@ import { describe, expect, it } from 'vitest'
 import {
   createPlaceholderContent,
   MAP_PLACEHOLDER_STYLE,
-} from '../../../src/components/elements/map/style/map-placeholder'
+} from '../../../components/organisms/map/style/map-placeholder'
 
-const uiSrc = join(dirname(fileURLToPath(import.meta.url)), '../../../src')
+const uiSrc = join(dirname(fileURLToPath(import.meta.url)), '../../..')
 const connectedInit = readFileSync(
-  join(uiSrc, 'components/elements/map/map-connected-init.ts'),
+  join(uiSrc, 'components/organisms/map/map-connected-init.ts'),
   'utf8',
 )
-const styleSetup = readFileSync(join(uiSrc, 'components/elements/map/map-style-setup.ts'), 'utf8')
+const styleSetup = readFileSync(join(uiSrc, 'components/organisms/map/map-style-setup.ts'), 'utf8')
 
 describe('gk-map placeholder theme (no dark FOUC)', () => {
   it('inline placeholder fallbacks match theme.css light defaults', () => {

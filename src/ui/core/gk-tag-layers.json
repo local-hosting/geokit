@@ -1,0 +1,31 @@
+{
+  "layerLabels": {
+    "atom": "Atoms",
+    "molecule": "Molecules",
+    "organism": "Organisms"
+  },
+  "tagAliases": {
+    "gk-point": "gk-marker"
+  },
+  "tags": {
+    "gk-control-actions": "molecule",
+    "gk-control-buildings": "molecule",
+    "gk-control-fullscreen": "molecule",
+    "gk-control-geolocate": "molecule",
+    "gk-control-layer-toggles": "molecule",
+    "gk-control-navigation": "molecule",
+    "gk-control-saved-scope": "molecule",
+    "gk-control-scale": "molecule",
+    "gk-control-terrain": "molecule",
+    "gk-h3": "atom",
+    "gk-isochrone": "atom",
+    "gk-layer": "organism",
+    "gk-map": "organism",
+    "gk-map-collection": "organism",
+    "gk-marker": "atom",
+    "gk-point-layer": "organism",
+    "gk-polygon": "atom",
+    "gk-polyline": "atom",
+    "gk-popup": "organism"
+  }
+}

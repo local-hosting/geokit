@@ -11,30 +11,41 @@ const layerStylesMock = vi.hoisted(() => ({
 
 const { createSharedPointLayers } = layerStylesMock;
 
-vi.mock('../../../src/utils/map-utils', () => ({
-  updateSourceData: vi.fn(() => true),
-}));
+vi.mock('../../../components/organisms/map/_impl/map-surface/map-utils', async (importOriginal) => {
+  const actual = await importOriginal<
+    typeof import('../../../components/organisms/map/_impl/map-surface/map-utils')
+  >();
+  return {
+    ...actual,
+    updateSourceData: vi.fn((map, sourceId, data) => {
+      const source = map?.getSource?.(sourceId) as { setData?: (d: unknown) => void } | undefined;
+      if (!source || typeof source.setData !== 'function') return false;
+      source.setData(data);
+      return true;
+    }),
+  };
+});
 
-vi.mock('../../../src/utils/shared-point-heal.js', () => ({
+vi.mock('../../../components/organisms/layer/_impl/shared-points/shared-point-heal', () => ({
   ensureSharedPointLayerSetHealed: vi.fn(async () => true),
   isSharedPointLayerSetFullyComplete: vi.fn(() => true),
 }));
 
-vi.mock('../../../src/utils/layers/styles/index.js', () => layerStylesMock);
-vi.mock('../../../src/utils/layer-styles', () => layerStylesMock);
-vi.mock('../../../src/utils/layer-styles.js', () => layerStylesMock);
+vi.mock('../../../components/organisms/layer/_impl/layers/styles/index.js', () => layerStylesMock);
+vi.mock('../../../components/organisms/layer/_impl/layers/styles/index', () => layerStylesMock);
+vi.mock('../../../components/organisms/layer/_impl/layers/styles/index', () => layerStylesMock);
 
 import {
   buildSharedPointFeatureStateHoverPaint,
   applySharedPointLayerPaint,
-} from '../../../src/utils/shared-point-paint';
+} from '../../../components/organisms/layer/_impl/paint/shared-point-paint';
 import {
   createSharedPointLayersFromPaint,
   preloadSharedPointLayerStyles,
   syncExistingSharedPointLayers,
   isSharedPointLayerSetComplete,
-} from '../../../src/utils/shared-point-sync';
-import type { ApplySharedPointPaintOptions } from '../../../src/utils/shared-point-paint';
+} from '../../../components/organisms/layer/_impl/shared-points/shared-point-sync';
+import type { ApplySharedPointPaintOptions } from '../../../components/organisms/layer/_impl/paint/shared-point-paint';
 
 describe('preloadSharedPointLayerStyles', () => {
   it('is safe to call multiple times', () => {
@@ -186,7 +197,7 @@ describe('applySharedPointLayerPaint', () => {
 describe('createSharedPointLayersFromPaint', () => {
   it('pushes forceFallbackKey-annotated GeoJSON after mount so unhovered pins match the key hue', async () => {
     const { sharedPointFloatingBadgeRestingColor } = await import(
-      '../../../src/utils/paint/shared-point-paint'
+      '../../../components/organisms/layer/_impl/paint/shared-point-paint'
     );
     const setData = vi.fn();
     const map = {
@@ -333,7 +344,9 @@ describe('syncExistingSharedPointLayers', () => {
     const setPaintProperty = vi.fn();
     const map = {
       getSource: vi.fn(() => ({})),
-      getLayer: vi.fn(() => ({})),
+      getLayer: vi.fn((id: string) =>
+        id.includes('badge') || id.includes('shadow') || id.includes('stroke') ? null : {}
+      ),
       setPaintProperty,
     };
 
@@ -374,7 +387,7 @@ describe('syncExistingSharedPointLayers', () => {
 
   it('forceFallbackKey annotates every feature before setData so pins share one key hue', async () => {
     const { sharedPointFloatingBadgeRestingColor } = await import(
-      '../../../src/utils/paint/shared-point-paint'
+      '../../../components/organisms/layer/_impl/paint/shared-point-paint'
     );
     const setData = vi.fn();
     const map = {

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { setupSelectionGroundBadgeLayers } from '../../../src/utils/layers/styles/shared-point-layers';
+import { setupSelectionGroundBadgeLayers } from '../../../components/organisms/layer/_impl/layers/styles/shared-point-layers';
 import {
   SHARED_POINT_FLOATING_BADGE_RADIUS_EXPRESSION,
   SHARED_POINT_FLOATING_BADGE_SHADOW_TRANSLATE,
@@ -9,7 +9,7 @@ import {
   sharedPointFloatingBadgeOuterStrokeWidthExpression,
   sharedPointFloatingBadgePaintExpressions,
   sharedPointFloatingBadgeRingWidthExpression,
-} from '../../../src/utils/shared-point-paint';
+} from '../../../components/organisms/layer/_impl/paint/shared-point-paint';
 
 const outerDisc = sharedPointFloatingBadgeOuterDiscRadius(
   SHARED_POINT_FLOATING_BADGE_RADIUS_EXPRESSION,

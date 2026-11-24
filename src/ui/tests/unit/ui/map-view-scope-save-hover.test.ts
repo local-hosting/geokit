@@ -1,7 +1,7 @@
 /** @vitest-environment happy-dom */
 import { describe, expect, it, vi } from 'vitest';
 
-import { bindMapViewScopeSaveHover } from '../../../src/map-view-scope/bind-map-view-scope-save-hover';
+import { bindMapViewScopeSaveHover } from '../../../core/map-view-scope/bind-map-view-scope-save-hover';
 
 describe('bindMapViewScopeSaveHover', () => {
   it('toggles hover when the save action control is entered and left', () => {

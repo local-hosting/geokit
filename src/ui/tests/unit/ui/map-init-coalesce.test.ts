@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import * as mapFreeze from '../../../src/components/elements/map/lifecycle/map-freeze';
-import '../../../src/components/elements/map/map';
+import * as mapFreeze from '../../../components/organisms/map/lifecycle/map-freeze';
+import '../../../components/organisms/map/map';
 
 type InitMapElement = HTMLElement & {
   initializeMap: () => Promise<void>;

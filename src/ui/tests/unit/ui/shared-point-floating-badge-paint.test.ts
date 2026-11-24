@@ -52,7 +52,7 @@ import {
   sharedPointFloatingBadgeTranslateAtZoom,
   sharedPointFloatingBadgeTranslateExpression,
   sharedPointGlassLayerId,
-} from '../../../src/utils/shared-point-paint';
+} from '../../../components/organisms/layer/_impl/paint/shared-point-paint';
 
 /** Mapbox GL: `zoom` may only feed a top-level `step` / `interpolate` for circle-radius. */
 function nestedZoomInCircleRadius(expr: unknown, top = true): boolean {

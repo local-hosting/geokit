@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createMarker, type MarkerPreset } from '../../../src/utils/markers/factory';
-import { SHARED_POINT_MARKER_SHAPE_PROPERTY } from '../../../src/utils/markers/marker-shape';
+import { createMarker, type MarkerPreset } from '../../../components/organisms/layer/_impl/markers/factory';
+import { SHARED_POINT_MARKER_SHAPE_PROPERTY } from '../../../components/organisms/layer/_impl/markers/marker-shape';
 
 type DemoIds = { sourceId: string; rootLayerId: string };
 type DemoVariant = 'disk' | 'pin';

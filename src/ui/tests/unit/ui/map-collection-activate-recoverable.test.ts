@@ -4,12 +4,12 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 const poolSource = readFileSync(
-  join(dirname(fileURLToPath(import.meta.url)), '../../../src/components/elements/map-collection/map-collection-pool.ts'),
+  join(dirname(fileURLToPath(import.meta.url)), '../../../components/organisms/map-collection/map-collection-pool.ts'),
   'utf8',
 );
 
 const placeholderSource = readFileSync(
-  join(dirname(fileURLToPath(import.meta.url)), '../../../src/components/elements/map/map-style-setup.ts'),
+  join(dirname(fileURLToPath(import.meta.url)), '../../../components/organisms/map/map-style-setup.ts'),
   'utf8',
 );
 
@@ -29,7 +29,7 @@ describe('map placeholder stuck timer', () => {
 });
 
 const observersSource = readFileSync(
-  join(dirname(fileURLToPath(import.meta.url)), '../../../src/components/elements/map-collection/map-collection-observers.ts'),
+  join(dirname(fileURLToPath(import.meta.url)), '../../../components/organisms/map-collection/map-collection-observers.ts'),
   'utf8',
 );
 

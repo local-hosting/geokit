@@ -5,7 +5,7 @@ import {
   safeResizeMap,
   syncMapDevicePixelRatio,
   wrapMapResize,
-} from '../../../src/utils/map-utils';
+} from '../../../components/organisms/map/_impl/map-surface/map-utils';
 
 function mockRect(element: HTMLElement, width: number, height: number): MockInstance<[], DOMRect> {
   return vi.spyOn(element, 'getBoundingClientRect').mockReturnValue({

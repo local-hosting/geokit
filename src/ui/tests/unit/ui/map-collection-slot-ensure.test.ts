@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   resolveSlotEnsureOptions,
   slotHasBasemapCredentials,
-} from '../../../src/components/elements/map-collection/resolve-slot-ensure-options';
+} from '../../../components/organisms/map-collection/resolve-slot-ensure-options';
 
 describe('resolveSlotEnsureOptions', () => {
   it('preserves an explicit child provider and does not inject maptiler api-key on mapbox slots', () => {

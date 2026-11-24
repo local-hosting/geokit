@@ -63,10 +63,10 @@ export default [
   },
   {
     files: [
-      'src/components/elements/map/map-*.ts',
-      '!src/components/elements/map/map-static-factory.ts',
-      '!src/components/elements/map/map-connected-init.ts',
-      '!src/components/elements/map/map-element-like.ts',
+      'src/components/organisms/map/map-*.ts',
+      '!src/components/organisms/map/map-static-factory.ts',
+      '!src/components/organisms/map/map-connected-init.ts',
+      '!src/components/organisms/map/map-element-like.ts',
     ],
     rules: {
       'unused-imports/no-unused-imports': 'off',

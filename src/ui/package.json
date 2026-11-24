@@ -9,354 +9,159 @@
   "types": "./dist/esm/index.d.ts",
   "exports": {
     ".": {
-      "source": "./src/index.ts",
+      "source": "./index.ts",
       "types": "./dist/esm/index.d.ts",
       "import": "./dist/esm/index.js",
       "require": "./dist/cjs/index.cjs",
       "default": "./dist/esm/index.js"
     },
     "./theme.css": {
-      "source": "./src/theme.css",
+      "source": "./tokens/theme.css",
       "types": "./src/theme.css.d.ts",
       "default": "./dist/ui/theme.css"
     },
     "./bootstrap/ensure-map-ready": {
-      "source": "./src/bootstrap/ensure-map-ready.ts",
+      "source": "./dev/ensure-map-ready.ts",
       "types": "./dist/esm/bootstrap/ensure-map-ready.d.ts",
       "import": "./dist/esm/bootstrap/ensure-map-ready.js",
       "require": "./dist/cjs/bootstrap/ensure-map-ready.cjs",
       "default": "./dist/esm/bootstrap/ensure-map-ready.js"
     },
     "./bootstrap/vite-gk-map-hmr": {
-      "source": "./src/bootstrap/vite-gk-map-hmr.ts",
+      "source": "./dev/vite-gk-map-hmr.ts",
       "types": "./dist/esm/bootstrap/vite-gk-map-hmr.d.ts",
       "import": "./dist/esm/bootstrap/vite-gk-map-hmr.js",
       "require": "./dist/cjs/bootstrap/vite-gk-map-hmr.cjs",
       "default": "./dist/esm/bootstrap/vite-gk-map-hmr.js"
     },
     "./adapters/shared": {
-      "source": "./src/adapters/shared/index.ts",
+      "source": "./adapters/shared/index.ts",
       "types": "./dist/esm/adapters/shared/index.d.ts",
       "import": "./dist/esm/adapters/shared/index.js",
       "require": "./dist/cjs/adapters/shared/index.cjs",
       "default": "./dist/esm/adapters/shared/index.js"
     },
     "./vue": {
-      "source": "./src/adapters/vue/index.ts",
+      "source": "./adapters/vue/index.ts",
       "types": "./dist/esm/adapters/vue/index.d.ts",
       "import": "./dist/esm/adapters/vue/index.js",
       "require": "./dist/cjs/adapters/vue/index.cjs",
       "default": "./dist/esm/adapters/vue/index.js"
     },
     "./react": {
-      "source": "./src/adapters/react/index.ts",
+      "source": "./adapters/react/index.ts",
       "types": "./dist/esm/adapters/react/index.d.ts",
       "import": "./dist/esm/adapters/react/index.js",
       "require": "./dist/cjs/adapters/react/index.cjs",
       "default": "./dist/esm/adapters/react/index.js"
     },
     "./svelte": {
-      "source": "./src/adapters/svelte/index.ts",
+      "source": "./adapters/svelte/index.ts",
       "types": "./dist/esm/adapters/svelte/index.d.ts",
       "import": "./dist/esm/adapters/svelte/index.js",
       "require": "./dist/cjs/adapters/svelte/index.cjs",
       "default": "./dist/esm/adapters/svelte/index.js"
     },
     "./shared-points": {
-      "source": "./src/shared-points.ts",
-      "types": "./dist/esm/shared-points.d.ts",
-      "import": "./dist/esm/shared-points.js",
-      "default": "./dist/esm/shared-points.js"
+      "source": "./core/shared-points.ts",
+      "types": "./dist/esm/core/shared-points.d.ts",
+      "import": "./dist/esm/core/shared-points.js",
+      "default": "./dist/esm/core/shared-points.js"
     },
     "./shared-points/paint": {
-      "source": "./src/utils/paint/shared-point-paint.ts",
-      "types": "./dist/esm/utils/paint/shared-point-paint.d.ts",
-      "import": "./dist/esm/utils/paint/shared-point-paint.js",
-      "default": "./dist/esm/utils/paint/shared-point-paint.js"
+      "source": "./core/facades/shared-points-paint.ts",
+      "types": "./dist/esm/core/facades/shared-points-paint.d.ts",
+      "import": "./dist/esm/core/facades/shared-points-paint.js",
+      "default": "./dist/esm/core/facades/shared-points-paint.js"
     },
     "./lazy-popup": {
-      "source": "./src/lazy-popup.ts",
-      "types": "./dist/esm/lazy-popup.d.ts",
-      "import": "./dist/esm/lazy-popup.js",
-      "require": "./dist/cjs/lazy-popup.cjs",
-      "default": "./dist/esm/lazy-popup.js"
+      "source": "./core/lazy-popup.ts",
+      "types": "./dist/esm/core/lazy-popup.d.ts",
+      "import": "./dist/esm/core/lazy-popup.js",
+      "require": "./dist/cjs/core/lazy-popup.cjs",
+      "default": "./dist/esm/core/lazy-popup.js"
     },
     "./map-facet-filters": {
-      "source": "./src/map-facet-filters.ts",
-      "types": "./dist/esm/map-facet-filters.d.ts",
-      "import": "./dist/esm/map-facet-filters.js",
-      "require": "./dist/cjs/map-facet-filters.cjs",
-      "default": "./dist/esm/map-facet-filters.js"
+      "source": "./core/map-facet-filters.ts",
+      "types": "./dist/esm/core/map-facet-filters.d.ts",
+      "import": "./dist/esm/core/map-facet-filters.js",
+      "require": "./dist/cjs/core/map-facet-filters.cjs",
+      "default": "./dist/esm/core/map-facet-filters.js"
     },
     "./layer-styles": {
-      "source": "./src/utils/layer-styles.ts",
-      "types": "./dist/esm/utils/layer-styles.d.ts",
-      "import": "./dist/esm/utils/layer-styles.js",
-      "default": "./dist/esm/utils/layer-styles.js"
+      "source": "./core/facades/layer-styles.ts",
+      "types": "./dist/esm/core/facades/layer-styles.d.ts",
+      "import": "./dist/esm/core/facades/layer-styles.js",
+      "default": "./dist/esm/core/facades/layer-styles.js"
     },
     "./layer-stack": {
-      "source": "./src/utils/layer-stack.ts",
-      "types": "./dist/esm/utils/layer-stack.d.ts",
-      "import": "./dist/esm/utils/layer-stack.js",
-      "require": "./dist/cjs/utils/layer-stack.cjs",
-      "default": "./dist/esm/utils/layer-stack.js"
-    },
-    "./layer-datasets": {
-      "source": "./src/components/elements/layer/layer-datasets.ts",
-      "types": "./dist/esm/components/elements/layer/layer-datasets.d.ts",
-      "import": "./dist/esm/components/elements/layer/layer-datasets.js",
-      "require": "./dist/cjs/components/elements/layer/layer-datasets.cjs",
-      "default": "./dist/esm/components/elements/layer/layer-datasets.js"
-    },
-    "./layer-dataset-shared": {
-      "source": "./src/components/elements/layer/layer-dataset-shared.ts",
-      "types": "./dist/esm/components/elements/layer/layer-dataset-shared.d.ts",
-      "import": "./dist/esm/components/elements/layer/layer-dataset-shared.js",
-      "require": "./dist/cjs/components/elements/layer/layer-dataset-shared.cjs",
-      "default": "./dist/esm/components/elements/layer/layer-dataset-shared.js"
-    },
-    "./boundary-outline-controller": {
-      "source": "./src/utils/boundary-outline-controller.ts",
-      "types": "./dist/esm/utils/boundary-outline-controller.d.ts",
-      "import": "./dist/esm/utils/boundary-outline-controller.js",
-      "require": "./dist/cjs/utils/boundary-outline-controller.cjs",
-      "default": "./dist/esm/utils/boundary-outline-controller.js"
-    },
-    "./boundary-map": {
-      "source": "./src/utils/boundary-map.ts",
-      "types": "./dist/esm/utils/boundary-map.d.ts",
-      "import": "./dist/esm/utils/boundary-map.js",
-      "require": "./dist/cjs/utils/boundary-map.cjs",
-      "default": "./dist/esm/utils/boundary-map.js"
-    },
-    "./choropleth-fill-layer": {
-      "source": "./src/utils/choropleth-fill-layer.ts",
-      "types": "./dist/esm/utils/choropleth-fill-layer.d.ts",
-      "import": "./dist/esm/utils/choropleth-fill-layer.js",
-      "require": "./dist/cjs/utils/choropleth-fill-layer.cjs",
-      "default": "./dist/esm/utils/choropleth-fill-layer.js"
-    },
-    "./choropleth-fill-paint": {
-      "source": "./src/utils/choropleth-fill-paint.ts",
-      "types": "./dist/esm/utils/choropleth-fill-paint.d.ts",
-      "import": "./dist/esm/utils/choropleth-fill-paint.js",
-      "require": "./dist/cjs/utils/choropleth-fill-paint.cjs",
-      "default": "./dist/esm/utils/choropleth-fill-paint.js"
-    },
-    "./geojson-source-options": {
-      "source": "./src/utils/geojson-source-options.ts",
-      "types": "./dist/esm/utils/geojson-source-options.d.ts",
-      "import": "./dist/esm/utils/geojson-source-options.js",
-      "require": "./dist/cjs/utils/geojson-source-options.cjs",
-      "default": "./dist/esm/utils/geojson-source-options.js"
-    },
-    "./fill-antialias": {
-      "source": "./src/utils/fill-antialias.ts",
-      "types": "./dist/esm/utils/fill-antialias.d.ts",
-      "import": "./dist/esm/utils/fill-antialias.js",
-      "require": "./dist/cjs/utils/fill-antialias.cjs",
-      "default": "./dist/esm/utils/fill-antialias.js"
-    },
-    "./map-terrain-disable": {
-      "source": "./src/utils/map-terrain-disable.ts",
-      "types": "./dist/esm/utils/map-terrain-disable.d.ts",
-      "import": "./dist/esm/utils/map-terrain-disable.js",
-      "require": "./dist/cjs/utils/map-terrain-disable.cjs",
-      "default": "./dist/esm/utils/map-terrain-disable.js"
+      "source": "./core/facades/layer-stack.ts",
+      "types": "./dist/esm/core/facades/layer-stack.d.ts",
+      "import": "./dist/esm/core/facades/layer-stack.js",
+      "require": "./dist/cjs/core/facades/layer-stack.cjs",
+      "default": "./dist/esm/core/facades/layer-stack.js"
     },
     "./map-events": {
-      "source": "./src/utils/map-events.ts",
-      "types": "./dist/esm/utils/map-events.d.ts",
-      "import": "./dist/esm/utils/map-events.js",
-      "require": "./dist/cjs/utils/map-events.cjs",
-      "default": "./dist/esm/utils/map-events.js"
+      "source": "./core/facades/map-events.ts",
+      "types": "./dist/esm/core/facades/map-events.d.ts",
+      "import": "./dist/esm/core/facades/map-events.js",
+      "require": "./dist/cjs/core/facades/map-events.cjs",
+      "default": "./dist/esm/core/facades/map-events.js"
     },
     "./map-utils": {
-      "source": "./src/utils/map-utils.ts",
-      "types": "./dist/esm/utils/map-utils.d.ts",
-      "import": "./dist/esm/utils/map-utils.js",
-      "require": "./dist/cjs/utils/map-utils.cjs",
-      "default": "./dist/esm/utils/map-utils.js"
-    },
-    "./preserve-custom-style-overlays": {
-      "source": "./src/utils/preserve-custom-style-overlays.ts",
-      "types": "./dist/esm/utils/preserve-custom-style-overlays.d.ts",
-      "import": "./dist/esm/utils/preserve-custom-style-overlays.js",
-      "require": "./dist/cjs/utils/preserve-custom-style-overlays.cjs",
-      "default": "./dist/esm/utils/preserve-custom-style-overlays.js"
-    },
-    "./sync-gk-map-child-attributes": {
-      "source": "./src/utils/sync-gk-map-child-attributes.ts",
-      "types": "./dist/esm/utils/sync-gk-map-child-attributes.d.ts",
-      "import": "./dist/esm/utils/sync-gk-map-child-attributes.js",
-      "require": "./dist/cjs/utils/sync-gk-map-child-attributes.cjs",
-      "default": "./dist/esm/utils/sync-gk-map-child-attributes.js"
-    },
-    "./gk-h3-scope-paint": {
-      "source": "./src/utils/gk-h3-scope-paint.ts",
-      "types": "./dist/esm/utils/gk-h3-scope-paint.d.ts",
-      "import": "./dist/esm/utils/gk-h3-scope-paint.js",
-      "require": "./dist/cjs/utils/gk-h3-scope-paint.cjs",
-      "default": "./dist/esm/utils/gk-h3-scope-paint.js"
+      "source": "./core/facades/map-utils.ts",
+      "types": "./dist/esm/core/facades/map-utils.d.ts",
+      "import": "./dist/esm/core/facades/map-utils.js",
+      "require": "./dist/cjs/core/facades/map-utils.cjs",
+      "default": "./dist/esm/core/facades/map-utils.js"
     },
     "./map-view-scope": {
-      "source": "./src/map-view-scope/index.ts",
-      "types": "./dist/esm/map-view-scope/index.d.ts",
-      "import": "./dist/esm/map-view-scope/index.js",
-      "require": "./dist/cjs/map-view-scope/index.cjs",
-      "default": "./dist/esm/map-view-scope/index.js"
-    },
-    "./map-navigation-limit-logging": {
-      "source": "./src/utils/map-navigation-limit-logging.ts",
-      "types": "./dist/esm/utils/map-navigation-limit-logging.d.ts",
-      "import": "./dist/esm/utils/map-navigation-limit-logging.js",
-      "require": "./dist/cjs/utils/map-navigation-limit-logging.cjs",
-      "default": "./dist/esm/utils/map-navigation-limit-logging.js"
-    },
-    "./h3-grid-layer-controller": {
-      "source": "./src/utils/h3-grid-layer-controller.ts",
-      "types": "./dist/esm/utils/h3-grid-layer-controller.d.ts",
-      "import": "./dist/esm/utils/h3-grid-layer-controller.js",
-      "require": "./dist/cjs/utils/h3-grid-layer-controller.cjs",
-      "default": "./dist/esm/utils/h3-grid-layer-controller.js"
-    },
-    "./lazy-choropleth-controller": {
-      "source": "./src/utils/lazy-choropleth-controller.ts",
-      "types": "./dist/esm/utils/lazy-choropleth-controller.d.ts",
-      "import": "./dist/esm/utils/lazy-choropleth-controller.js",
-      "require": "./dist/cjs/utils/lazy-choropleth-controller.cjs",
-      "default": "./dist/esm/utils/lazy-choropleth-controller.js"
+      "source": "./core/map-view-scope/index.ts",
+      "types": "./dist/esm/core/map-view-scope/index.d.ts",
+      "import": "./dist/esm/core/map-view-scope/index.js",
+      "require": "./dist/cjs/core/map-view-scope/index.cjs",
+      "default": "./dist/esm/core/map-view-scope/index.js"
     },
     "./shared-point-map-orchestrator": {
-      "source": "./src/utils/shared-point-map-orchestrator.ts",
-      "types": "./dist/esm/utils/shared-point-map-orchestrator.d.ts",
-      "import": "./dist/esm/utils/shared-point-map-orchestrator.js",
-      "require": "./dist/cjs/utils/shared-point-map-orchestrator.cjs",
-      "default": "./dist/esm/utils/shared-point-map-orchestrator.js"
-    },
-    "./shared-point-layer-controller": {
-      "source": "./src/utils/shared-point-layer-controller.ts",
-      "types": "./dist/esm/utils/shared-point-layer-controller.d.ts",
-      "import": "./dist/esm/utils/shared-point-layer-controller.js",
-      "require": "./dist/cjs/utils/shared-point-layer-controller.cjs",
-      "default": "./dist/esm/utils/shared-point-layer-controller.js"
+      "source": "./core/facades/shared-point-map-orchestrator.ts",
+      "types": "./dist/esm/core/facades/shared-point-map-orchestrator.d.ts",
+      "import": "./dist/esm/core/facades/shared-point-map-orchestrator.js",
+      "require": "./dist/cjs/core/facades/shared-point-map-orchestrator.cjs",
+      "default": "./dist/esm/core/facades/shared-point-map-orchestrator.js"
     },
     "./shared-point-controller": {
-      "source": "./src/utils/shared-point-layer-controller.ts",
-      "types": "./dist/esm/utils/shared-point-layer-controller.d.ts",
-      "import": "./dist/esm/utils/shared-point-layer-controller.js",
-      "require": "./dist/cjs/utils/shared-point-layer-controller.cjs",
-      "default": "./dist/esm/utils/shared-point-layer-controller.js"
-    },
-    "./gk-dma-layer-bind": {
-      "source": "./src/utils/gk-dma-layer-bind.ts",
-      "types": "./dist/esm/utils/gk-dma-layer-bind.d.ts",
-      "import": "./dist/esm/utils/gk-dma-layer-bind.js",
-      "require": "./dist/cjs/utils/gk-dma-layer-bind.cjs",
-      "default": "./dist/esm/utils/gk-dma-layer-bind.js"
-    },
-    "./feature-state-hover": {
-      "source": "./src/utils/feature-state-hover.ts",
-      "types": "./dist/esm/utils/feature-state-hover.d.ts",
-      "import": "./dist/esm/utils/feature-state-hover.js",
-      "require": "./dist/cjs/utils/feature-state-hover.cjs",
-      "default": "./dist/esm/utils/feature-state-hover.js"
-    },
-    "./debug/layer-draw-profiler": {
-      "source": "./src/debug/layer-draw-profiler.ts",
-      "types": "./dist/esm/debug/layer-draw-profiler.d.ts",
-      "import": "./dist/esm/debug/layer-draw-profiler.js",
-      "require": "./dist/cjs/debug/layer-draw-profiler.cjs",
-      "default": "./dist/esm/debug/layer-draw-profiler.js"
-    },
-    "./outline-ops": {
-      "source": "./src/utils/outline-ops.ts",
-      "types": "./dist/esm/utils/outline-ops.d.ts",
-      "import": "./dist/esm/utils/outline-ops.js",
-      "require": "./dist/cjs/utils/outline-ops.cjs",
-      "default": "./dist/esm/utils/outline-ops.js"
-    },
-    "./boundary-outline-preset": {
-      "source": "./src/utils/boundary-outline-preset.ts",
-      "types": "./dist/esm/utils/boundary-outline-preset.d.ts",
-      "import": "./dist/esm/utils/boundary-outline-preset.js",
-      "require": "./dist/cjs/utils/boundary-outline-preset.cjs",
-      "default": "./dist/esm/utils/boundary-outline-preset.js"
-    },
-    "./elements/isochrone": {
-      "source": "./src/components/elements/isochrone/isochrone.ts",
-      "types": "./dist/esm/components/elements/isochrone/isochrone.d.ts",
-      "import": "./dist/esm/components/elements/isochrone/isochrone.js",
-      "default": "./dist/esm/components/elements/isochrone/isochrone.js"
+      "source": "./core/facades/shared-point-controller.ts",
+      "types": "./dist/esm/core/facades/shared-point-controller.d.ts",
+      "import": "./dist/esm/core/facades/shared-point-controller.js",
+      "require": "./dist/cjs/core/facades/shared-point-controller.cjs",
+      "default": "./dist/esm/core/facades/shared-point-controller.js"
     },
     "./elements/layer": {
-      "source": "./src/components/elements/layer/layer.ts",
+      "source": "./components/organisms/layer/layer.ts",
       "types": "./dist/esm/components/elements/layer/layer.d.ts",
       "import": "./dist/esm/components/elements/layer/layer.js",
       "default": "./dist/esm/components/elements/layer/layer.js"
     },
-    "./elements/map-collection": {
-      "source": "./src/components/elements/map-collection/map-collection.ts",
-      "types": "./dist/esm/components/elements/map-collection/map-collection.d.ts",
-      "import": "./dist/esm/components/elements/map-collection/map-collection.js",
-      "default": "./dist/esm/components/elements/map-collection/map-collection.js"
-    },
-    "./elements/popup": {
-      "source": "./src/components/elements/popup/popup.ts",
-      "types": "./dist/esm/components/elements/popup/popup.d.ts",
-      "import": "./dist/esm/components/elements/popup/popup.js",
-      "default": "./dist/esm/components/elements/popup/popup.js"
-    },
     "./lifecycle": {
-      "source": "./src/lifecycle.ts",
-      "types": "./dist/esm/lifecycle.d.ts",
-      "import": "./dist/esm/lifecycle.js",
-      "require": "./dist/cjs/lifecycle.cjs",
-      "default": "./dist/esm/lifecycle.js"
-    },
-    "./dev-proxy/maptiler": {
-      "source": "./src/dev-proxy/maptiler-dev-proxy.ts",
-      "types": "./dist/esm/dev-proxy/maptiler-dev-proxy.d.ts",
-      "import": "./dist/esm/dev-proxy/maptiler-dev-proxy.js",
-      "default": "./dist/esm/dev-proxy/maptiler-dev-proxy.js"
+      "source": "./core/lifecycle.ts",
+      "types": "./dist/esm/core/lifecycle.d.ts",
+      "import": "./dist/esm/core/lifecycle.js",
+      "require": "./dist/cjs/core/lifecycle.cjs",
+      "default": "./dist/esm/core/lifecycle.js"
     },
     "./elements-lite": {
-      "source": "./src/elements-lite.ts",
-      "types": "./dist/esm/elements-lite.d.ts",
-      "import": "./dist/esm/elements-lite.js",
-      "require": "./dist/cjs/elements-lite.cjs",
-      "default": "./dist/esm/elements-lite.js"
+      "source": "./core/elements-lite.ts",
+      "types": "./dist/esm/core/elements-lite.d.ts",
+      "import": "./dist/esm/core/elements-lite.js",
+      "require": "./dist/cjs/core/elements-lite.cjs",
+      "default": "./dist/esm/core/elements-lite.js"
     },
     "./elements-lite/register": {
-      "source": "./src/elements-lite/register.ts",
-      "types": "./dist/esm/elements-lite/register.d.ts",
-      "import": "./dist/esm/elements-lite/register.js",
-      "require": "./dist/cjs/elements-lite/register.cjs",
-      "default": "./dist/esm/elements-lite/register.js"
-    },
-    "./elements/map": {
-      "source": "./src/components/elements/map/map.ts",
-      "types": "./dist/esm/components/elements/map/map.d.ts",
-      "import": "./dist/esm/components/elements/map/map.js",
-      "default": "./dist/esm/components/elements/map/map.js"
-    },
-    "./elements/point": {
-      "source": "./src/components/elements/point/point-static-factory.ts",
-      "types": "./dist/esm/components/elements/point/point-static-factory.d.ts",
-      "import": "./dist/esm/components/elements/point/point-static-factory.js",
-      "default": "./dist/esm/components/elements/point/point-static-factory.js"
-    },
-    "./elements/point-visual": {
-      "source": "./src/components/elements/point/point-visual.ts",
-      "types": "./dist/esm/components/elements/point/point-visual.d.ts",
-      "import": "./dist/esm/components/elements/point/point-visual.js",
-      "default": "./dist/esm/components/elements/point/point-visual.js"
-    },
-    "./elements/h3": {
-      "source": "./src/components/elements/h3.ts",
-      "types": "./dist/esm/components/elements/h3.d.ts",
-      "import": "./dist/esm/components/elements/h3.js",
-      "default": "./dist/esm/components/elements/h3.js"
+      "source": "./core/elements-lite/register.ts",
+      "types": "./dist/esm/core/elements-lite/register.d.ts",
+      "import": "./dist/esm/core/elements-lite/register.js",
+      "require": "./dist/cjs/core/elements-lite/register.cjs",
+      "default": "./dist/esm/core/elements-lite/register.js"
     },
     "./storage": {
       "types": "./src/storage/index.ts",
@@ -367,21 +172,6 @@
       "types": "./src/geojson-loader/index.ts",
       "import": "./src/geojson-loader/index.ts",
       "default": "./src/geojson-loader/index.ts"
-    },
-    "./config/map-style": {
-      "types": "./src/config/map-style.ts",
-      "import": "./src/config/map-style.ts",
-      "default": "./src/config/map-style.ts"
-    },
-    "./config/tile-cdn": {
-      "types": "./src/config/tile-cdn.ts",
-      "import": "./src/config/tile-cdn.ts",
-      "default": "./src/config/tile-cdn.ts"
-    },
-    "./config/maptiler-dev-proxy": {
-      "types": "./src/config/maptiler-dev-proxy.ts",
-      "import": "./src/config/maptiler-dev-proxy.ts",
-      "default": "./src/config/maptiler-dev-proxy.ts"
     },
     "./storage/map-local-store": {
       "types": "./src/storage/map-local-store.ts",
@@ -412,17 +202,14 @@
   "sideEffects": [
     "*.css",
     "./dist/esm/index.js",
-    "./dist/esm/core.js",
-    "./dist/esm/components/elements/**/*.js",
-    "./dist/esm/components/controls/**/*.js",
     "./dist/cjs/index.cjs",
-    "./dist/cjs/core.cjs",
-    "./dist/cjs/components/elements/**/*.cjs",
-    "./dist/cjs/components/controls/**/*.cjs",
-    "./src/index.ts",
-    "./src/core.ts",
-    "./src/components/elements/**/*.ts",
-    "./src/components/controls/**/*.ts"
+    "./dist/esm/components/atoms/**/*.js",
+    "./dist/esm/components/organisms/**/*.js",
+    "./dist/esm/components/molecules/controls/**/*.js",
+    "./index.ts",
+    "./components/atoms/**/*.ts",
+    "./components/organisms/**/*.ts",
+    "./components/molecules/controls/**/*.ts"
   ],
   "files": [
     "dist",

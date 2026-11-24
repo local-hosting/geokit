@@ -3,8 +3,8 @@ import {
   applyFloatingBadgeSelectionChrome,
   buildFloatingBadgeSelectedChromeSpec,
   floatingBadgeBodyShapeFromProperties,
-} from '../../../src/utils/markers/marker-selection-chrome';
-import { SHARED_POINT_FLOATING_BADGE_FILL } from '../../../src/utils/paint/shared-point-paint';
+} from '../../../components/organisms/layer/_impl/markers/marker-selection-chrome';
+import { SHARED_POINT_FLOATING_BADGE_FILL } from '../../../components/organisms/layer/_impl/paint/shared-point-paint';
 
 describe('marker-selection-chrome', () => {
   const pointLayerId = 'canvas-places-point';

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { hideFloatingBadgeCircleSelectionLayers } from '../../../src/utils/paint/shared-point-paint';
+import { hideFloatingBadgeCircleSelectionLayers } from '../../../components/organisms/layer/_impl/paint/shared-point-paint';
 
 describe('hideFloatingBadgeCircleSelectionLayers', () => {
   it('hides circle selection disks when the rounded stack is active', () => {

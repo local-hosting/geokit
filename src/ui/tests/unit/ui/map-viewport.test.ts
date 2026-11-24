@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { onMapViewportSettled } from '../../../src/utils/map-viewport';
+import { onMapViewportSettled } from '../../../components/organisms/map/_impl/map-surface/map-viewport';
 
 describe('onMapViewportSettled', () => {
   it('fires after dragend when not dragging', () => {

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createGkDmaLayerBinder } from '../../../src/utils/boundaries/gk-dma-layer-bind';
+import { createGkDmaLayerBinder } from '../../../components/organisms/layer/_impl/boundaries/gk-dma-layer-bind';
 
 const EVENT = 'gk-dma-cdn-ready';
 

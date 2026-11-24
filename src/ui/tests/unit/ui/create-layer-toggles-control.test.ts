@@ -2,7 +2,7 @@
  * @vitest-environment happy-dom
  */
 import { describe, expect, it, vi } from 'vitest';
-import { createLayerTogglesControl } from '../../../src/components/controls/create-layer-toggles-control';
+import { createLayerTogglesControl } from '../../../components/molecules/controls/create-layer-toggles-control';
 
 describe('createLayerTogglesControl', () => {
   it('stacks terrain above saved scope in one ctrl-group', () => {

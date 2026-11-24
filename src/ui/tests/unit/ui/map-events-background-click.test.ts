@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { bindGkPointLayerEvents } from '../../../src/utils/map-events';
+import { bindGkPointLayerEvents } from '../../../components/organisms/map/_impl/map-surface/map-events';
 
 function mapClick(gkMap: HTMLElement, originalEvent: Event): void {
   gkMap.dispatchEvent(

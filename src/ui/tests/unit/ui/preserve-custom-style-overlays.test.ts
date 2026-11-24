@@ -3,9 +3,10 @@ import { describe, expect, it } from 'vitest'
 import {
   mapHasOverlay,
   mapStyleSwapOptions,
+  patchMapLibreSetStyleToPreserveOverlays,
   preserveCustomStyleOverlays,
   styleWithPreservedOverlays,
-} from '../../../src/components/elements/map/style/preserve-custom-style-overlays'
+} from '../../../components/organisms/map/style/preserve-custom-style-overlays'
 
 describe('preserveCustomStyleOverlays', () => {
   it('keeps venue sources and layers when swapping basemap themes', () => {
@@ -126,5 +127,11 @@ describe('preserveCustomStyleOverlays', () => {
     expect(styleWithPreservedOverlays(previous, 'https://example.com/style.json')).toBe(
       'https://example.com/style.json',
     )
+  })
+})
+
+describe('patchMapLibreSetStyleToPreserveOverlays', () => {
+  it('is exported from the public preserve-custom-style-overlays module', () => {
+    expect(typeof patchMapLibreSetStyleToPreserveOverlays).toBe('function')
   })
 })

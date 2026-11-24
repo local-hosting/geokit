@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { syncSharedPointGlowPaint } from '../../../src/utils/shared-point-heal';
+import { syncSharedPointGlowPaint } from '../../../components/organisms/layer/_impl/shared-points/shared-point-heal';
 
 describe('syncSharedPointGlowPaint', () => {
   it('returns false without throwing when getLayer fails during style swap', async () => {

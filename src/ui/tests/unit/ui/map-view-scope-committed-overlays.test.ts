@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   resolveCommittedMapViewScopeViewport,
   resolveShowCommittedMapViewScopeOverlays,
-} from '../../../src/map-view-scope/resolve-map-view-scope-viewport';
+} from '../../../core/map-view-scope/resolve-map-view-scope-viewport';
 
 const saved = { center: [-84.9, 35.4] as const, zoom: 7.25 };
 const live = { center: [-85.0, 35.5] as const, zoom: 8 };

@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const h3Source = readFileSync(
-  join(import.meta.dirname, '../../../src/components/elements/h3.ts'),
+  join(import.meta.dirname, '../../../components/atoms/h3.ts'),
   'utf8',
 );
 

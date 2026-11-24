@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { shouldSilenceStyleLoadPoll } from '../../../src/components/elements/map/style/style-load-poll-guard';
+import { shouldSilenceStyleLoadPoll } from '../../../components/organisms/map/style/style-load-poll-guard';
 
 describe('shouldSilenceStyleLoadPoll', () => {
   it('aborts when the map instance is gone', () => {

@@ -1,0 +1,1 @@
+export { ProtomapsUIProvider } from '../../providers/protomaps/ui/protomaps-provider';

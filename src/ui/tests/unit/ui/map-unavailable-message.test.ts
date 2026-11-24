@@ -4,7 +4,7 @@ import {
   classifyMapInitFailure,
   mapUnavailableLogDetail,
   mapUnavailableMessage,
-} from '../../../src/components/elements/map/style/map-unavailable-message'
+} from '../../../components/organisms/map/style/map-unavailable-message'
 
 const TECH_NAMES = /MapTiler|Mapbox|WebGL|MAPTILER_KEY|MAPBOX|api-key|gk-map|console/i
 

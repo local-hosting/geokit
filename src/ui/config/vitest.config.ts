@@ -3,11 +3,11 @@ import path from 'path';
 import {
   loadGeokitVitestAliases,
   vitestAliasEntries,
-} from '../../../config/vitest.aliases.js';
+} from '../../../config/vitest.aliases.ts';
 
 const uiRoot = path.resolve(__dirname, '..');
 const geokitRoot = path.resolve(__dirname, '../../..');
-const coreDist = path.join(geokitRoot, 'src/core/dist/esm');
+const coreDist = path.join(geokitRoot, 'src/utils/geo/dist/esm');
 
 const generated = vitestAliasEntries(loadGeokitVitestAliases(geokitRoot));
 
@@ -29,7 +29,7 @@ export default defineConfig({
     name: '@local-hosting/geokit/ui',
     globals: true,
     environment: 'happy-dom',
-    setupFiles: ['../core/tests/setup/happy-dom-polyfills.ts'],
+    setupFiles: ['../utils/geo/tests/setup/happy-dom-polyfills.ts'],
     hookTimeout: 60000,
     testTimeout: 30000,
     exclude: ['**/node_modules/**', '**/dist/**', '**/tests/unit/ui/browser/**'],

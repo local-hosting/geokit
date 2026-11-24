@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 
-import { resolveNavigationShowCompass } from '../../../src/utils/resolve-navigation-show-compass';
+import { resolveNavigationShowCompass } from '../../../components/molecules/controls/resolve-navigation-show-compass';
 
 describe('resolveNavigationShowCompass', () => {
   const matchMedia = vi.fn();

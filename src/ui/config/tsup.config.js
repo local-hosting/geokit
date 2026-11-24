@@ -46,21 +46,59 @@ function srcEntries(ignore = new Set()) {
     }
     return entries;
   }
-  return walk(join(geokitRoot, 'src'));
+  const ignoreDirs = new Set(['config', 'tests', 'dist', 'node_modules']);
+  /** @param {string} dir @returns {string[]} */
+  function walkSlice(dir, isSliceRoot = dir === geokitRoot) {
+    /** @type {string[]} */
+    const entries = [];
+    for (const name of readdirSync(dir)) {
+      if (isSliceRoot && ignoreDirs.has(name)) continue;
+      const full = join(dir, name);
+      const rel = relative(geokitRoot, full).replace(/\\/g, '/');
+      if (ignore.has(rel)) continue;
+      if (statSync(full).isDirectory()) {
+        entries.push(...walkSlice(full, false));
+      } else if (name.endsWith('.ts') && !name.endsWith('.d.ts')) {
+        entries.push(rel);
+      }
+    }
+    return entries;
+  }
+  return walkSlice(geokitRoot);
 }
 
 const cjsIgnore = new Set(['src/utils/performance/worker-pool.ts']);
 
+async function copyDirCss(srcDir, destDir) {
+  await mkdir(destDir, { recursive: true });
+  for (const name of readdirSync(srcDir)) {
+    const from = join(srcDir, name);
+    const to = join(destDir, name);
+    if (statSync(from).isDirectory()) {
+      await copyDirCss(from, to);
+    } else if (name.endsWith('.css')) {
+      await copyFile(from, to);
+    }
+  }
+}
+
 async function copyThemeCss() {
-  const src = join(geokitRoot, 'src/theme.css');
+  const themeSrc = join(geokitRoot, 'tokens/theme.css');
   for (const dest of [
     join(geokitRoot, 'dist/ui/theme.css'),
     join(geokitRoot, 'dist/esm/ui/theme.css'),
     join(geokitRoot, 'dist/esm/theme.css'),
   ]) {
     await mkdir(dirname(dest), { recursive: true });
-    await copyFile(src, dest);
+    await copyFile(themeSrc, dest);
     console.log(`[geokit build] copied theme.css → ${dest.replace(`${geokitRoot}/`, '')}`);
+  }
+  for (const destRoot of [
+    join(geokitRoot, 'dist/ui/ions'),
+    join(geokitRoot, 'dist/esm/ui/ions'),
+  ]) {
+    await copyDirCss(join(geokitRoot, 'tokens/ions'), destRoot);
+    console.log(`[geokit build] copied ions → ${destRoot.replace(`${geokitRoot}/`, '')}`);
   }
 }
 

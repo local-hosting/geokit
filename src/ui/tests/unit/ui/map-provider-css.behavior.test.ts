@@ -4,7 +4,7 @@ import {
   isMapboxGlCssApplied,
   isMapboxGlCssLoaded,
   waitForMapboxGlCssApplied,
-} from '../../../src/utils/map-provider-css';
+} from '../../../components/organisms/map/map-provider-css';
 
 const CANARY_STYLE_ID = 'test-mapbox-gl-canary-style';
 

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { isUpgradedMapCollectionAncestor } from '../../../src/components/elements/map/is-upgraded-map-collection';
+import { isUpgradedMapCollectionAncestor } from '../../../components/organisms/map/is-upgraded-map-collection';
 
 describe('isUpgradedMapCollectionAncestor', () => {
   afterEach(() => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resolveInitialMapStyle } from '../../../src/components/elements/map/style/resolve-initial-map-style';
+import { resolveInitialMapStyle } from '../../../components/organisms/map/style/resolve-initial-map-style';
 
 describe('resolveInitialMapStyle', () => {
   it('prefers host style-url over theme mapStyle (Corio / custom basemap)', () => {

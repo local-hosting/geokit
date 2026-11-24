@@ -1,0 +1,24 @@
+/**
+ * Ion primitives — reusable shadow / elevation tokens (no component semantics).
+ * Composed by `tokens/theme.css` into --gk-control-shadow, etc.
+ */
+
+:where(:root) {
+  --gk-ion-shadow-color: 0 0 0;
+  --gk-ion-shadow-opacity-1: 0.08;
+  --gk-ion-shadow-opacity-2: 0.2;
+  --gk-ion-shadow-y-sm: 2px;
+  --gk-ion-shadow-blur-sm: 12px;
+  --gk-ion-shadow-ambient-sm: 0 var(--gk-ion-shadow-y-sm) var(--gk-ion-shadow-blur-sm)
+    rgb(var(--gk-ion-shadow-color) / var(--gk-ion-shadow-opacity-1));
+  --gk-ion-shadow-raised-sm: 0 var(--gk-ion-shadow-y-sm) var(--gk-ion-shadow-blur-sm)
+    rgb(var(--gk-ion-shadow-color) / var(--gk-ion-shadow-opacity-2));
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(:root) {
+    --gk-ion-shadow-opacity-1: 0.2;
+    --gk-ion-shadow-ambient-sm: 0 var(--gk-ion-shadow-y-sm) var(--gk-ion-shadow-blur-sm)
+      rgb(var(--gk-ion-shadow-color) / var(--gk-ion-shadow-opacity-1));
+  }
+}

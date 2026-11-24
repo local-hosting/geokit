@@ -9,8 +9,8 @@ import {
   findBuildingsInsertBeforeLayer,
   isBasemapTerrainChromeLayer,
   setBasemapTerrainChromeVisible,
-} from '../../../src/components/elements/map/map-terrain-buildings';
-import { configure } from '../../../src/providers/registry';
+} from '../../../components/organisms/map/map-terrain-buildings';
+import { configure } from '../../../providers/registry';
 
 function createMapStub(layers: Array<Record<string, unknown>> = []) {
   const layout = new Map<string, string>();

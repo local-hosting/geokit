@@ -5,7 +5,7 @@ import {
   attachSharedPointFloatingBadgePitchLift,
   sharedPointFloatingBadgeFloatYForPitch,
   sharedPointFloatingBadgePitchLiftFactor,
-} from '../../../src/utils/paint/shared-point-pitch-lift';
+} from '../../../components/organisms/layer/_impl/paint/shared-point-pitch-lift';
 
 describe('sharedPointFloatingBadgePitchLiftFactor', () => {
   it('is 1 at nadir and grows with pitch so angled cameras lift more', () => {

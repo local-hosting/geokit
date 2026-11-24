@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   healSharedPointBadgeIconTranslate,
   sharedPointSelectionBadgeIconLayerId,
-} from '../../../src/utils/paint/shared-point-badge-icon';
+} from '../../../components/organisms/layer/_impl/paint/shared-point-badge-icon';
 
 describe('healSharedPointBadgeIconTranslate', () => {
   it('copies selection badge circle-translate onto the icon layer paint', () => {

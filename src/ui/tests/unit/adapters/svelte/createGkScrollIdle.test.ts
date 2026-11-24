@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createGkScrollIdle } from '../../../../src/adapters/svelte/createGkScrollIdle';
+import { createGkScrollIdle } from '../../../../adapters/svelte/createGkScrollIdle';
 
 describe('createGkScrollIdle', () => {
   it('notifies subscribers when scroll idle state changes', () => {

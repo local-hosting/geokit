@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { SHARED_POINT_FLOATING_BADGE_FILL } from '../../../src/utils/paint/shared-point-paint';
+import { SHARED_POINT_FLOATING_BADGE_FILL } from '../../../components/organisms/layer/_impl/paint/shared-point-paint';
 import {
   sharedPointRoundedBodyLayerId,
   sharedPointRoundedOuterLayerId,
   sharedPointRoundedRingLayerId,
-} from '../../../src/utils/paint/shared-point-rounded-body';
-import { buildFloatingBadgeStack } from '../../../src/utils/markers/marker-stack';
+} from '../../../components/organisms/layer/_impl/paint/shared-point-rounded-body';
+import { buildFloatingBadgeStack } from '../../../components/organisms/layer/_impl/markers/marker-stack';
 
 describe('rounded-rect place parity stack', () => {
   const pointLayerId = 'canvas-places-point';

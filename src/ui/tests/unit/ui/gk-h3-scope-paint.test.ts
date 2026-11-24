@@ -5,7 +5,7 @@ import {
   gkH3ScopeInnerStrokeColor,
   gkH3ScopeOuterStrokeColor,
   outerRegionGkH3PaintForTheme,
-} from '../../../src/utils/gk-h3-scope-paint';
+} from '../../../components/organisms/map/gk-h3-scope-paint';
 
 describe('gk-h3-scope-paint', () => {
   it('uses orange for saved committed scope (not locker accent)', () => {

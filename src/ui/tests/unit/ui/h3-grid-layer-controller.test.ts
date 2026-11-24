@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createH3GridLayerController } from '../../../src/utils/h3-grid-layer-controller';
+import { createH3GridLayerController } from '../../../components/organisms/map/_impl/map-surface/h3-grid-layer-controller';
 
 function createController() {
   return createH3GridLayerController({

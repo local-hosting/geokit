@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { syncBadgeChrome } from '../../../src/utils/markers/badge';
+import { syncBadgeChrome } from '../../../components/organisms/layer/_impl/markers/badge';
 
 describe('syncBadgeChrome', () => {
   it('shows place selection chrome so select can settle the grounded badge', () => {

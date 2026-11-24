@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isRecoverableMapInitSkipReason } from '../../../src/components/elements/map/lifecycle/map-init-skip-reason';
+import { isRecoverableMapInitSkipReason } from '../../../components/organisms/map/lifecycle/map-init-skip-reason';
 
 describe('isRecoverableMapInitSkipReason', () => {
   it('treats transient create / WebGL skip reasons as recoverable', () => {

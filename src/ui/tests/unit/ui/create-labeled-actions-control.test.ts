@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   createLabeledActionsControl,
   type LabeledAction,
-} from '../../../src/components/controls/create-labeled-actions-control';
+} from '../../../components/molecules/controls/create-labeled-actions-control';
 
 const sampleActions: LabeledAction[] = [
   { id: 'save', label: 'Save view' },

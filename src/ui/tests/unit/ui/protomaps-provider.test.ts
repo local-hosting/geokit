@@ -36,8 +36,8 @@ import {
   protomapsLabelLanguage,
   ProtomapsUIProvider,
   resetProtomapsProviderForTests,
-} from '../../../src/providers/protomaps-provider';
-import { _resetRegistries, configure } from '../../../src/providers/registry';
+} from '../../../../providers/protomaps/ui/protomaps-provider';
+import { _resetRegistries, configure } from '../../../providers/registry';
 
 describe('protomaps style', () => {
   it('maps geokit theme names onto Protomaps flavors', () => {

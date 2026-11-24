@@ -6,7 +6,7 @@ import {
   revertSharedPointLayersFrom3dExtrusions,
   SHARED_POINT_FLOATING_BADGE_CIRCLE_OCCLUSION_OPACITY,
   syncSharedPointLayersFor3dSurface,
-} from '../../../src/utils/paint/shared-point/layer-ids';
+} from '../../../components/organisms/layer/_impl/paint/shared-point/layer-ids';
 
 describe('shared point 3D surface sync', () => {
   const pointLayerId = 'canvas-places-point';

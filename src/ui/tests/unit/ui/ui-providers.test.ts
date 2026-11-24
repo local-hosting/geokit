@@ -6,8 +6,8 @@ import {
   setUIProvider,
   getUIProvider,
   _resetRegistries,
-} from '../../../src/providers/registry';
-import type { BaseUIProvider, UIProviderConfig } from '../../../src/providers/types';
+} from '../../../providers/registry';
+import type { BaseUIProvider, UIProviderConfig } from '../../../providers/types';
 
 // Mock provider for testing
 class MockUIProvider implements BaseUIProvider {

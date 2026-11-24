@@ -5,7 +5,7 @@ import {
   gkH3ScopeOuterStrokeColor,
   tentativeInnerGkH3PaintForTheme,
   tentativeOuterGkH3PaintForTheme,
-} from '../../../src/utils/gk-h3-scope-paint';
+} from '../../../components/organisms/map/gk-h3-scope-paint';
 
 describe('tentative gk-h3 scope paint', () => {
   it('uses neutral gray for save-preview hexes', () => {

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 const source = readFileSync(
-  join(dirname(fileURLToPath(import.meta.url)), '../../../src/providers/mapbox-provider.ts'),
+  join(dirname(fileURLToPath(import.meta.url)), '../../../../providers/mapbox/ui/mapbox-provider.ts'),
   'utf8',
 );
 

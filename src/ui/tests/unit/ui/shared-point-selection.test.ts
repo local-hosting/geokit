@@ -6,19 +6,19 @@ import {
   lookupSharedPointCoords,
   setSharedPointSelection,
   setupSelectionGroundBadgeLayers,
-} from '../../../src/utils/layers/styles/shared-point-layers';
-import { setSelectionBadgeTranslate } from '../../../src/utils/layers/styles/shared-point/badge-translate';
+} from '../../../components/organisms/layer/_impl/layers/styles/shared-point-layers';
+import { setSelectionBadgeTranslate } from '../../../components/organisms/layer/_impl/layers/styles/shared-point/badge-translate';
 import {
   sharedPointSelectionRoundedBodyLayerId,
   sharedPointSelectionRoundedOuterLayerId,
   sharedPointSelectionRoundedRingLayerId,
-} from '../../../src/utils/paint/shared-point-rounded-body';
+} from '../../../components/organisms/layer/_impl/paint/shared-point-rounded-body';
 import {
   sharedPointFloatingBadgeTranslateAtZoom,
   sharedPointZoomedOutStep,
-} from '../../../src/utils/shared-point-paint';
-import { sharedPointFloatingBadgeFloatYForPitch } from '../../../src/utils/paint/shared-point-pitch-lift';
-import { SELECTION_RING_STROKE_WIDTH } from '../../../src/utils/layers/styles/circle-glow';
+} from '../../../components/organisms/layer/_impl/paint/shared-point-paint';
+import { sharedPointFloatingBadgeFloatYForPitch } from '../../../components/organisms/layer/_impl/paint/shared-point-pitch-lift';
+import { SELECTION_RING_STROKE_WIDTH } from '../../../components/organisms/layer/_impl/layers/styles/circle-glow';
 function createMockMap(options?: { pitch?: number }) {
   const sources = new Map<string, { data: unknown; _data?: unknown }>();
   const featureState = new Map<string, Record<string, unknown>>();

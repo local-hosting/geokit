@@ -6,7 +6,7 @@ import {
   collectPassthroughDatasetAttrs,
   isPassthroughDatasetAttr,
   CORE_GK_LAYER_ATTRS,
-} from '../../../src/components/elements/layer/layer-dataset-attrs';
+} from '../../../components/organisms/layer/layer-dataset-attrs';
 
 describe('layer-dataset-attrs', () => {
   it('forwards app-specific attrs without hardcoding geography names', () => {

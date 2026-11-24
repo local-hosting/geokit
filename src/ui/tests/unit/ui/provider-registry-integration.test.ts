@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { registerUIProvider, setUIProvider } from '../../../src/providers/registry';
+import { registerUIProvider, setUIProvider } from '../../../providers/registry';
 import {
   registerService,
   initService,
   getServiceForCapability,
 } from '@local-hosting/geokit/service/registry';
 import type { Service, ServiceCapability } from '@local-hosting/geokit/service/types';
-import type { BaseUIProvider } from '../../../src/providers/types';
+import type { BaseUIProvider } from '../../../providers/types';
 import { MockAPIProvider } from '../../mocks/mock-api-provider';
 import { MockUIProvider } from '../../mocks/mock-ui-provider';
 import { useCleanProviderRegistries } from '../../setup/registries';

@@ -9,7 +9,7 @@ import {
   unregisterLiveMap,
   canCreateAnotherMap,
   reconcileLiveMapCountFromDom,
-} from '../../../src/components/elements/map/lifecycle/map-webgl-budget';
+} from '../../../components/organisms/map/lifecycle/map-webgl-budget';
 
 describe('map-freeze WebGL budget', () => {
   afterEach(() => {

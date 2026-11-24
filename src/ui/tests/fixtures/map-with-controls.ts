@@ -88,18 +88,18 @@ export async function createMapWithControlsFixture(
     appendAttributesBeforeMount = true,
   } = options;
 
-  const { registerUIProvider, setUIProvider } = await import('../../src/ui/providers/registry');
-  const { MapTilerUIProvider } = await import('../../src/ui/providers/maptiler-provider');
+  const { registerUIProvider, setUIProvider } = await import('../../providers/registry');
+  const { MapTilerUIProvider } = await import('../../providers/maptiler-provider');
 
-  await import('../../src/ui/components/elements/map/map');
+  await import('../../components/organisms/map/map');
 
   for (const kind of controls) {
     if (kind === 'navigation') {
-      await import('../../src/ui/components/controls/navigation-control');
+      await import('../../components/molecules/controls/navigation-control');
     } else if (kind === 'scale') {
-      await import('../../src/ui/components/controls/scale-control');
+      await import('../../components/molecules/controls/scale-control');
     } else {
-      await import('../../src/ui/components/controls/fullscreen-control');
+      await import('../../components/molecules/controls/fullscreen-control');
     }
   }
 
@@ -182,9 +182,9 @@ export async function createMapFixture(
     settleMs = 500,
   } = options;
 
-  const { registerUIProvider, setUIProvider } = await import('../../src/ui/providers/registry');
-  const { MapTilerUIProvider } = await import('../../src/ui/providers/maptiler-provider');
-  await import('../../src/ui/components/elements/map/map');
+  const { registerUIProvider, setUIProvider } = await import('../../providers/registry');
+  const { MapTilerUIProvider } = await import('../../providers/maptiler-provider');
+  await import('../../components/organisms/map/map');
   await customElements.whenDefined('gk-map');
 
   const provider = new MapTilerUIProvider();

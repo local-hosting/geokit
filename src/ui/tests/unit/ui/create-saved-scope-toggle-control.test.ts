@@ -2,7 +2,7 @@
  * @vitest-environment happy-dom
  */
 import { describe, expect, it, vi } from 'vitest';
-import { createSavedScopeToggleControl } from '../../../src/components/controls/create-saved-scope-toggle-control';
+import { createSavedScopeToggleControl } from '../../../components/molecules/controls/create-saved-scope-toggle-control';
 
 describe('createSavedScopeToggleControl', () => {
   it('renders an icon button inside a ctrl-group', () => {

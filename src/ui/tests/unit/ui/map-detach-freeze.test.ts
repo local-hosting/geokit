@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import '../../../src/components/elements/map/map';
+import '../../../components/organisms/map/map';
 
 type TestMapElement = HTMLElement & {
   map: unknown;

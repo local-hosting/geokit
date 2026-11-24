@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-const uiSrc = resolve(import.meta.dirname, '../../../src');
+const uiSrc = resolve(import.meta.dirname, '../../..');
 
 function read(rel: string): string {
   return readFileSync(resolve(uiSrc, rel), 'utf8');
@@ -10,7 +10,7 @@ function read(rel: string): string {
 
 describe('Mapbox GL CSS load detection (Vite injects style tags without href)', () => {
   it('exposes isMapboxGlCssApplied / isMapboxGlCssLoaded and waits after CSS import', () => {
-    const source = read('utils/map-provider-css.ts');
+    const source = read('components/organisms/map/map-provider-css.ts');
     expect(source).toMatch(/export function isMapboxGlCssApplied/);
     expect(source).toMatch(/export function isMapboxGlCssLoaded/);
     expect(source).toMatch(/waitForMapboxGlCssApplied/);
@@ -22,7 +22,7 @@ describe('Mapbox GL CSS load detection (Vite injects style tags without href)', 
   });
 
   it('map-connected-init uses ensureMapboxGlCss instead of stylesheet.href', () => {
-    const source = read('components/elements/map/map-connected-init.ts');
+    const source = read('components/organisms/map/map-connected-init.ts');
     expect(source).toMatch(/ensureMapboxGlCss/);
     expect(source).not.toMatch(/sheet\.href\?\.includes\(['"]mapbox-gl['"]\)/);
   });

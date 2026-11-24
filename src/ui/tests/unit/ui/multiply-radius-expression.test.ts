@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { multiplyRadiusExpression } from '../../../src/utils/layer-styles';
+import { multiplyRadiusExpression } from '../../../components/organisms/layer/_impl/layers/styles/index';
 
 describe('multiplyRadiusExpression', () => {
   it('scales interpolate expressions by multiplying stops', () => {

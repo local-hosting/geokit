@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const source = readFileSync(
-  resolve(import.meta.dirname, '../../../src/components/elements/map/map-connected-init.ts'),
+  resolve(import.meta.dirname, '../../../components/organisms/map/map-connected-init.ts'),
   'utf8'
 );
 

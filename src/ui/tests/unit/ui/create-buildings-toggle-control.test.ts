@@ -2,7 +2,7 @@
  * @vitest-environment happy-dom
  */
 import { describe, expect, it, vi } from 'vitest';
-import { createBuildingsToggleControl } from '../../../src/components/controls/create-buildings-toggle-control';
+import { createBuildingsToggleControl } from '../../../components/molecules/controls/create-buildings-toggle-control';
 
 describe('createBuildingsToggleControl', () => {
   it('renders an icon button inside a ctrl-group', () => {

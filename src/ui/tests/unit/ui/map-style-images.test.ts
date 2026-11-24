@@ -6,8 +6,8 @@ import {
   loadMapStyleImageAndAdd,
   replaceMapStyleImage,
   reserveMapStyleImageIds,
-} from '../../../src/utils/map-surface/map-style-images';
-import { createStyleImageMissingHandler } from '../../../src/components/elements/map/style/map-style';
+} from '../../../components/organisms/map/_impl/map-surface/map-style-images';
+import { createStyleImageMissingHandler } from '../../../components/organisms/map/style/map-style';
 
 describe('map style images', () => {
   afterEach(() => {

@@ -3,7 +3,7 @@ import {
   addControlToMapInstance,
   mapSupportsAddControl,
   removeControlFromMap,
-} from '../../../src/components/map-control-ops';
+} from '../../../components/foundation/map-control-ops';
 
 /** Mimics MapLibre: unbound removeControl/addControl throw on this._controls. */
 function createStrictMap() {

@@ -4,10 +4,10 @@ import {
   floatingBadgeRoundedRestingLayerIds,
   syncFloatingBadgeStackFilters,
   syncFloatingBadgeStackShapeFilters,
-} from '../../../src/utils/markers/marker-stack';
-import { sharedPointCircleBodyFilter, sharedPointRoundedRectBodyFilter } from '../../../src/utils/markers/marker-shape';
-import { sharedPointExcludeFeatureIdFilter } from '../../../src/utils/paint/shared-point-paint';
-import { setSharedPointSelection } from '../../../src/utils/layers/styles/shared-point-layers';
+} from '../../../components/organisms/layer/_impl/markers/marker-stack';
+import { sharedPointCircleBodyFilter, sharedPointRoundedRectBodyFilter } from '../../../components/organisms/layer/_impl/markers/marker-shape';
+import { sharedPointExcludeFeatureIdFilter } from '../../../components/organisms/layer/_impl/paint/shared-point-paint';
+import { setSharedPointSelection } from '../../../components/organisms/layer/_impl/layers/styles/shared-point-layers';
 
 describe('buildFloatingBadgeStack', () => {
   const ids = {

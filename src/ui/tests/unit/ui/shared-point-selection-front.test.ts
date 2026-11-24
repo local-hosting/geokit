@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { sharedPointSelectionFrontLayerIds } from '../../../src/utils/markers/marker-shape';
-import { raiseSharedPointBadgeIconLayersOnTop } from '../../../src/utils/paint/shared-point-badge-icon';
+import { sharedPointSelectionFrontLayerIds } from '../../../components/organisms/layer/_impl/markers/marker-shape';
+import { raiseSharedPointBadgeIconLayersOnTop } from '../../../components/organisms/layer/_impl/paint/shared-point-badge-icon';
 
 const p = 'canvas-places-point';
 

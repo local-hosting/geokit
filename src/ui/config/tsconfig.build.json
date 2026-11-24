@@ -7,8 +7,9 @@
     "noEmit": false,
     "emitDeclarationOnly": true,
     "outDir": "../dist/esm",
-    "rootDir": "../src",
+    "rootDir": "..",
     "declaration": true,
     "declarationMap": false
-  }
+  },
+  "exclude": ["../tests", "../config/vitest.config.ts", "../node_modules", "../dist"]
 }

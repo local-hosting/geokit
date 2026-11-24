@@ -4,10 +4,10 @@ import {
   sharedPointCombineLayerFilters,
   sharedPointCircleBodyFilter,
   sharedPointRoundedRectBodyFilter,
-} from '../../../src/utils/markers/marker-shape';
+} from '../../../components/organisms/layer/_impl/markers/marker-shape';
 import {
   reapplyFloatingBadgeSelectionChromeIfActive,
-} from '../../../src/utils/markers/marker-selection-chrome';
+} from '../../../components/organisms/layer/_impl/markers/marker-selection-chrome';
 import {
   sharedPointRoundedBodyIconSizeExpression,
   sharedPointRoundedBodyLayerId,
@@ -15,13 +15,13 @@ import {
   sharedPointRoundedOuterLayerId,
   sharedPointSelectionRoundedBodyLayerId,
   sharedPointSelectionRoundedOuterLayerId,
-} from '../../../src/utils/paint/shared-point-rounded-body';
+} from '../../../components/organisms/layer/_impl/paint/shared-point-rounded-body';
 import {
   SHARED_POINT_FLOATING_BADGE_RADIUS_EXPRESSION,
   sampleZoomInterpolateValue,
   sharedPointSelectionBadgeLayerId,
   syncSharedPointSelectedLayerFilter,
-} from '../../../src/utils/paint/shared-point-paint';
+} from '../../../components/organisms/layer/_impl/paint/shared-point-paint';
 
 describe('rounded-rect map chrome', () => {
   it('does not apply circle-only filters to selection-badge layers', () => {
@@ -132,7 +132,7 @@ describe('rounded-rect map chrome', () => {
       }
     );
 
-    // Shadow-only select — selection-source rounded chrome stays hidden.
+    // Circle selection disks stay hidden; rounded resource stack is shown.
     expect(setPaintProperty).toHaveBeenCalledWith(
       sharedPointSelectionBadgeLayerId(pointLayerId),
       'circle-opacity',
@@ -141,12 +141,12 @@ describe('rounded-rect map chrome', () => {
     expect(setPaintProperty).toHaveBeenCalledWith(
       sharedPointSelectionRoundedBodyLayerId(pointLayerId),
       'icon-opacity',
-      0
+      1
     );
     expect(setPaintProperty).toHaveBeenCalledWith(
       `${pointLayerId}-selection-badge-icon`,
       'icon-opacity',
-      0
+      1
     );
   });
 });

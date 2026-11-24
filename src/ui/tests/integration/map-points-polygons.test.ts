@@ -9,9 +9,9 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import '../../src/components/elements/map/map';
-import '../../src/components/elements/point/point';
-import '../../src/components/elements/polygon';
+import '../../components/organisms/map/map';
+import '../../components/atoms/point/point';
+import '../../components/atoms/polygon';
 
 // Load API keys from environment
 const MAPTILER_KEY = process.env.MAPTILER_KEY;
