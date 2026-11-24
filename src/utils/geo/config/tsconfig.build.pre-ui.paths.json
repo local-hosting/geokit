@@ -1,0 +1,327 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@local-hosting/geokit/utils/h3/h3-pan-lock-resolution-containing-viewport": [
+        "src/utils/h3/dist/esm/viewport/h3-pan-lock-resolution-containing-viewport.d.ts"
+      ],
+      "@local-hosting/geokit/h3/h3-pan-lock-resolution-containing-viewport": [
+        "src/utils/h3/dist/esm/viewport/h3-pan-lock-resolution-containing-viewport.d.ts"
+      ],
+      "@local-hosting/geokit/ui/molecules/controls/layer-toggles-control": [
+        "src/ui/dist/esm/components/molecules/controls/layer-toggles-control.d.ts"
+      ],
+      "@local-hosting/geokit/ui/molecules/controls/fullscreen-control": [
+        "src/ui/dist/esm/components/molecules/controls/fullscreen-control.d.ts"
+      ],
+      "@local-hosting/geokit/utils/h3/apply-h3-geo-scope-map-bounds": [
+        "src/utils/h3/dist/esm/bounds/apply-h3-map-bounds.d.ts"
+      ],
+      "@local-hosting/geokit/ui/storage/map-offline-context-loader": [
+        "src/ui/dist/esm/core/storage/map-offline-context-loader.d.ts"
+      ],
+      "@local-hosting/geokit/utils/h3/apply-h3-pan-lock-map-bounds": [
+        "src/utils/h3/dist/esm/bounds/apply-h3-map-bounds.d.ts"
+      ],
+      "@local-hosting/geokit/ui/molecules/controls/actions-control": [
+        "src/ui/dist/esm/components/molecules/controls/actions-control.d.ts"
+      ],
+      "@local-hosting/geokit/ui/bootstrap/vite-consumer-resolve": [
+        "src/ui/dist/esm/dev/vite-consumer-resolve.d.ts"
+      ],
+      "@local-hosting/geokit/ui/preserve-custom-style-overlays": [
+        "src/ui/dist/esm/components/organisms/map/style/preserve-custom-style-overlays.d.ts"
+      ],
+      "@local-hosting/geokit/ui/storage/map-offline-tile-cache": [
+        "src/ui/dist/esm/core/storage/map-offline-tile-cache.d.ts"
+      ],
+      "@local-hosting/geokit/utils/h3/map-scope-hover-h3-cells": [
+        "src/utils/h3/dist/esm/viewport/map-scope-hover-h3-cells.d.ts"
+      ],
+      "@local-hosting/geokit/h3/apply-h3-geo-scope-map-bounds": [
+        "src/utils/h3/dist/esm/bounds/apply-h3-map-bounds.d.ts"
+      ],
+      "@local-hosting/geokit/service/setup-capability-routers": [
+        "src/service/dist/esm/setup-capability-routers.d.ts"
+      ],
+      "@local-hosting/geokit/ui/shared-point-map-orchestrator": [
+        "src/ui/dist/esm/core/facades/shared-point-map-orchestrator.d.ts"
+      ],
+      "@local-hosting/geokit/h3/apply-h3-pan-lock-map-bounds": [
+        "src/utils/h3/dist/esm/bounds/apply-h3-map-bounds.d.ts"
+      ],
+      "@local-hosting/geokit/service/geocode-to-place-search": [
+        "src/service/dist/esm/geocode-to-place-search.d.ts"
+      ],
+      "@local-hosting/geokit/ui/sync-gk-map-child-attributes": [
+        "src/ui/dist/esm/components/organisms/map/sync-gk-map-child-attributes.d.ts"
+      ],
+      "@local-hosting/geokit/utils/h3/map-camera-scope-cells": [
+        "src/utils/h3/dist/esm/viewport/map-camera-scope-cells.d.ts"
+      ],
+      "@local-hosting/geokit/ui/geojson-loader/shard-loader": [
+        "src/ui/dist/esm/core/geojson-loader/shard-loader.d.ts"
+      ],
+      "@local-hosting/geokit/ui/bootstrap/ensure-map-ready": [
+        "src/ui/dist/esm/dev/ensure-map-ready.d.ts"
+      ],
+      "@local-hosting/geokit/utils/h3/cell-to-region-index": [
+        "src/utils/h3/dist/esm/cell/cell-to-region-index.d.ts"
+      ],
+      "@local-hosting/geokit/core/h3/cell-to-region-index": [
+        "src/utils/h3/dist/esm/cell/cell-to-region-index.d.ts"
+      ],
+      "@local-hosting/geokit/foursquare/foursquare-places": [
+        "src/providers/foursquare/dist/esm/foursquare-places.d.ts"
+      ],
+      "@local-hosting/geokit/ui/bootstrap/vite-gk-map-hmr": [
+        "src/ui/dist/esm/dev/vite-gk-map-hmr.d.ts"
+      ],
+      "@local-hosting/geokit/utils/crosswalk/generated/us": [
+        "src/utils/crosswalk/dist/esm/generated/us/index.d.ts"
+      ],
+      "@local-hosting/geokit/utils/crosswalk/market-cells": [
+        "src/utils/crosswalk/dist/esm/src/h3/market-cells.d.ts"
+      ],
+      "@local-hosting/geokit/utils/h3/apply-h3-map-bounds": [
+        "src/utils/h3/dist/esm/bounds/apply-h3-map-bounds.d.ts"
+      ],
+      "@local-hosting/geokit/utils/h3/map-max-bounds-core": [
+        "src/utils/h3/dist/esm/bounds/map-max-bounds-core.d.ts"
+      ],
+      "@local-hosting/geokit/h3/map-scope-hover-h3-cells": [
+        "src/utils/h3/dist/esm/viewport/map-scope-hover-h3-cells.d.ts"
+      ],
+      "@local-hosting/geokit/service/types/api-composite": [
+        "src/utils/geo/config/build-stubs/service/types/api-composite.d.ts"
+      ],
+      "@local-hosting/geokit/ui/shared-point-controller": [
+        "src/ui/dist/esm/core/facades/shared-point-controller.d.ts"
+      ],
+      "@local-hosting/geokit/ui/storage/map-local-store": [
+        "src/ui/dist/esm/core/storage/map-local-store.d.ts"
+      ],
+      "@local-hosting/geokit/utils/crosswalk/h3/project": [
+        "src/utils/crosswalk/dist/esm/src/h3/project.d.ts"
+      ],
+      "@local-hosting/geokit/h3/map-camera-scope-cells": [
+        "src/utils/h3/dist/esm/viewport/map-camera-scope-cells.d.ts"
+      ],
+      "@local-hosting/geokit/ui/gk-h3-map-camera-scope": [
+        "src/ui/dist/esm/core/map-view-scope/gk-h3-map-camera-scope.d.ts"
+      ],
+      "@local-hosting/geokit/utils/env/map-credentials": [
+        "src/utils/env/dist/esm/map-credentials.d.ts"
+      ],
+      "@local-hosting/geokit/utils/h3/map-viewport-h3": [
+        "src/utils/h3/dist/esm/viewport/map-viewport-h3.d.ts"
+      ],
+      "@local-hosting/geokit/h3/cell-to-region-index": [
+        "src/utils/h3/dist/esm/cell/cell-to-region-index.d.ts"
+      ],
+      "@local-hosting/geokit/ui/layer-dataset-shared": [
+        "src/ui/dist/esm/components/organisms/layer/layer-dataset-shared.d.ts"
+      ],
+      "@local-hosting/geokit/utils/crosswalk/geohash": [
+        "src/utils/crosswalk/dist/esm/src/lookup/geohash.d.ts"
+      ],
+      "@local-hosting/geokit/utils/h3/map-max-bounds": [
+        "src/utils/h3/dist/esm/bounds/map-max-bounds.d.ts"
+      ],
+      "@local-hosting/geokit/crosswalk/generated/us": [
+        "src/utils/crosswalk/dist/esm/generated/us/index.d.ts"
+      ],
+      "@local-hosting/geokit/crosswalk/market-cells": [
+        "src/utils/crosswalk/dist/esm/src/h3/market-cells.d.ts"
+      ],
+      "@local-hosting/geokit/h3/apply-h3-map-bounds": [
+        "src/utils/h3/dist/esm/bounds/apply-h3-map-bounds.d.ts"
+      ],
+      "@local-hosting/geokit/h3/map-max-bounds-core": [
+        "src/utils/h3/dist/esm/bounds/map-max-bounds-core.d.ts"
+      ],
+      "@local-hosting/geokit/ui/shared-points/paint": [
+        "src/ui/dist/esm/core/facades/shared-points-paint.d.ts"
+      ],
+      "@local-hosting/geokit/utils/env/service-keys": [
+        "src/utils/env/dist/esm/service-keys.d.ts"
+      ],
+      "@local-hosting/geokit/utils/h3/cell-map-view": [
+        "src/utils/h3/dist/esm/viewport/cell-map-view.d.ts"
+      ],
+      "@local-hosting/geokit/ui/storage/indexed-db": [
+        "src/ui/dist/esm/core/storage/indexed-db.d.ts"
+      ],
+      "@local-hosting/geokit/crosswalk/h3/project": [
+        "src/utils/crosswalk/dist/esm/src/h3/project.d.ts"
+      ],
+      "@local-hosting/geokit/service/place-search": [
+        "src/service/dist/esm/search-places-with-geocode-fallback.d.ts"
+      ],
+      "@local-hosting/geokit/ui/map-facet-filters": [
+        "src/ui/dist/esm/core/map-facet-filters.d.ts"
+      ],
+      "@local-hosting/geokit/ui/gk-h3-scope-paint": [
+        "src/ui/dist/esm/components/organisms/map/gk-h3-scope-paint.d.ts"
+      ],
+      "@local-hosting/geokit/utils/env/primitives": [
+        "src/utils/env/dist/esm/primitives.d.ts"
+      ],
+      "@local-hosting/geokit/env/map-credentials": [
+        "src/utils/env/dist/esm/map-credentials.d.ts"
+      ],
+      "@local-hosting/geokit/utils/env/bootstrap": [
+        "src/utils/env/dist/esm/bootstrap.d.ts"
+      ],
+      "@local-hosting/geokit/h3/map-viewport-h3": [
+        "src/utils/h3/dist/esm/viewport/map-viewport-h3.d.ts"
+      ],
+      "@local-hosting/geokit/ui/adapters/shared": [
+        "src/ui/dist/esm/adapters/shared/index.d.ts"
+      ],
+      "@local-hosting/geokit/ui/organisms/layer": [
+        "src/ui/dist/esm/components/organisms/layer/public-api.d.ts"
+      ],
+      "@local-hosting/geokit/utils/crosswalk/us": [
+        "src/utils/crosswalk/dist/esm/src/us/index.d.ts"
+      ],
+      "@local-hosting/geokit/ui/atoms/isochrone": [
+        "src/ui/dist/esm/components/atoms/isochrone/isochrone.d.ts"
+      ],
+      "@local-hosting/geokit/crosswalk/geohash": [
+        "src/utils/crosswalk/dist/esm/src/lookup/geohash.d.ts"
+      ],
+      "@local-hosting/geokit/h3/map-max-bounds": [
+        "src/utils/h3/dist/esm/bounds/map-max-bounds.d.ts"
+      ],
+      "@local-hosting/geokit/ui/layer-datasets": [
+        "src/ui/dist/esm/components/organisms/layer/layer-datasets.d.ts"
+      ],
+      "@local-hosting/geokit/ui/map-view-scope": [
+        "src/ui/dist/esm/core/map-view-scope/index.d.ts"
+      ],
+      "@local-hosting/geokit/ui/geojson-loader": [
+        "src/ui/dist/esm/core/geojson-loader/index.d.ts"
+      ],
+      "@local-hosting/geokit/env/service-keys": [
+        "src/utils/env/dist/esm/service-keys.d.ts"
+      ],
+      "@local-hosting/geokit/h3/cell-map-view": [
+        "src/utils/h3/dist/esm/viewport/cell-map-view.d.ts"
+      ],
+      "@local-hosting/geokit/service/registry": [
+        "src/service/dist/esm/services/registry.d.ts"
+      ],
+      "@local-hosting/geokit/service/builtins": [
+        "src/service/dist/esm/builtins.d.ts"
+      ],
+      "@local-hosting/geokit/ui/shared-points": [
+        "src/ui/dist/esm/core/shared-points.d.ts"
+      ],
+      "@local-hosting/geokit/ui/organisms/map": [
+        "src/ui/dist/esm/components/organisms/map/map.d.ts"
+      ],
+      "@local-hosting/geokit/ui/layer-styles": [
+        "src/ui/dist/esm/core/facades/layer-styles.d.ts"
+      ],
+      "@local-hosting/geokit/utils/types/env": [
+        "src/utils/env/dist/esm/types/env.d.ts"
+      ],
+      "@local-hosting/geokit/utils/crosswalk": [
+        "src/utils/crosswalk/dist/esm/src/index.d.ts"
+      ],
+      "@local-hosting/geokit/utils/h3/map-ui": [
+        "src/utils/h3/dist/esm/map-ui.d.ts"
+      ],
+      "@local-hosting/geokit/env/primitives": [
+        "src/utils/env/dist/esm/primitives.d.ts"
+      ],
+      "@local-hosting/geokit/service/plugin": [
+        "src/service/dist/esm/plugin.d.ts"
+      ],
+      "@local-hosting/geokit/ui/layer-stack": [
+        "src/ui/dist/esm/core/facades/layer-stack.d.ts"
+      ],
+      "@local-hosting/geokit/env/bootstrap": [
+        "src/utils/env/dist/esm/bootstrap.d.ts"
+      ],
+      "@local-hosting/geokit/service/types": [
+        "src/service/dist/esm/services/types.d.ts"
+      ],
+      "@local-hosting/geokit/ui/lazy-popup": [
+        "src/ui/dist/esm/core/lazy-popup.d.ts"
+      ],
+      "@local-hosting/geokit/ui/map-events": [
+        "src/ui/dist/esm/core/facades/map-events.d.ts"
+      ],
+      "@local-hosting/geokit/utils/h3/lite": [
+        "src/utils/h3/dist/esm/lite.d.ts"
+      ],
+      "@local-hosting/geokit/utils/formats": [
+        "src/utils/formats/dist/esm/index.d.ts"
+      ],
+      "@local-hosting/geokit/core/h3/lite": [
+        "src/utils/h3/dist/esm/lite.d.ts"
+      ],
+      "@local-hosting/geokit/crosswalk/us": [
+        "src/utils/crosswalk/dist/esm/src/us/index.d.ts"
+      ],
+      "@local-hosting/geokit/ui/map-utils": [
+        "src/ui/dist/esm/core/facades/map-utils.d.ts"
+      ],
+      "@local-hosting/geokit/ui/lifecycle": [
+        "src/ui/dist/esm/core/lifecycle.d.ts"
+      ],
+      "@local-hosting/geokit/ui/atoms/h3": [
+        "src/ui/dist/esm/components/atoms/h3.d.ts"
+      ],
+      "@local-hosting/geokit/foursquare": [
+        "src/providers/foursquare/dist/esm/index.d.ts"
+      ],
+      "@local-hosting/geokit/ui/storage": [
+        "src/ui/dist/esm/core/storage/index.d.ts"
+      ],
+      "@local-hosting/geokit/crosswalk": [
+        "src/utils/crosswalk/dist/esm/src/index.d.ts"
+      ],
+      "@local-hosting/geokit/h3/map-ui": [
+        "src/utils/h3/dist/esm/map-ui.d.ts"
+      ],
+      "@local-hosting/geokit/ui/svelte": [
+        "src/ui/dist/esm/adapters/svelte/index.d.ts"
+      ],
+      "@local-hosting/geokit/utils/env": [
+        "src/utils/env/dist/esm/index.d.ts"
+      ],
+      "@local-hosting/geokit/ui/react": [
+        "src/ui/dist/esm/adapters/react/index.d.ts"
+      ],
+      "@local-hosting/geokit/utils/h3": [
+        "src/utils/h3/dist/esm/index.d.ts"
+      ],
+      "@local-hosting/geokit/core/h3": [
+        "src/utils/h3/dist/esm/index.d.ts"
+      ],
+      "@local-hosting/geokit/h3/lite": [
+        "src/utils/h3/dist/esm/lite.d.ts"
+      ],
+      "@local-hosting/geokit/formats": [
+        "src/utils/formats/dist/esm/index.d.ts"
+      ],
+      "@local-hosting/geokit/service": [
+        "src/service/dist/esm/index.d.ts"
+      ],
+      "@local-hosting/geokit/ui/vue": [
+        "src/ui/dist/esm/adapters/vue/index.d.ts"
+      ],
+      "@local-hosting/geokit/env": [
+        "src/utils/env/dist/esm/index.d.ts"
+      ],
+      "@local-hosting/geokit/h3": [
+        "src/utils/h3/dist/esm/index.d.ts"
+      ],
+      "@local-hosting/geokit/ui": [
+        "src/ui/dist/esm/index.d.ts"
+      ]
+    }
+  }
+}
