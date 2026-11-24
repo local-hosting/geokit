@@ -4,7 +4,7 @@ import {
   buildOverpassPlaceSearchQuery,
   normalizeOverpassElement,
   parseOsmTag,
-} from '../src/osm-service';
+} from '../service/osm-service';
 
 describe('@local-hosting/geokit/osm', () => {
   beforeEach(() => {

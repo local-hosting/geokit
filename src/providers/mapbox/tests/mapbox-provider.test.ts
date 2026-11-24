@@ -8,10 +8,10 @@ import {
   initService,
   getServiceForCapability,
 } from '@local-hosting/geokit/service/registry';
-import { MapboxService } from '../src/mapbox-service';
+import { MapboxService } from '../service/mapbox-service';
 import { useCleanAPIRegistry } from './setup/registries.ts';
-import { isochroneFeatureCollection } from '../../../core/tests/fixtures/geojson';
-import { mockGlobalFetchJson } from '../../../core/tests/mocks/fetch';
+import { isochroneFeatureCollection } from '../utils/geo/tests/fixtures/geojson';
+import { mockGlobalFetchJson } from '../utils/geo/tests/mocks/fetch';
 
 describe('MapboxService', () => {
   let provider: MapboxService;

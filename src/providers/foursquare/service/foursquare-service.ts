@@ -20,8 +20,8 @@ import {
   buildFoursquarePlacesSearchUrl,
   foursquarePlacesHeaders,
   normalizeFoursquarePlace,
-} from './foursquare-places';
-import type { FoursquarePlaceRaw } from './types/foursquare-places';
+} from '../util/foursquare-places';
+import type { FoursquarePlaceRaw } from '../util/types/foursquare-places';
 
 const PROVIDER_NAME = 'Foursquare';
 

@@ -15,8 +15,8 @@ import { ProviderCache, coordinateCacheKey } from '@local-hosting/geokit/service
 import { RequestQueue } from '@local-hosting/geokit/service';
 import { requireAPIKey, fetchWithRetry } from '@local-hosting/geokit/service';
 import type { FeatureCollection } from 'geojson';
-import { normalizeMaptilerGeocodeCollection } from './normalize-maptiler-geocode';
-import { resolveMaptilerRequestReferer } from './maptiler-referer';
+import { normalizeMaptilerGeocodeCollection } from '../util/normalize-maptiler-geocode';
+import { resolveMaptilerRequestReferer } from '../util/maptiler-referer';
 
 const PROVIDER_NAME = 'MapTiler';
 

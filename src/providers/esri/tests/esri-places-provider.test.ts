@@ -3,7 +3,7 @@ import {
   EsriPlacesService,
   buildEsriNearPointUrl,
   normalizeEsriPlace,
-} from '../src/esri-places-service';
+} from '../service/esri-places-service';
 
 describe('@local-hosting/geokit/esri', () => {
   beforeEach(() => {

@@ -4,7 +4,7 @@ import {
   normalizeMaptilerGeocodeCollection,
   normalizeMaptilerGeocodeFeature,
   type MaptilerGeocodeFeature,
-} from '../src/normalize-maptiler-geocode';
+} from '../util/normalize-maptiler-geocode';
 
 describe('normalizeMaptilerGeocodeFeature', () => {
   it('copies root text/place_name into properties', () => {

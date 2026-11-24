@@ -4,6 +4,8 @@
     "../../../config/tsconfig.geokit-imports.json"
   ],
   "include": [
-    "src/**/*.ts"
+    "service/**/*.ts",
+    "util/**/*.ts",
+    "ui/**/*.ts"
   ]
 }

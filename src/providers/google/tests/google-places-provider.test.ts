@@ -9,7 +9,7 @@ import {
   getServiceForCapability,
   _resetRegistries,
 } from '@local-hosting/geokit/service/registry';
-import { GooglePlacesService } from '../src/google-places-service';
+import { GooglePlacesService } from '../service/google-places-service';
 
 describe('GooglePlacesService', () => {
   let provider: GooglePlacesService;

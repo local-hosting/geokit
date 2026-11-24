@@ -25,5 +25,5 @@ export const registerFoursquarePlugin = createKeyedPluginRegistrar(
 );
 
 export { FoursquareService } from './foursquare-service';
-export * from './foursquare-places';
-export type { FoursquarePlaceRaw } from './types/foursquare-places';
+export * from '../util/foursquare-places';
+export type { FoursquarePlaceRaw } from '../util/types/foursquare-places';

@@ -9,7 +9,7 @@ import {
   getServiceForCapability,
   _resetRegistries,
 } from '@local-hosting/geokit/service/registry';
-import { MapTilerService } from '../src/maptiler-service';
+import { MapTilerService } from '../service/maptiler-service';
 
 describe('MapTilerService', () => {
   let provider: MapTilerService;

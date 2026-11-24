@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 
-import { resolveMaptilerRequestReferer } from '../src/maptiler-referer';
+import { resolveMaptilerRequestReferer } from '../util/maptiler-referer';
 
 describe('resolveMaptilerRequestReferer', () => {
   it('prefers an explicit referer', () => {

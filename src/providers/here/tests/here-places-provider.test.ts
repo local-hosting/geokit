@@ -3,7 +3,7 @@ import {
   HerePlacesService,
   buildHereDiscoverUrl,
   normalizeHereDiscoverItem,
-} from '../src/here-places-service';
+} from '../service/here-places-service';
 
 describe('@local-hosting/geokit/here', () => {
   beforeEach(() => {

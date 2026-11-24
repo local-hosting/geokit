@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest';
 import {
   buildFoursquarePlacesSearchUrl,
   resolveFoursquarePlacesApiBase,
-} from '../src/foursquare-places';
-import { FOURSQUARE_PLACES_API_BASE } from '../src/types/foursquare-places';
+} from '../util/foursquare-places';
+import { FOURSQUARE_PLACES_API_BASE } from '../util/types/foursquare-places';
 
 describe('resolveFoursquarePlacesApiBase', () => {
   it('defaults to the public Places API host', () => {

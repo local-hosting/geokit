@@ -9,7 +9,7 @@ import {
   getServiceForCapability,
   _resetRegistries,
 } from '@local-hosting/geokit/service/registry';
-import { FoursquareService } from '../src/foursquare-service';
+import { FoursquareService } from '../service/foursquare-service';
 
 describe('FoursquareService', () => {
   let provider: FoursquareService;
