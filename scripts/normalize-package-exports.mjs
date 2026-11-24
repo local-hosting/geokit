@@ -10,13 +10,13 @@ import { fileURLToPath } from 'node:url';
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 const ROOT_DIST_ROOTS = [
-  { src: 'src/core/src/', dist: 'src/core/dist/esm/', cjs: 'src/core/dist/cjs/' },
-  { src: 'src/ui/src/', dist: 'src/ui/dist/esm/', cjs: 'src/ui/dist/cjs/' },
-  { src: 'src/env/src/', dist: 'src/env/dist/esm/', cjs: 'src/env/dist/cjs/' },
+  { src: 'src/utils/geo/src/', dist: 'src/utils/geo/dist/esm/', cjs: 'src/utils/geo/dist/cjs/' },
+  { src: 'src/ui/', dist: 'src/ui/dist/esm/', cjs: 'src/ui/dist/cjs/' },
+  { src: 'src/utils/env/src/', dist: 'src/utils/env/dist/esm/', cjs: 'src/utils/env/dist/cjs/' },
   { src: 'src/service/src/', dist: 'src/service/dist/esm/', cjs: 'src/service/dist/cjs/' },
-  { src: 'src/h3/src/', dist: 'src/h3/dist/esm/', cjs: 'src/h3/dist/cjs/' },
+  { src: 'src/utils/h3/src/', dist: 'src/utils/h3/dist/esm/', cjs: 'src/utils/h3/dist/cjs/' },
   {
-    src: 'src/providers/foursquare/src/',
+    src: 'src/providers/foursquare/service/',
     dist: 'src/providers/foursquare/dist/esm/',
     cjs: 'src/providers/foursquare/dist/cjs/',
   },
@@ -121,9 +121,9 @@ function normalizePackageJson(packageJsonPath) {
 
 const targets = [
   join(repoRoot, 'package.json'),
-  join(repoRoot, 'src/env/package.json'),
+  join(repoRoot, 'src/utils/env/package.json'),
   join(repoRoot, 'src/service/package.json'),
-  join(repoRoot, 'src/h3/package.json'),
+  join(repoRoot, 'src/utils/h3/package.json'),
   join(repoRoot, 'src/providers/foursquare/package.json'),
 ];
 

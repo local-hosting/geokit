@@ -7,13 +7,13 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const packageJson = JSON.parse(readFileSync(join(repoRoot, 'package.json'), 'utf8'));
 
 const DIST_TO_SRC = [
-  { dist: 'src/core/dist/esm/', src: 'src/core/src/' },
-  { dist: 'src/ui/dist/esm/', src: 'src/ui/src/' },
-  { dist: 'src/env/dist/esm/', src: 'src/env/src/' },
+  { dist: 'src/utils/geo/dist/esm/', src: 'src/utils/geo/src/' },
+  { dist: 'src/ui/dist/esm/', src: 'src/ui/' },
+  { dist: 'src/utils/env/dist/esm/', src: 'src/utils/env/src/' },
   { dist: 'src/service/dist/esm/', src: 'src/service/src/' },
-  { dist: 'src/h3/dist/esm/', src: 'src/h3/src/' },
-  { dist: 'src/providers/foursquare/dist/esm/', src: 'src/providers/foursquare/src/' },
-  { dist: 'src/crosswalk/dist/esm/', src: 'src/crosswalk/src/' },
+  { dist: 'src/utils/h3/dist/esm/', src: 'src/utils/h3/src/' },
+  { dist: 'src/providers/foursquare/dist/esm/', src: 'src/providers/foursquare/' },
+  { dist: 'src/utils/crosswalk/dist/esm/', src: 'src/utils/crosswalk/src/' },
 ];
 
 function distImportToSource(importPath) {
@@ -33,6 +33,23 @@ function distImportToTypes(importPath) {
   const typesPath = importPath.replace(/\.js$/, '.d.ts');
   if (existsSync(join(repoRoot, typesPath))) return typesPath;
   return null;
+}
+
+function resolveAliasExports(exportsMap) {
+  const resolved = structuredClone(exportsMap);
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const [key, value] of Object.entries(resolved)) {
+      if (typeof value !== 'string' || !value.startsWith('./')) continue;
+      if (!(value in resolved)) continue;
+      const target = resolved[value];
+      if (typeof target === 'string') continue;
+      resolved[key] = structuredClone(target);
+      changed = true;
+    }
+  }
+  return resolved;
 }
 
 function resolveExportTarget(entry) {
@@ -64,13 +81,19 @@ function isCrossPackageDistOnly(exportKey) {
     exportKey === './ui' ||
     exportKey.startsWith('./core/') ||
     exportKey === './core' ||
+    exportKey.startsWith('./utils/') ||
+    exportKey === './utils' ||
+    exportKey.startsWith('./h3/') ||
+    exportKey === './h3' ||
+    exportKey.startsWith('./env/') ||
+    exportKey === './env' ||
     exportKey.startsWith('./crosswalk') ||
     exportKey === './crosswalk'
   );
 }
 
 const paths = {};
-for (const [exportKey, entry] of Object.entries(packageJson.exports ?? {})) {
+for (const [exportKey, entry] of Object.entries(resolveAliasExports(packageJson.exports ?? {}))) {
   if (!exportKey.startsWith('./')) continue;
   const target = resolveExportTarget(entry);
   if (!target) continue;
@@ -81,18 +104,18 @@ for (const [exportKey, entry] of Object.entries(packageJson.exports ?? {})) {
 }
 
 const providerRoots = [
-  ['mapbox', 'src/providers/mapbox/src/index.ts'],
-  ['maptiler', 'src/providers/maptiler/src/index.ts'],
-  ['google', 'src/providers/google/src/index.ts'],
-  ['foursquare', 'src/providers/foursquare/dist/esm/index.d.ts', 'src/providers/foursquare/src/index.ts'],
+  ['mapbox', 'src/providers/mapbox/service/index.ts'],
+  ['maptiler', 'src/providers/maptiler/service/index.ts'],
+  ['google', 'src/providers/google/service/index.ts'],
+  ['foursquare', 'src/providers/foursquare/dist/esm/index.d.ts', 'src/providers/foursquare/service/index.ts'],
   [
     'foursquare/foursquare-places',
     'src/providers/foursquare/dist/esm/foursquare-places.d.ts',
-    'src/providers/foursquare/src/foursquare-places.ts',
+    'src/providers/foursquare/util/foursquare-places.ts',
   ],
-  ['esri', 'src/providers/esri/src/index.ts'],
-  ['here', 'src/providers/here/src/index.ts'],
-  ['osm', 'src/providers/osm/src/index.ts'],
+  ['esri', 'src/providers/esri/service/index.ts'],
+  ['here', 'src/providers/here/service/index.ts'],
+  ['osm', 'src/providers/osm/service/index.ts'],
 ];
 
 for (const row of providerRoots) {

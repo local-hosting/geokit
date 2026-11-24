@@ -4,8 +4,8 @@ import { defineConfig } from 'vitest/config';
 import { loadGeokitVitestAliases, pluginVitestAliases, vitestAliasEntries } from './vitest.aliases.ts';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const coreRoot = path.join(repoRoot, 'src/core');
-const h3Root = path.join(repoRoot, 'src/h3');
+const coreRoot = path.join(repoRoot, 'src/utils/geo');
+const h3Root = path.join(repoRoot, 'src/utils/h3');
 
 const aliases = {
   ...loadGeokitVitestAliases(),
@@ -21,7 +21,7 @@ const aliases = {
 export default defineConfig({
   test: {
     root: process.cwd(),
-    include: ['src/crosswalk/tests/**/*.test.ts'],
+    include: ['src/utils/crosswalk/tests/**/*.test.ts'],
     environment: 'node',
   },
   resolve: {

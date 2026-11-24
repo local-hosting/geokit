@@ -9,7 +9,7 @@ const imports = JSON.parse(readFileSync(importsPath, 'utf8'));
 
 const stubPaths = {
   '@local-hosting/geokit/service/types/api-composite': [
-    'src/core/config/build-stubs/service/types/api-composite.d.ts',
+    'src/utils/geo/config/build-stubs/service/types/api-composite.d.ts',
   ],
 };
 
@@ -19,7 +19,7 @@ const mergedPaths = {
 };
 
 writeFileSync(
-  join(repoRoot, 'src/core/config/tsconfig.build.pre-ui.paths.json'),
+  join(repoRoot, 'src/utils/geo/config/tsconfig.build.pre-ui.paths.json'),
   `${JSON.stringify({ compilerOptions: { paths: mergedPaths } }, null, 2)}\n`,
 );
 console.log(`[generate-pre-ui-tsconfig-paths] ${Object.keys(mergedPaths).length} paths`);

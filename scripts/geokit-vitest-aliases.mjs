@@ -2,14 +2,14 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const DIST_TO_SRC = [
-  { dist: 'src/core/dist/esm/', src: 'src/core/src/' },
-  { dist: 'src/ui/dist/esm/', src: 'src/ui/src/' },
-  { dist: 'src/env/dist/esm/', src: 'src/env/src/' },
+  { dist: 'src/utils/geo/dist/esm/', src: 'src/utils/geo/src/' },
+  { dist: 'src/ui/dist/esm/', src: 'src/ui/' },
+  { dist: 'src/utils/env/dist/esm/', src: 'src/utils/env/src/' },
   { dist: 'src/service/dist/esm/', src: 'src/service/src/' },
-  { dist: 'src/h3/dist/esm/', src: 'src/h3/src/' },
-  { dist: 'src/providers/foursquare/dist/esm/', src: 'src/providers/foursquare/src/' },
-  { dist: 'src/crosswalk/dist/esm/src/', src: 'src/crosswalk/src/' },
-  { dist: 'src/crosswalk/dist/esm/generated/', src: 'src/crosswalk/generated/' },
+  { dist: 'src/utils/h3/dist/esm/', src: 'src/utils/h3/src/' },
+  { dist: 'src/providers/foursquare/dist/esm/', src: 'src/providers/foursquare/' },
+  { dist: 'src/utils/crosswalk/dist/esm/src/', src: 'src/utils/crosswalk/src/' },
+  { dist: 'src/utils/crosswalk/dist/esm/generated/', src: 'src/utils/crosswalk/generated/' },
 ];
 
 function distImportToSource(repoRoot, importPath) {
@@ -59,7 +59,7 @@ export function buildGeokitVitestAliases(repoRoot) {
     'esri',
     'here',
     'osm',
-    ['foursquare/foursquare-places', 'src/providers/foursquare/src/foursquare-places.ts'],
+    ['foursquare/foursquare-places', 'src/providers/foursquare/util/foursquare-places.ts'],
   ];
 
   for (const item of providers) {
@@ -68,7 +68,7 @@ export function buildGeokitVitestAliases(repoRoot) {
       aliases[`@local-hosting/geokit/${sub}`] = join(repoRoot, rel);
       continue;
     }
-    const rel = `src/providers/${item}/src/index.ts`;
+    const rel = `src/providers/${item}/service/index.ts`;
     if (existsSync(join(repoRoot, rel))) {
       aliases[`@local-hosting/geokit/${item}`] = join(repoRoot, rel);
     }

@@ -4,10 +4,10 @@ import {
   h3CellsForViewportBounds,
   h3GridFeatureCollection,
   prioritizeH3CellsNearCenter,
-} from '../../src/h3/src/viewport/viewport.ts';
-import { compactH3CellId } from '../../src/h3/src/cell/cell-id.ts';
-import { mapViewportBounds } from '../../src/h3/src/viewport/map-viewport.ts';
-import { buildOpacityWithHoverExpression } from '../../src/ui/src/utils/feature-state-hover.ts';
+} from '../../src/utils/h3/src/viewport/viewport.ts';
+import { compactH3CellId } from '../../src/utils/h3/src/cell/cell-id.ts';
+import { mapViewportBounds } from '../../src/utils/h3/src/viewport/map-viewport.ts';
+import { buildOpacityWithHoverExpression } from '../../src/ui/components/foundation/map-surface/feature-state-hover.ts';
 
 const mapElement = document.getElementById('h3-viewport-map');
 const resolutionInput = document.getElementById('resolution');

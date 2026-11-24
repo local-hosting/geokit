@@ -1,9 +1,9 @@
 // geokit Layer Creation Test - Using Expression Builders
 import { mountDemoNavFromDocument } from '../shared/nav.js';
-import '../../src/ui/src/theme.css';
+import '../../src/ui/tokens/theme.css';
 
 mountDemoNavFromDocument();
-import { configure } from '../../src/ui/src/index.ts';
+import { configure } from '../../src/ui/index.ts';
 import { 
   createSharedPointLayers,
   getPointRadiusInterpolation,
@@ -14,7 +14,7 @@ import {
   buildCategoryRadiusScaleExpression,
   buildRatingOpacityExpression,
   multiplyRadiusExpression
-} from '../../src/ui/src/utils/layer-styles.ts';
+} from '../../src/ui/components/organisms/layer/_impl/layers/styles/index.ts';
 
 // Configure API keys
 configure({

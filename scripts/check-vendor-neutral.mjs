@@ -4,4 +4,4 @@ import { fileURLToPath } from 'node:url';
 import { runVendorNeutralCli } from './vn-scan-lib.mjs';
 
 const root = join(fileURLToPath(new URL('.', import.meta.url)), '..');
-runVendorNeutralCli(root, ['src/crosswalk/generated']);
+runVendorNeutralCli(root, ['src/utils/crosswalk/generated']);

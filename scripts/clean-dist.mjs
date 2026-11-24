@@ -7,13 +7,13 @@ const repoRoot = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 
 const DIST_DIRS = [
   'dist',
-  'src/core/dist',
+  'src/utils/geo/dist',
   'src/ui/dist',
-  'src/env/dist',
+  'src/utils/env/dist',
   'src/service/dist',
-  'src/h3/dist',
-  'src/formats/dist',
-  'src/crosswalk/dist',
+  'src/utils/h3/dist',
+  'src/utils/formats/dist',
+  'src/utils/crosswalk/dist',
   'src/providers/foursquare/dist',
 ];
 

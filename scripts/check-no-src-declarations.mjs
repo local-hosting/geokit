@@ -6,13 +6,12 @@ import { fileURLToPath } from 'node:url';
 const repoRoot = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 
 const SCAN_ROOTS = [
-  'src/core/src',
-  'src/ui/src',
-  'src/h3/src',
-  'src/env/src',
+  'src/utils/geo/src',
+  'src/utils/h3/src',
+  'src/utils/env/src',
   'src/service/src',
-  'src/crosswalk/src',
-  'src/providers/foursquare/src',
+  'src/utils/crosswalk/src',
+  'src/providers/foursquare/service',
 ];
 
 /** @param {string} dir @returns {string[]} */

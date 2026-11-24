@@ -1,6 +1,6 @@
 {
   "name": "@local-hosting/geokit",
-  "version": "0.4.6",
+  "version": "0.5.0",
   "description": "Geospatial SDK for map hosts and place search",
   "license": "MPL-2.0",
   "type": "module",
@@ -22,454 +22,421 @@
     "build:publish": "node scripts/build-publish-dist.mjs",
     "prepare:publish": "node scripts/prepare-publish.mjs",
     "test": "yarn test:core && yarn test:crosswalk && yarn test:ui && yarn test:service && yarn test:h3 && yarn test:env && yarn test:providers && yarn validate:exports",
-    "check": "node scripts/check-vendor-neutral.mjs && node scripts/check-no-retired-scopes-in-dist.mjs && node scripts/check-publish-pack.mjs && yarn generate:tsconfig-paths && yarn typecheck && yarn lint && yarn test",
+    "check": "node scripts/check-vendor-neutral.mjs && node scripts/check-no-retired-scopes-in-dist.mjs && node scripts/check-publish-pack.mjs && node scripts/check-gk-atomic-imports.mjs && node scripts/check-geokit-scope-imports.mjs && node scripts/check-public-exports.mjs && node scripts/sync-utils-export-aliases.mjs && yarn generate:tsconfig-paths && yarn typecheck && yarn lint && yarn test",
     "pretest": "yarn generate:dev-config",
-    "test:core": "vitest run --config src/core/config/vitest.config.ts",
+    "test:core": "vitest run --config src/utils/geo/config/vitest.config.ts",
     "test:ui": "yarn generate:dev-config && yarn run -T vitest run --config src/ui/config/vitest.config.ts",
     "test:service": "yarn generate:dev-config && node scripts/run-in-slice.mjs src/service vitest run --config ../../config/vitest.service.config.ts",
-    "test:h3": "node src/h3/scripts/check-no-src-declarations.mjs && node scripts/run-in-slice.mjs src/h3 vitest run --config vitest.config.ts",
-    "test:env": "node scripts/run-in-slice.mjs src/env vitest run --config vitest.config.ts",
+    "test:h3": "node src/utils/h3/scripts/check-no-src-declarations.mjs && node scripts/run-in-slice.mjs src/utils/h3 vitest run --config vitest.config.ts",
+    "test:env": "node scripts/run-in-slice.mjs src/utils/env vitest run --config vitest.config.ts",
     "test:providers": "node scripts/run-in-slice.mjs src/providers/foursquare vitest run --config ../../config/vitest.plugin.config.ts && node scripts/run-in-slice.mjs src/providers/mapbox vitest run --config ../../config/vitest.plugin.config.ts && node scripts/run-in-slice.mjs src/providers/maptiler vitest run --config ../../config/vitest.plugin.config.ts && node scripts/run-in-slice.mjs src/providers/google vitest run --config ../../config/vitest.plugin.config.ts && node scripts/run-in-slice.mjs src/providers/esri vitest run --config ../../config/vitest.plugin.config.ts && node scripts/run-in-slice.mjs src/providers/here vitest run --config ../../config/vitest.plugin.config.ts && node scripts/run-in-slice.mjs src/providers/osm vitest run --config ../../config/vitest.plugin.config.ts",
-    "verify:parity": "bash src/core/scripts/verify-parity.sh",
+    "verify:parity": "bash src/utils/geo/scripts/verify-parity.sh",
     "link-self": "node scripts/link-self-for-dev.mjs",
     "prepare": "node scripts/link-self-for-dev.mjs",
     "test:crosswalk": "vitest run --config config/vitest.crosswalk.config.ts",
     "typecheck": "yarn typecheck:core && yarn typecheck:crosswalk && yarn typecheck:ui && yarn typecheck:service && yarn typecheck:h3 && yarn typecheck:env && yarn typecheck:formats && yarn typecheck:providers",
-    "typecheck:core": "yarn run -T tsc -p src/core/config/tsconfig.json --noEmit",
-    "typecheck:crosswalk": "yarn run -T tsc -p src/crosswalk/tsconfig.json --noEmit",
+    "typecheck:core": "yarn run -T tsc -p src/utils/geo/config/tsconfig.json --noEmit",
+    "typecheck:crosswalk": "yarn run -T tsc -p src/utils/crosswalk/tsconfig.json --noEmit",
     "typecheck:ui": "yarn run -T tsc -p src/ui/config/tsconfig.json --noEmit",
     "typecheck:service": "yarn run -T tsc -p src/service/tsconfig.json --noEmit",
-    "typecheck:h3": "node src/h3/scripts/check-no-src-declarations.mjs && yarn run -T tsc -p src/h3/tsconfig.json --noEmit",
-    "typecheck:env": "yarn run -T tsc -p src/env/tsconfig.json --noEmit",
-    "typecheck:formats": "node src/h3/scripts/check-no-src-declarations.mjs && yarn run -T tsc -p src/formats/tsconfig.json --noEmit",
+    "typecheck:h3": "node src/utils/h3/scripts/check-no-src-declarations.mjs && yarn run -T tsc -p src/utils/h3/tsconfig.json --noEmit",
+    "typecheck:env": "yarn run -T tsc -p src/utils/env/tsconfig.json --noEmit",
+    "typecheck:formats": "node src/utils/h3/scripts/check-no-src-declarations.mjs && yarn run -T tsc -p src/utils/formats/tsconfig.json --noEmit",
     "typecheck:providers": "yarn run -T tsc -p src/providers/foursquare/tsconfig.json --noEmit && yarn run -T tsc -p src/providers/mapbox/tsconfig.json --noEmit && yarn run -T tsc -p src/providers/maptiler/tsconfig.json --noEmit && yarn run -T tsc -p src/providers/google/tsconfig.json --noEmit && yarn run -T tsc -p src/providers/esri/tsconfig.json --noEmit && yarn run -T tsc -p src/providers/here/tsconfig.json --noEmit && yarn run -T tsc -p src/providers/osm/tsconfig.json --noEmit",
     "lint": "yarn lint:core && yarn lint:ui",
-    "lint:core": "node scripts/run-in-slice.mjs src/core eslint --config config/eslint.config.mjs src tests --max-warnings 0",
+    "lint:core": "node scripts/run-in-slice.mjs src/utils/geo eslint --config config/eslint.config.mjs src tests --max-warnings 0",
     "lint:ui": "node scripts/run-in-slice.mjs src/ui eslint --config config/eslint.config.mjs src tests --max-warnings 0",
     "pretypecheck": "yarn generate:tsconfig-paths",
     "demo": "vite --config vite.demo.config.js",
     "publish:package": "npm publish --registry=https://npm.pkg.github.com",
-    "build:env": "cd src/env && tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json",
+    "build:env": "cd src/utils/env && tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json",
     "build:service": "cd src/service && tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json",
-    "build:h3": "cd src/h3 && tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json",
-    "build:formats": "cd src/formats && tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json",
+    "build:h3": "cd src/utils/h3 && tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json",
+    "build:formats": "cd src/utils/formats && tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json",
     "build:foursquare": "cd src/providers/foursquare && tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json",
     "normalize:exports": "node scripts/normalize-package-exports.mjs",
     "validate:exports": "node scripts/validate-package-exports.mjs",
     "prepublishOnly": "yarn prepare:publish",
     "generate:tsconfig-paths": "node scripts/generate-geokit-tsconfig-paths.mjs",
     "generate:dev-config": "node scripts/generate-dev-config.mjs",
-    "build:core:bundle": "node src/core/scripts/check-build-tsconfig.mjs && cd src/core && tsup --config config/tsup.config.js && node ../../scripts/check-no-src-declarations.mjs",
-    "build:core:types": "cd src/core && NODE_OPTIONS='--max-old-space-size=4096' tsc -p config/tsconfig.build.json",
-    "build:core:types:pre-ui": "cd src/core && NODE_OPTIONS='--max-old-space-size=4096' tsc -p config/tsconfig.build.pre-ui.json",
+    "build:core:bundle": "node src/utils/geo/scripts/check-build-tsconfig.mjs && cd src/utils/geo && tsup --config config/tsup.config.js && node ../../../scripts/check-no-src-declarations.mjs",
+    "build:core:types": "cd src/utils/geo && NODE_OPTIONS='--max-old-space-size=4096' tsc -p config/tsconfig.build.json",
+    "build:core:types:pre-ui": "cd src/utils/geo && NODE_OPTIONS='--max-old-space-size=4096' tsc -p config/tsconfig.build.pre-ui.json",
     "generate:pre-ui-tsconfig-paths": "node scripts/generate-pre-ui-tsconfig-paths.mjs",
-    "build:crosswalk": "cd src/crosswalk && tsup --config config/tsup.config.js && NODE_OPTIONS='--max-old-space-size=4096' tsc -p config/tsconfig.build.json && node ../../scripts/copy-crosswalk-generated-declarations.mjs",
+    "build:crosswalk": "cd src/utils/crosswalk && tsup --config config/tsup.config.js && NODE_OPTIONS='--max-old-space-size=4096' tsc -p config/tsconfig.build.json && node ../../../scripts/copy-crosswalk-generated-declarations.mjs",
     "generate:ui-tsconfig-paths": "node scripts/generate-ui-tsconfig-paths.mjs"
   },
   "exports": {
     "./core": {
-      "source": "./src/core/src/index.ts",
-      "types": "./src/core/dist/esm/index.d.ts",
-      "import": "./src/core/dist/esm/index.js",
-      "require": "./src/core/dist/cjs/index.cjs",
-      "default": "./src/core/dist/esm/index.js",
-      "development": "./src/core/dist/esm/index.js"
+      "source": "./src/utils/geo/src/index.ts",
+      "types": "./src/utils/geo/dist/esm/index.d.ts",
+      "import": "./src/utils/geo/dist/esm/index.js",
+      "require": "./src/utils/geo/dist/cjs/index.cjs",
+      "default": "./src/utils/geo/dist/esm/index.js",
+      "development": "./src/utils/geo/dist/esm/index.js"
     },
     "./core/bounds": {
-      "source": "./src/core/src/utils/bounds/index.ts",
-      "types": "./src/core/dist/esm/utils/bounds/index.d.ts",
-      "import": "./src/core/dist/esm/utils/bounds/index.js",
-      "require": "./src/core/dist/cjs/utils/bounds/index.cjs",
-      "default": "./src/core/dist/esm/utils/bounds/index.js"
-    },
-    "./core/config/env": {
-      "source": "./src/core/src/config/env/index.ts",
-      "types": "./src/core/dist/esm/config/env/index.d.ts",
-      "import": "./src/core/dist/esm/config/env/index.js",
-      "require": "./src/core/dist/cjs/config/env/index.cjs",
-      "default": "./src/core/dist/esm/config/env/index.js"
-    },
-    "./core/config/env/map-credentials": {
-      "source": "./src/core/src/config/env/map-credentials.ts",
-      "types": "./src/core/dist/esm/config/env/map-credentials.d.ts",
-      "import": "./src/core/dist/esm/config/env/map-credentials.js",
-      "default": "./src/core/dist/esm/config/env/map-credentials.js"
-    },
-    "./core/config/env/primitives": {
-      "source": "./src/core/src/config/env/primitives.ts",
-      "types": "./src/core/dist/esm/config/env/primitives.d.ts",
-      "import": "./src/core/dist/esm/config/env/primitives.js",
-      "require": "./src/core/dist/cjs/config/env/primitives.cjs",
-      "default": "./src/core/dist/esm/config/env/primitives.js"
-    },
-    "./core/config/env/service-keys": {
-      "source": "./src/core/src/config/env/service-keys.ts",
-      "types": "./src/core/dist/esm/config/env/service-keys.d.ts",
-      "import": "./src/core/dist/esm/config/env/service-keys.js",
-      "default": "./src/core/dist/esm/config/env/service-keys.js"
+      "source": "./src/utils/geo/src/utils/bounds/index.ts",
+      "types": "./src/utils/geo/dist/esm/utils/bounds/index.d.ts",
+      "import": "./src/utils/geo/dist/esm/utils/bounds/index.js",
+      "require": "./src/utils/geo/dist/cjs/utils/bounds/index.cjs",
+      "default": "./src/utils/geo/dist/esm/utils/bounds/index.js"
     },
     "./core/contract": {
-      "source": "./src/core/src/contract/index.ts",
-      "types": "./src/core/dist/esm/contract/index.d.ts",
-      "import": "./src/core/dist/esm/contract/index.js",
-      "require": "./src/core/dist/cjs/contract/index.cjs",
-      "default": "./src/core/dist/esm/contract/index.js"
+      "source": "./src/utils/geo/src/contract/index.ts",
+      "types": "./src/utils/geo/dist/esm/contract/index.d.ts",
+      "import": "./src/utils/geo/dist/esm/contract/index.js",
+      "require": "./src/utils/geo/dist/cjs/contract/index.cjs",
+      "default": "./src/utils/geo/dist/esm/contract/index.js"
     },
     "./core/coordinates": {
-      "source": "./src/core/src/utils/coordinates/index.ts",
-      "types": "./src/core/dist/esm/utils/coordinates/index.d.ts",
-      "import": "./src/core/dist/esm/utils/coordinates/index.js",
-      "require": "./src/core/dist/cjs/utils/coordinates/index.cjs"
+      "source": "./src/utils/geo/src/utils/coordinates/index.ts",
+      "types": "./src/utils/geo/dist/esm/utils/coordinates/index.d.ts",
+      "import": "./src/utils/geo/dist/esm/utils/coordinates/index.js",
+      "require": "./src/utils/geo/dist/cjs/utils/coordinates/index.cjs"
     },
     "./core/distance": {
-      "source": "./src/core/src/utils/distance/index.ts",
-      "types": "./src/core/dist/esm/utils/distance/index.d.ts",
-      "import": "./src/core/dist/esm/utils/distance/index.js",
-      "require": "./src/core/dist/cjs/utils/distance/index.cjs"
+      "source": "./src/utils/geo/src/utils/distance/index.ts",
+      "types": "./src/utils/geo/dist/esm/utils/distance/index.d.ts",
+      "import": "./src/utils/geo/dist/esm/utils/distance/index.js",
+      "require": "./src/utils/geo/dist/cjs/utils/distance/index.cjs"
     },
     "./core/geohash": {
-      "source": "./src/core/src/utils/geohash/index.ts",
-      "types": "./src/core/dist/esm/utils/geohash/index.d.ts",
-      "import": "./src/core/dist/esm/utils/geohash/index.js",
-      "require": "./src/core/dist/cjs/utils/geohash/index.cjs",
-      "default": "./src/core/dist/esm/utils/geohash/index.js"
+      "source": "./src/utils/geo/src/utils/geohash/index.ts",
+      "types": "./src/utils/geo/dist/esm/utils/geohash/index.d.ts",
+      "import": "./src/utils/geo/dist/esm/utils/geohash/index.js",
+      "require": "./src/utils/geo/dist/cjs/utils/geohash/index.cjs",
+      "default": "./src/utils/geo/dist/esm/utils/geohash/index.js"
     },
     "./core/geojson": {
-      "source": "./src/core/src/utils/geojson/index.ts",
-      "types": "./src/core/dist/esm/utils/geojson/index.d.ts",
-      "import": "./src/core/dist/esm/utils/geojson/index.js",
-      "require": "./src/core/dist/cjs/utils/geojson/index.cjs"
+      "source": "./src/utils/geo/src/utils/geojson/index.ts",
+      "types": "./src/utils/geo/dist/esm/utils/geojson/index.d.ts",
+      "import": "./src/utils/geo/dist/esm/utils/geojson/index.js",
+      "require": "./src/utils/geo/dist/cjs/utils/geojson/index.cjs"
     },
-    "./core/h3": {
-      "source": "./src/core/src/utils/h3/index.ts",
-      "types": "./src/core/dist/esm/utils/h3/index.d.ts",
-      "import": "./src/core/dist/esm/utils/h3/index.js",
-      "require": "./src/core/dist/cjs/utils/h3/index.cjs",
-      "default": "./src/core/dist/esm/utils/h3/index.js"
-    },
-    "./core/h3/lite": {
-      "source": "./src/core/src/utils/h3/lite.ts",
-      "types": "./src/core/dist/esm/utils/h3/lite.d.ts",
-      "import": "./src/core/dist/esm/utils/h3/lite.js",
-      "require": "./src/core/dist/cjs/utils/h3/lite.cjs",
-      "default": "./src/core/dist/esm/utils/h3/lite.js"
-    },
+    "./core/h3": "./h3",
+    "./core/h3/lite": "./h3/lite",
     "./core/normalize": {
-      "source": "./src/core/src/utils/normalize/index.ts",
-      "types": "./src/core/dist/esm/utils/normalize/index.d.ts",
-      "import": "./src/core/dist/esm/utils/normalize/index.js",
-      "require": "./src/core/dist/cjs/utils/normalize/index.cjs"
+      "source": "./src/utils/geo/src/utils/normalize/index.ts",
+      "types": "./src/utils/geo/dist/esm/utils/normalize/index.d.ts",
+      "import": "./src/utils/geo/dist/esm/utils/normalize/index.js",
+      "require": "./src/utils/geo/dist/cjs/utils/normalize/index.cjs"
     },
     "./core/simplify": {
-      "source": "./src/core/src/utils/simplify/index.ts",
-      "types": "./src/core/dist/esm/utils/simplify/index.d.ts",
-      "import": "./src/core/dist/esm/utils/simplify/index.js",
-      "require": "./src/core/dist/cjs/utils/simplify/index.cjs"
+      "source": "./src/utils/geo/src/utils/simplify/index.ts",
+      "types": "./src/utils/geo/dist/esm/utils/simplify/index.d.ts",
+      "import": "./src/utils/geo/dist/esm/utils/simplify/index.js",
+      "require": "./src/utils/geo/dist/cjs/utils/simplify/index.cjs"
     },
     "./core/spatial": {
-      "source": "./src/core/src/utils/spatial/index.ts",
-      "types": "./src/core/dist/esm/utils/spatial/index.d.ts",
-      "import": "./src/core/dist/esm/utils/spatial/index.js",
-      "require": "./src/core/dist/cjs/utils/spatial/index.cjs",
-      "default": "./src/core/dist/esm/utils/spatial/index.js"
+      "source": "./src/utils/geo/src/utils/spatial/index.ts",
+      "types": "./src/utils/geo/dist/esm/utils/spatial/index.d.ts",
+      "import": "./src/utils/geo/dist/esm/utils/spatial/index.js",
+      "require": "./src/utils/geo/dist/cjs/utils/spatial/index.cjs",
+      "default": "./src/utils/geo/dist/esm/utils/spatial/index.js"
     },
     "./core/spatial/decode": {
-      "source": "./src/core/src/utils/spatial/decode/index.ts",
-      "types": "./src/core/dist/esm/utils/spatial/decode/index.d.ts",
-      "import": "./src/core/dist/esm/utils/spatial/decode/index.js",
-      "require": "./src/core/dist/cjs/utils/spatial/decode/index.cjs",
-      "default": "./src/core/dist/esm/utils/spatial/decode/index.js"
+      "source": "./src/utils/geo/src/utils/spatial/decode/index.ts",
+      "types": "./src/utils/geo/dist/esm/utils/spatial/decode/index.d.ts",
+      "import": "./src/utils/geo/dist/esm/utils/spatial/decode/index.js",
+      "require": "./src/utils/geo/dist/cjs/utils/spatial/decode/index.cjs",
+      "default": "./src/utils/geo/dist/esm/utils/spatial/decode/index.js"
     },
     "./core/static-map": {
-      "source": "./src/core/src/static-map/index.ts",
-      "types": "./src/core/dist/esm/static-map/index.d.ts",
-      "import": "./src/core/dist/esm/static-map/index.js",
-      "require": "./src/core/dist/cjs/static-map/index.cjs",
-      "default": "./src/core/dist/esm/static-map/index.js"
+      "source": "./src/utils/geo/src/static-map/index.ts",
+      "types": "./src/utils/geo/dist/esm/static-map/index.d.ts",
+      "import": "./src/utils/geo/dist/esm/static-map/index.js",
+      "require": "./src/utils/geo/dist/cjs/static-map/index.cjs",
+      "default": "./src/utils/geo/dist/esm/static-map/index.js"
     },
     "./core/turf": {
-      "source": "./src/core/src/utils/turf/index.ts",
-      "types": "./src/core/dist/esm/utils/turf/index.d.ts",
-      "import": "./src/core/dist/esm/utils/turf/index.js",
-      "require": "./src/core/dist/cjs/utils/turf/index.cjs",
-      "default": "./src/core/dist/esm/utils/turf/index.js"
+      "source": "./src/utils/geo/src/utils/turf/index.ts",
+      "types": "./src/utils/geo/dist/esm/utils/turf/index.d.ts",
+      "import": "./src/utils/geo/dist/esm/utils/turf/index.js",
+      "require": "./src/utils/geo/dist/cjs/utils/turf/index.cjs",
+      "default": "./src/utils/geo/dist/esm/utils/turf/index.js"
     },
     "./core/types": {
-      "source": "./src/core/src/types/index.ts",
-      "types": "./src/core/dist/esm/types/index.d.ts",
-      "import": "./src/core/dist/esm/types/index.js",
-      "require": "./src/core/dist/cjs/types/index.cjs",
-      "default": "./src/core/dist/esm/types/index.js"
-    },
-    "./core/types/env": {
-      "source": "./src/core/src/types/env.ts",
-      "types": "./src/core/dist/esm/types/env.d.ts",
-      "import": "./src/core/dist/esm/types/env.js",
-      "require": "./src/core/dist/cjs/types/env.cjs",
-      "default": "./src/core/dist/esm/types/env.js"
+      "source": "./src/utils/geo/src/types/index.ts",
+      "types": "./src/utils/geo/dist/esm/types/index.d.ts",
+      "import": "./src/utils/geo/dist/esm/types/index.js",
+      "require": "./src/utils/geo/dist/cjs/types/index.cjs",
+      "default": "./src/utils/geo/dist/esm/types/index.js"
     },
     "./core/types/geojson-loader": {
-      "source": "./src/core/src/types/geojson-loader.ts",
-      "types": "./src/core/dist/esm/types/geojson-loader.d.ts",
-      "import": "./src/core/dist/esm/types/geojson-loader.js",
-      "require": "./src/core/dist/cjs/types/geojson-loader.cjs",
-      "default": "./src/core/dist/esm/types/geojson-loader.js"
+      "source": "./src/utils/geo/src/types/geojson-loader.ts",
+      "types": "./src/utils/geo/dist/esm/types/geojson-loader.d.ts",
+      "import": "./src/utils/geo/dist/esm/types/geojson-loader.js",
+      "require": "./src/utils/geo/dist/cjs/types/geojson-loader.cjs",
+      "default": "./src/utils/geo/dist/esm/types/geojson-loader.js"
     },
     "./core/types/map-display": {
-      "source": "./src/core/src/types/map-display.ts",
-      "types": "./src/core/dist/esm/types/map-display.d.ts",
-      "import": "./src/core/dist/esm/types/map-display.js",
-      "require": "./src/core/dist/cjs/types/map-display.cjs",
-      "default": "./src/core/dist/esm/types/map-display.js"
+      "source": "./src/utils/geo/src/types/map-display.ts",
+      "types": "./src/utils/geo/dist/esm/types/map-display.d.ts",
+      "import": "./src/utils/geo/dist/esm/types/map-display.js",
+      "require": "./src/utils/geo/dist/cjs/types/map-display.cjs",
+      "default": "./src/utils/geo/dist/esm/types/map-display.js"
     },
     "./core/types/map-provider": {
-      "source": "./src/core/src/types/map-provider.ts",
-      "types": "./src/core/dist/esm/types/map-provider.d.ts",
-      "import": "./src/core/dist/esm/types/map-provider.js",
-      "require": "./src/core/dist/cjs/types/map-provider.cjs",
-      "default": "./src/core/dist/esm/types/map-provider.js"
+      "source": "./src/utils/geo/src/types/map-provider.ts",
+      "types": "./src/utils/geo/dist/esm/types/map-provider.d.ts",
+      "import": "./src/utils/geo/dist/esm/types/map-provider.js",
+      "require": "./src/utils/geo/dist/cjs/types/map-provider.cjs",
+      "default": "./src/utils/geo/dist/esm/types/map-provider.js"
     },
-    "./core/h3/cell-to-region-index": {
-      "source": "./src/core/src/utils/h3/cell-to-region-index.ts",
-      "types": "./src/core/dist/esm/utils/h3/cell-to-region-index.d.ts",
-      "import": "./src/core/dist/esm/utils/h3/cell-to-region-index.js",
-      "require": "./src/core/dist/cjs/utils/h3/cell-to-region-index.cjs",
-      "default": "./src/core/dist/esm/utils/h3/cell-to-region-index.js"
-    },
+    "./core/h3/cell-to-region-index": "./h3/cell-to-region-index",
     "./core/utils/cache": {
-      "source": "./src/core/src/utils/cache.ts",
-      "types": "./src/core/dist/esm/utils/cache.d.ts",
-      "import": "./src/core/dist/esm/utils/cache.js",
-      "require": "./src/core/dist/cjs/utils/cache.cjs",
-      "default": "./src/core/dist/esm/utils/cache.js"
+      "source": "./src/utils/geo/src/utils/cache.ts",
+      "types": "./src/utils/geo/dist/esm/utils/cache.d.ts",
+      "import": "./src/utils/geo/dist/esm/utils/cache.js",
+      "require": "./src/utils/geo/dist/cjs/utils/cache.cjs",
+      "default": "./src/utils/geo/dist/esm/utils/cache.js"
     },
     "./core/utils/retry": {
-      "source": "./src/core/src/utils/retry.ts",
-      "types": "./src/core/dist/esm/utils/retry.d.ts",
-      "import": "./src/core/dist/esm/utils/retry.js",
-      "require": "./src/core/dist/cjs/utils/retry.cjs",
-      "default": "./src/core/dist/esm/utils/retry.js"
+      "source": "./src/utils/geo/src/utils/retry.ts",
+      "types": "./src/utils/geo/dist/esm/utils/retry.d.ts",
+      "import": "./src/utils/geo/dist/esm/utils/retry.js",
+      "require": "./src/utils/geo/dist/cjs/utils/retry.cjs",
+      "default": "./src/utils/geo/dist/esm/utils/retry.js"
     },
     "./core/buffer-point": {
-      "source": "./src/core/src/utils/buffer/buffer-point.ts",
-      "types": "./src/core/dist/esm/utils/buffer/buffer-point.d.ts",
-      "import": "./src/core/dist/esm/utils/buffer/buffer-point.js",
-      "require": "./src/core/dist/esm/utils/buffer/buffer-point.cjs",
-      "default": "./src/core/dist/esm/utils/buffer/buffer-point.js"
+      "source": "./src/utils/geo/src/utils/buffer/buffer-point.ts",
+      "types": "./src/utils/geo/dist/esm/utils/buffer/buffer-point.d.ts",
+      "import": "./src/utils/geo/dist/esm/utils/buffer/buffer-point.js",
+      "require": "./src/utils/geo/dist/esm/utils/buffer/buffer-point.cjs",
+      "default": "./src/utils/geo/dist/esm/utils/buffer/buffer-point.js"
     },
     "./core/containment": {
-      "source": "./src/core/src/utils/containment/index.ts",
-      "types": "./src/core/dist/esm/utils/containment/index.d.ts",
-      "import": "./src/core/dist/esm/utils/containment/index.js",
-      "require": "./src/core/dist/cjs/utils/containment/index.cjs",
-      "default": "./src/core/dist/esm/utils/containment/index.js"
+      "source": "./src/utils/geo/src/utils/containment/index.ts",
+      "types": "./src/utils/geo/dist/esm/utils/containment/index.d.ts",
+      "import": "./src/utils/geo/dist/esm/utils/containment/index.js",
+      "require": "./src/utils/geo/dist/cjs/utils/containment/index.cjs",
+      "default": "./src/utils/geo/dist/esm/utils/containment/index.js"
     },
     "./core/buffer": {
-      "source": "./src/core/src/utils/buffer/buffer-turf.ts",
-      "types": "./src/core/dist/esm/utils/buffer/buffer-turf.d.ts",
-      "import": "./src/core/dist/esm/utils/buffer/buffer-turf.js",
-      "require": "./src/core/dist/cjs/utils/buffer/buffer-turf.cjs",
-      "default": "./src/core/dist/esm/utils/buffer/buffer-turf.js"
+      "source": "./src/utils/geo/src/utils/buffer/buffer-turf.ts",
+      "types": "./src/utils/geo/dist/esm/utils/buffer/buffer-turf.d.ts",
+      "import": "./src/utils/geo/dist/esm/utils/buffer/buffer-turf.js",
+      "require": "./src/utils/geo/dist/cjs/utils/buffer/buffer-turf.cjs",
+      "default": "./src/utils/geo/dist/esm/utils/buffer/buffer-turf.js"
     },
     "./core/config/geo-proxy": {
-      "source": "./src/core/src/config/geo-proxy.ts",
-      "types": "./src/core/dist/esm/config/geo-proxy.d.ts",
-      "import": "./src/core/dist/esm/config/geo-proxy.js",
-      "default": "./src/core/dist/esm/config/geo-proxy.js"
+      "source": "./src/utils/geo/src/config/geo-proxy.ts",
+      "types": "./src/utils/geo/dist/esm/config/geo-proxy.d.ts",
+      "import": "./src/utils/geo/dist/esm/config/geo-proxy.js",
+      "default": "./src/utils/geo/dist/esm/config/geo-proxy.js"
+    },
+    "./core/config/maptiler-dev-proxy": {
+      "source": "./src/utils/geo/src/config/maptiler-dev-proxy.ts",
+      "types": "./src/utils/geo/dist/esm/config/maptiler-dev-proxy.d.ts",
+      "import": "./src/utils/geo/dist/esm/config/maptiler-dev-proxy.js",
+      "default": "./src/utils/geo/dist/esm/config/maptiler-dev-proxy.js"
+    },
+    "./core/config/map-style": {
+      "source": "./src/utils/geo/src/config/map-style.ts",
+      "types": "./src/utils/geo/dist/esm/config/map-style.d.ts",
+      "import": "./src/utils/geo/dist/esm/config/map-style.js",
+      "default": "./src/utils/geo/dist/esm/config/map-style.js"
+    },
+    "./core/config/tile-cdn": {
+      "source": "./src/utils/geo/src/config/tile-cdn.ts",
+      "types": "./src/utils/geo/dist/esm/config/tile-cdn.d.ts",
+      "import": "./src/utils/geo/dist/esm/config/tile-cdn.js",
+      "default": "./src/utils/geo/dist/esm/config/tile-cdn.js"
     },
     "./core/types/layer-datasets": {
-      "source": "./src/core/src/types/layer-datasets.ts",
-      "types": "./src/core/dist/esm/types/layer-datasets.d.ts",
-      "import": "./src/core/dist/esm/types/layer-datasets.js",
-      "default": "./src/core/dist/esm/types/layer-datasets.js"
+      "source": "./src/utils/geo/src/types/layer-datasets.ts",
+      "types": "./src/utils/geo/dist/esm/types/layer-datasets.d.ts",
+      "import": "./src/utils/geo/dist/esm/types/layer-datasets.js",
+      "default": "./src/utils/geo/dist/esm/types/layer-datasets.js"
     },
     "./core/types/cell-layers.types": {
-      "source": "./src/core/src/types/cell-layers.types.ts",
-      "types": "./src/core/dist/esm/types/cell-layers.types.d.ts",
-      "import": "./src/core/dist/esm/types/cell-layers.types.js",
-      "default": "./src/core/dist/esm/types/cell-layers.types.js"
+      "source": "./src/utils/geo/src/types/cell-layers.types.ts",
+      "types": "./src/utils/geo/dist/esm/types/cell-layers.types.d.ts",
+      "import": "./src/utils/geo/dist/esm/types/cell-layers.types.js",
+      "default": "./src/utils/geo/dist/esm/types/cell-layers.types.js"
     },
     "./core/contract/offline": {
-      "source": "./src/core/src/contract/offline.ts",
-      "types": "./src/core/dist/esm/contract/offline.d.ts",
-      "import": "./src/core/dist/esm/contract/offline.js",
-      "require": "./src/core/dist/cjs/contract/offline.cjs",
-      "default": "./src/core/dist/esm/contract/offline.js"
+      "source": "./src/utils/geo/src/contract/offline.ts",
+      "types": "./src/utils/geo/dist/esm/contract/offline.d.ts",
+      "import": "./src/utils/geo/dist/esm/contract/offline.js",
+      "require": "./src/utils/geo/dist/cjs/contract/offline.cjs",
+      "default": "./src/utils/geo/dist/esm/contract/offline.js"
     },
     "./crosswalk": {
-      "types": "./src/crosswalk/dist/esm/src/index.d.ts",
-      "import": "./src/crosswalk/dist/esm/src/index.js",
-      "default": "./src/crosswalk/dist/esm/src/index.js",
-      "source": "./src/crosswalk/src/index.ts",
-      "development": "./src/crosswalk/src/index.ts"
+      "types": "./src/utils/crosswalk/dist/esm/src/index.d.ts",
+      "import": "./src/utils/crosswalk/dist/esm/src/index.js",
+      "default": "./src/utils/crosswalk/dist/esm/src/index.js",
+      "source": "./src/utils/crosswalk/src/index.ts",
+      "development": "./src/utils/crosswalk/src/index.ts"
     },
     "./crosswalk/us": {
-      "types": "./src/crosswalk/dist/esm/src/us/index.d.ts",
-      "import": "./src/crosswalk/dist/esm/src/us/index.js",
-      "default": "./src/crosswalk/dist/esm/src/us/index.js"
+      "types": "./src/utils/crosswalk/dist/esm/src/us/index.d.ts",
+      "import": "./src/utils/crosswalk/dist/esm/src/us/index.js",
+      "default": "./src/utils/crosswalk/dist/esm/src/us/index.js"
     },
     "./crosswalk/geohash": {
-      "types": "./src/crosswalk/dist/esm/src/lookup/geohash.d.ts",
-      "import": "./src/crosswalk/dist/esm/src/lookup/geohash.js",
-      "default": "./src/crosswalk/dist/esm/src/lookup/geohash.js"
+      "types": "./src/utils/crosswalk/dist/esm/src/lookup/geohash.d.ts",
+      "import": "./src/utils/crosswalk/dist/esm/src/lookup/geohash.js",
+      "default": "./src/utils/crosswalk/dist/esm/src/lookup/geohash.js"
     },
     "./crosswalk/h3/project": {
-      "types": "./src/crosswalk/dist/esm/src/h3/project.d.ts",
-      "import": "./src/crosswalk/dist/esm/src/h3/project.js",
-      "default": "./src/crosswalk/dist/esm/src/h3/project.js"
+      "types": "./src/utils/crosswalk/dist/esm/src/h3/project.d.ts",
+      "import": "./src/utils/crosswalk/dist/esm/src/h3/project.js",
+      "default": "./src/utils/crosswalk/dist/esm/src/h3/project.js"
     },
     "./crosswalk/generated/us": {
-      "types": "./src/crosswalk/dist/esm/generated/us/index.d.ts",
-      "import": "./src/crosswalk/dist/esm/generated/us/index.js",
-      "default": "./src/crosswalk/dist/esm/generated/us/index.js"
+      "types": "./src/utils/crosswalk/dist/esm/generated/us/index.d.ts",
+      "import": "./src/utils/crosswalk/dist/esm/generated/us/index.js",
+      "default": "./src/utils/crosswalk/dist/esm/generated/us/index.js"
     },
     "./crosswalk/market-cells": {
-      "types": "./src/crosswalk/dist/esm/src/h3/market-cells.d.ts",
-      "import": "./src/crosswalk/dist/esm/src/h3/market-cells.js",
-      "default": "./src/crosswalk/dist/esm/src/h3/market-cells.js"
+      "types": "./src/utils/crosswalk/dist/esm/src/h3/market-cells.d.ts",
+      "import": "./src/utils/crosswalk/dist/esm/src/h3/market-cells.js",
+      "default": "./src/utils/crosswalk/dist/esm/src/h3/market-cells.js"
     },
     "./env": {
-      "source": "./src/env/src/index.ts",
-      "types": "./src/env/dist/esm/index.d.ts",
-      "import": "./src/env/dist/esm/index.js",
-      "default": "./src/env/dist/esm/index.js"
+      "source": "./src/utils/env/src/index.ts",
+      "types": "./src/utils/env/dist/esm/index.d.ts",
+      "import": "./src/utils/env/dist/esm/index.js",
+      "default": "./src/utils/env/dist/esm/index.js"
     },
     "./env/service-keys": {
-      "source": "./src/env/src/service-keys.ts",
-      "types": "./src/env/dist/esm/service-keys.d.ts",
-      "import": "./src/env/dist/esm/service-keys.js",
-      "default": "./src/env/dist/esm/service-keys.js"
+      "source": "./src/utils/env/src/service-keys.ts",
+      "types": "./src/utils/env/dist/esm/service-keys.d.ts",
+      "import": "./src/utils/env/dist/esm/service-keys.js",
+      "default": "./src/utils/env/dist/esm/service-keys.js"
     },
     "./env/map-credentials": {
-      "types": "./src/env/dist/esm/map-credentials.d.ts",
-      "import": "./src/env/dist/esm/map-credentials.js",
-      "default": "./src/env/dist/esm/map-credentials.js"
+      "types": "./src/utils/env/dist/esm/map-credentials.d.ts",
+      "import": "./src/utils/env/dist/esm/map-credentials.js",
+      "default": "./src/utils/env/dist/esm/map-credentials.js"
     },
     "./env/primitives": {
-      "types": "./src/env/dist/esm/primitives.d.ts",
-      "import": "./src/env/dist/esm/primitives.js",
-      "default": "./src/env/dist/esm/primitives.js"
+      "types": "./src/utils/env/dist/esm/primitives.d.ts",
+      "import": "./src/utils/env/dist/esm/primitives.js",
+      "default": "./src/utils/env/dist/esm/primitives.js"
     },
     "./env/bootstrap": {
-      "types": "./src/env/dist/esm/bootstrap.d.ts",
-      "import": "./src/env/dist/esm/bootstrap.js",
-      "default": "./src/env/dist/esm/bootstrap.js"
+      "types": "./src/utils/env/dist/esm/bootstrap.d.ts",
+      "import": "./src/utils/env/dist/esm/bootstrap.js",
+      "default": "./src/utils/env/dist/esm/bootstrap.js"
     },
     "./h3": {
-      "types": "./src/h3/dist/esm/index.d.ts",
-      "source": "./src/h3/src/index.ts",
-      "import": "./src/h3/dist/esm/index.js",
-      "default": "./src/h3/dist/esm/index.js",
-      "development": "./src/h3/dist/esm/index.js"
+      "types": "./src/utils/h3/dist/esm/index.d.ts",
+      "source": "./src/utils/h3/src/index.ts",
+      "import": "./src/utils/h3/dist/esm/index.js",
+      "default": "./src/utils/h3/dist/esm/index.js",
+      "development": "./src/utils/h3/dist/esm/index.js"
     },
     "./h3/lite": {
-      "types": "./src/h3/dist/esm/lite.d.ts",
-      "import": "./src/h3/dist/esm/lite.js",
-      "default": "./src/h3/dist/esm/lite.js"
+      "types": "./src/utils/h3/dist/esm/lite.d.ts",
+      "import": "./src/utils/h3/dist/esm/lite.js",
+      "default": "./src/utils/h3/dist/esm/lite.js"
     },
     "./h3/map-ui": {
-      "source": "./src/h3/src/map-ui.ts",
-      "types": "./src/h3/dist/esm/map-ui.d.ts",
-      "import": "./src/h3/dist/esm/map-ui.js",
-      "default": "./src/h3/dist/esm/map-ui.js"
+      "source": "./src/utils/h3/src/map-ui.ts",
+      "types": "./src/utils/h3/dist/esm/map-ui.d.ts",
+      "import": "./src/utils/h3/dist/esm/map-ui.js",
+      "default": "./src/utils/h3/dist/esm/map-ui.js"
     },
     "./h3/map-max-bounds": {
-      "source": "./src/h3/src/bounds/map-max-bounds.ts",
-      "types": "./src/h3/dist/esm/bounds/map-max-bounds.d.ts",
-      "import": "./src/h3/dist/esm/bounds/map-max-bounds.js",
-      "default": "./src/h3/dist/esm/bounds/map-max-bounds.js"
+      "source": "./src/utils/h3/src/bounds/map-max-bounds.ts",
+      "types": "./src/utils/h3/dist/esm/bounds/map-max-bounds.d.ts",
+      "import": "./src/utils/h3/dist/esm/bounds/map-max-bounds.js",
+      "default": "./src/utils/h3/dist/esm/bounds/map-max-bounds.js"
     },
     "./h3/apply-h3-map-bounds": {
-      "source": "./src/h3/src/bounds/apply-h3-map-bounds.ts",
-      "types": "./src/h3/dist/esm/bounds/apply-h3-map-bounds.d.ts",
-      "import": "./src/h3/dist/esm/bounds/apply-h3-map-bounds.js",
-      "default": "./src/h3/dist/esm/bounds/apply-h3-map-bounds.js"
+      "source": "./src/utils/h3/src/bounds/apply-h3-map-bounds.ts",
+      "types": "./src/utils/h3/dist/esm/bounds/apply-h3-map-bounds.d.ts",
+      "import": "./src/utils/h3/dist/esm/bounds/apply-h3-map-bounds.js",
+      "default": "./src/utils/h3/dist/esm/bounds/apply-h3-map-bounds.js"
     },
     "./h3/apply-h3-geo-scope-map-bounds": {
-      "source": "./src/h3/src/bounds/apply-h3-map-bounds.ts",
-      "types": "./src/h3/dist/esm/bounds/apply-h3-map-bounds.d.ts",
-      "import": "./src/h3/dist/esm/bounds/apply-h3-map-bounds.js",
-      "default": "./src/h3/dist/esm/bounds/apply-h3-map-bounds.js"
+      "source": "./src/utils/h3/src/bounds/apply-h3-map-bounds.ts",
+      "types": "./src/utils/h3/dist/esm/bounds/apply-h3-map-bounds.d.ts",
+      "import": "./src/utils/h3/dist/esm/bounds/apply-h3-map-bounds.js",
+      "default": "./src/utils/h3/dist/esm/bounds/apply-h3-map-bounds.js"
     },
     "./h3/apply-h3-pan-lock-map-bounds": {
-      "source": "./src/h3/src/bounds/apply-h3-map-bounds.ts",
-      "types": "./src/h3/dist/esm/bounds/apply-h3-map-bounds.d.ts",
-      "import": "./src/h3/dist/esm/bounds/apply-h3-map-bounds.js",
-      "default": "./src/h3/dist/esm/bounds/apply-h3-map-bounds.js"
+      "source": "./src/utils/h3/src/bounds/apply-h3-map-bounds.ts",
+      "types": "./src/utils/h3/dist/esm/bounds/apply-h3-map-bounds.d.ts",
+      "import": "./src/utils/h3/dist/esm/bounds/apply-h3-map-bounds.js",
+      "default": "./src/utils/h3/dist/esm/bounds/apply-h3-map-bounds.js"
     },
     "./h3/map-max-bounds-core": {
-      "source": "./src/h3/src/bounds/map-max-bounds-core.ts",
-      "types": "./src/h3/dist/esm/bounds/map-max-bounds-core.d.ts",
-      "import": "./src/h3/dist/esm/bounds/map-max-bounds-core.js",
-      "default": "./src/h3/dist/esm/bounds/map-max-bounds-core.js"
+      "source": "./src/utils/h3/src/bounds/map-max-bounds-core.ts",
+      "types": "./src/utils/h3/dist/esm/bounds/map-max-bounds-core.d.ts",
+      "import": "./src/utils/h3/dist/esm/bounds/map-max-bounds-core.js",
+      "default": "./src/utils/h3/dist/esm/bounds/map-max-bounds-core.js"
     },
     "./h3/cell-map-view": {
-      "source": "./src/h3/src/viewport/cell-map-view.ts",
-      "types": "./src/h3/dist/esm/viewport/cell-map-view.d.ts",
-      "import": "./src/h3/dist/esm/viewport/cell-map-view.js",
-      "default": "./src/h3/dist/esm/viewport/cell-map-view.js"
+      "source": "./src/utils/h3/src/viewport/cell-map-view.ts",
+      "types": "./src/utils/h3/dist/esm/viewport/cell-map-view.d.ts",
+      "import": "./src/utils/h3/dist/esm/viewport/cell-map-view.js",
+      "default": "./src/utils/h3/dist/esm/viewport/cell-map-view.js"
     },
     "./h3/map-camera-scope-cells": {
-      "source": "./src/h3/src/viewport/map-camera-scope-cells.ts",
-      "types": "./src/h3/dist/esm/viewport/map-camera-scope-cells.d.ts",
-      "import": "./src/h3/dist/esm/viewport/map-camera-scope-cells.js",
-      "default": "./src/h3/dist/esm/viewport/map-camera-scope-cells.js"
+      "source": "./src/utils/h3/src/viewport/map-camera-scope-cells.ts",
+      "types": "./src/utils/h3/dist/esm/viewport/map-camera-scope-cells.d.ts",
+      "import": "./src/utils/h3/dist/esm/viewport/map-camera-scope-cells.js",
+      "default": "./src/utils/h3/dist/esm/viewport/map-camera-scope-cells.js"
     },
     "./h3/map-scope-hover-h3-cells": {
-      "source": "./src/h3/src/viewport/map-scope-hover-h3-cells.ts",
-      "types": "./src/h3/dist/esm/viewport/map-scope-hover-h3-cells.d.ts",
-      "import": "./src/h3/dist/esm/viewport/map-scope-hover-h3-cells.js",
-      "default": "./src/h3/dist/esm/viewport/map-scope-hover-h3-cells.js"
+      "source": "./src/utils/h3/src/viewport/map-scope-hover-h3-cells.ts",
+      "types": "./src/utils/h3/dist/esm/viewport/map-scope-hover-h3-cells.d.ts",
+      "import": "./src/utils/h3/dist/esm/viewport/map-scope-hover-h3-cells.js",
+      "default": "./src/utils/h3/dist/esm/viewport/map-scope-hover-h3-cells.js"
     },
     "./h3/h3-pan-lock-resolution-containing-viewport": {
-      "source": "./src/h3/src/viewport/h3-pan-lock-resolution-containing-viewport.ts",
-      "types": "./src/h3/dist/esm/viewport/h3-pan-lock-resolution-containing-viewport.d.ts",
-      "import": "./src/h3/dist/esm/viewport/h3-pan-lock-resolution-containing-viewport.js",
-      "default": "./src/h3/dist/esm/viewport/h3-pan-lock-resolution-containing-viewport.js"
+      "source": "./src/utils/h3/src/viewport/h3-pan-lock-resolution-containing-viewport.ts",
+      "types": "./src/utils/h3/dist/esm/viewport/h3-pan-lock-resolution-containing-viewport.d.ts",
+      "import": "./src/utils/h3/dist/esm/viewport/h3-pan-lock-resolution-containing-viewport.js",
+      "default": "./src/utils/h3/dist/esm/viewport/h3-pan-lock-resolution-containing-viewport.js"
     },
     "./h3/map-viewport-h3": {
-      "source": "./src/h3/src/viewport/map-viewport-h3.ts",
-      "types": "./src/h3/dist/esm/viewport/map-viewport-h3.d.ts",
-      "import": "./src/h3/dist/esm/viewport/map-viewport-h3.js",
-      "default": "./src/h3/dist/esm/viewport/map-viewport-h3.js"
+      "source": "./src/utils/h3/src/viewport/map-viewport-h3.ts",
+      "types": "./src/utils/h3/dist/esm/viewport/map-viewport-h3.d.ts",
+      "import": "./src/utils/h3/dist/esm/viewport/map-viewport-h3.js",
+      "default": "./src/utils/h3/dist/esm/viewport/map-viewport-h3.js"
     },
     "./h3/cell-to-region-index": {
-      "types": "./src/h3/dist/esm/cell/cell-to-region-index.d.ts",
-      "import": "./src/h3/dist/esm/cell/cell-to-region-index.js",
-      "default": "./src/h3/dist/esm/cell/cell-to-region-index.js"
+      "types": "./src/utils/h3/dist/esm/cell/cell-to-region-index.d.ts",
+      "import": "./src/utils/h3/dist/esm/cell/cell-to-region-index.js",
+      "default": "./src/utils/h3/dist/esm/cell/cell-to-region-index.js"
     },
     "./formats": {
-      "types": "./src/formats/dist/esm/index.d.ts",
-      "import": "./src/formats/dist/esm/index.js",
-      "default": "./src/formats/dist/esm/index.js",
-      "source": "./src/formats/src/index.ts"
+      "types": "./src/utils/formats/dist/esm/index.d.ts",
+      "import": "./src/utils/formats/dist/esm/index.js",
+      "default": "./src/utils/formats/dist/esm/index.js",
+      "source": "./src/utils/formats/src/index.ts"
     },
     "./foursquare": {
-      "source": "./src/providers/foursquare/src/index.ts",
+      "source": "./src/providers/foursquare/service/index.ts",
       "types": "./src/providers/foursquare/dist/esm/index.d.ts",
       "import": "./src/providers/foursquare/dist/esm/index.js",
       "default": "./src/providers/foursquare/dist/esm/index.js"
     },
     "./foursquare/foursquare-places": {
-      "source": "./src/providers/foursquare/src/foursquare-places.ts",
+      "source": "./src/providers/foursquare/util/foursquare-places.ts",
       "types": "./src/providers/foursquare/dist/esm/foursquare-places.d.ts",
       "import": "./src/providers/foursquare/dist/esm/foursquare-places.js",
       "default": "./src/providers/foursquare/dist/esm/foursquare-places.js"
     },
     "./mapbox": {
-      "types": "./src/providers/mapbox/src/index.ts",
-      "import": "./src/providers/mapbox/src/index.ts",
-      "default": "./src/providers/mapbox/src/index.ts"
+      "types": "./src/providers/mapbox/service/index.ts",
+      "import": "./src/providers/mapbox/service/index.ts",
+      "default": "./src/providers/mapbox/service/index.ts"
     },
     "./maptiler": {
-      "types": "./src/providers/maptiler/src/index.ts",
-      "import": "./src/providers/maptiler/src/index.ts",
-      "default": "./src/providers/maptiler/src/index.ts"
+      "types": "./src/providers/maptiler/service/index.ts",
+      "import": "./src/providers/maptiler/service/index.ts",
+      "default": "./src/providers/maptiler/service/index.ts"
     },
     "./google": {
-      "types": "./src/providers/google/src/index.ts",
-      "import": "./src/providers/google/src/index.ts",
-      "default": "./src/providers/google/src/index.ts"
+      "types": "./src/providers/google/service/index.ts",
+      "import": "./src/providers/google/service/index.ts",
+      "default": "./src/providers/google/service/index.ts"
     },
     "./service": {
       "source": "./src/service/src/index.ts",
@@ -526,454 +493,340 @@
       "default": "./src/service/dist/esm/geocode-to-place-search.js"
     },
     "./ui": {
-      "source": "./src/ui/src/index.ts",
+      "source": "./src/ui/index.ts",
       "types": "./src/ui/dist/esm/index.d.ts",
       "import": "./src/ui/dist/esm/index.js",
       "require": "./src/ui/dist/cjs/index.cjs",
       "default": "./src/ui/dist/esm/index.js"
     },
+    "./ui/ions/index.css": {
+      "source": "./src/ui/tokens/ions/index.css",
+      "default": "./src/ui/tokens/ions/index.css"
+    },
     "./ui/theme.css": {
-      "source": "./src/ui/src/theme.css",
-      "types": "./src/ui/src/theme.css.d.ts",
+      "source": "./src/ui/tokens/theme.css",
+      "types": "./src/ui/theme.css.d.ts",
       "default": "./src/ui/dist/ui/theme.css"
     },
     "./ui/bootstrap/ensure-map-ready": {
-      "source": "./src/ui/src/bootstrap/ensure-map-ready.ts",
-      "types": "./src/ui/dist/esm/bootstrap/ensure-map-ready.d.ts",
-      "import": "./src/ui/dist/esm/bootstrap/ensure-map-ready.js",
-      "require": "./src/ui/dist/cjs/bootstrap/ensure-map-ready.cjs",
-      "default": "./src/ui/dist/esm/bootstrap/ensure-map-ready.js"
+      "source": "./src/ui/dev/ensure-map-ready.ts",
+      "types": "./src/ui/dist/esm/dev/ensure-map-ready.d.ts",
+      "import": "./src/ui/dist/esm/dev/ensure-map-ready.js",
+      "require": "./src/ui/dist/cjs/dev/ensure-map-ready.cjs",
+      "default": "./src/ui/dist/esm/dev/ensure-map-ready.js"
     },
     "./ui/bootstrap/vite-gk-map-hmr": {
-      "source": "./src/ui/src/bootstrap/vite-gk-map-hmr.ts",
-      "types": "./src/ui/dist/esm/bootstrap/vite-gk-map-hmr.d.ts",
-      "import": "./src/ui/dist/esm/bootstrap/vite-gk-map-hmr.js",
-      "require": "./src/ui/dist/cjs/bootstrap/vite-gk-map-hmr.cjs",
-      "default": "./src/ui/dist/esm/bootstrap/vite-gk-map-hmr.js"
+      "source": "./src/ui/dev/vite-gk-map-hmr.ts",
+      "types": "./src/ui/dist/esm/dev/vite-gk-map-hmr.d.ts",
+      "import": "./src/ui/dist/esm/dev/vite-gk-map-hmr.js",
+      "require": "./src/ui/dist/cjs/dev/vite-gk-map-hmr.cjs",
+      "default": "./src/ui/dist/esm/dev/vite-gk-map-hmr.js"
     },
     "./ui/bootstrap/vite-consumer-resolve": {
-      "source": "./src/ui/src/bootstrap/vite-consumer-resolve.ts",
-      "types": "./src/ui/dist/esm/bootstrap/vite-consumer-resolve.d.ts",
-      "import": "./src/ui/src/bootstrap/vite-consumer-resolve.ts",
-      "require": "./src/ui/dist/cjs/bootstrap/vite-consumer-resolve.cjs",
-      "default": "./src/ui/src/bootstrap/vite-consumer-resolve.ts"
+      "source": "./src/ui/dev/vite-consumer-resolve.ts",
+      "types": "./src/ui/dist/esm/dev/vite-consumer-resolve.d.ts",
+      "import": "./src/ui/dist/esm/dev/vite-consumer-resolve.js",
+      "require": "./src/ui/dist/cjs/dev/vite-consumer-resolve.cjs",
+      "default": "./src/ui/dist/esm/dev/vite-consumer-resolve.js"
     },
     "./ui/adapters/shared": {
-      "source": "./src/ui/src/adapters/shared/index.ts",
+      "source": "./src/ui/adapters/shared/index.ts",
       "types": "./src/ui/dist/esm/adapters/shared/index.d.ts",
       "import": "./src/ui/dist/esm/adapters/shared/index.js",
       "require": "./src/ui/dist/cjs/adapters/shared/index.cjs",
       "default": "./src/ui/dist/esm/adapters/shared/index.js"
     },
     "./ui/vue": {
-      "source": "./src/ui/src/adapters/vue/index.ts",
+      "source": "./src/ui/adapters/vue/index.ts",
       "types": "./src/ui/dist/esm/adapters/vue/index.d.ts",
       "import": "./src/ui/dist/esm/adapters/vue/index.js",
       "require": "./src/ui/dist/cjs/adapters/vue/index.cjs",
       "default": "./src/ui/dist/esm/adapters/vue/index.js"
     },
     "./ui/react": {
-      "source": "./src/ui/src/adapters/react/index.ts",
+      "source": "./src/ui/adapters/react/index.ts",
       "types": "./src/ui/dist/esm/adapters/react/index.d.ts",
       "import": "./src/ui/dist/esm/adapters/react/index.js",
       "require": "./src/ui/dist/cjs/adapters/react/index.cjs",
       "default": "./src/ui/dist/esm/adapters/react/index.js"
     },
     "./ui/svelte": {
-      "source": "./src/ui/src/adapters/svelte/index.ts",
+      "source": "./src/ui/adapters/svelte/index.ts",
       "types": "./src/ui/dist/esm/adapters/svelte/index.d.ts",
       "import": "./src/ui/dist/esm/adapters/svelte/index.js",
       "require": "./src/ui/dist/cjs/adapters/svelte/index.cjs",
       "default": "./src/ui/dist/esm/adapters/svelte/index.js"
     },
     "./ui/shared-points": {
-      "source": "./src/ui/src/shared-points.ts",
-      "types": "./src/ui/dist/esm/shared-points.d.ts",
-      "import": "./src/ui/dist/esm/shared-points.js",
-      "default": "./src/ui/dist/esm/shared-points.js"
+      "source": "./src/ui/core/shared-points.ts",
+      "types": "./src/ui/dist/esm/core/shared-points.d.ts",
+      "import": "./src/ui/dist/esm/core/shared-points.js",
+      "default": "./src/ui/dist/esm/core/shared-points.js"
     },
     "./ui/shared-points/paint": {
-      "source": "./src/ui/src/utils/paint/shared-point-paint.ts",
-      "types": "./src/ui/dist/esm/utils/paint/shared-point-paint.d.ts",
-      "import": "./src/ui/dist/esm/utils/paint/shared-point-paint.js",
-      "default": "./src/ui/dist/esm/utils/paint/shared-point-paint.js"
+      "source": "./src/ui/core/facades/shared-points-paint.ts",
+      "types": "./src/ui/dist/esm/core/facades/shared-points-paint.d.ts",
+      "import": "./src/ui/dist/esm/core/facades/shared-points-paint.js",
+      "default": "./src/ui/dist/esm/core/facades/shared-points-paint.js"
     },
     "./ui/lazy-popup": {
-      "source": "./src/ui/src/lazy-popup.ts",
-      "types": "./src/ui/dist/esm/lazy-popup.d.ts",
-      "import": "./src/ui/dist/esm/lazy-popup.js",
-      "require": "./src/ui/dist/cjs/lazy-popup.cjs",
-      "default": "./src/ui/dist/esm/lazy-popup.js"
+      "source": "./src/ui/core/lazy-popup.ts",
+      "types": "./src/ui/dist/esm/core/lazy-popup.d.ts",
+      "import": "./src/ui/dist/esm/core/lazy-popup.js",
+      "require": "./src/ui/dist/cjs/core/lazy-popup.cjs",
+      "default": "./src/ui/dist/esm/core/lazy-popup.js"
     },
     "./ui/map-facet-filters": {
-      "source": "./src/ui/src/map-facet-filters.ts",
-      "types": "./src/ui/dist/esm/map-facet-filters.d.ts",
-      "import": "./src/ui/dist/esm/map-facet-filters.js",
-      "require": "./src/ui/dist/cjs/map-facet-filters.cjs",
-      "default": "./src/ui/dist/esm/map-facet-filters.js"
+      "source": "./src/ui/core/map-facet-filters.ts",
+      "types": "./src/ui/dist/esm/core/map-facet-filters.d.ts",
+      "import": "./src/ui/dist/esm/core/map-facet-filters.js",
+      "require": "./src/ui/dist/cjs/core/map-facet-filters.cjs",
+      "default": "./src/ui/dist/esm/core/map-facet-filters.js"
     },
     "./ui/layer-styles": {
-      "source": "./src/ui/src/utils/layer-styles.ts",
-      "types": "./src/ui/dist/esm/utils/layer-styles.d.ts",
-      "import": "./src/ui/dist/esm/utils/layer-styles.js",
-      "default": "./src/ui/dist/esm/utils/layer-styles.js"
+      "source": "./src/ui/core/facades/layer-styles.ts",
+      "types": "./src/ui/dist/esm/core/facades/layer-styles.d.ts",
+      "import": "./src/ui/dist/esm/core/facades/layer-styles.js",
+      "default": "./src/ui/dist/esm/core/facades/layer-styles.js"
     },
     "./ui/layer-stack": {
-      "source": "./src/ui/src/utils/layer-stack.ts",
-      "types": "./src/ui/dist/esm/utils/layer-stack.d.ts",
-      "import": "./src/ui/dist/esm/utils/layer-stack.js",
-      "require": "./src/ui/dist/cjs/utils/layer-stack.cjs",
-      "default": "./src/ui/dist/esm/utils/layer-stack.js"
+      "source": "./src/ui/core/facades/layer-stack.ts",
+      "types": "./src/ui/dist/esm/core/facades/layer-stack.d.ts",
+      "import": "./src/ui/dist/esm/core/facades/layer-stack.js",
+      "require": "./src/ui/dist/cjs/core/facades/layer-stack.cjs",
+      "default": "./src/ui/dist/esm/core/facades/layer-stack.js"
     },
     "./ui/layer-datasets": {
-      "source": "./src/ui/src/components/elements/layer/layer-datasets.ts",
-      "types": "./src/ui/dist/esm/components/elements/layer/layer-datasets.d.ts",
-      "import": "./src/ui/dist/esm/components/elements/layer/layer-datasets.js",
-      "require": "./src/ui/dist/cjs/components/elements/layer/layer-datasets.cjs",
-      "default": "./src/ui/dist/esm/components/elements/layer/layer-datasets.js"
+      "source": "./src/ui/components/organisms/layer/layer-datasets.ts",
+      "types": "./src/ui/dist/esm/components/organisms/layer/layer-datasets.d.ts",
+      "import": "./src/ui/dist/esm/components/organisms/layer/layer-datasets.js",
+      "require": "./src/ui/dist/cjs/components/organisms/layer/layer-datasets.cjs",
+      "default": "./src/ui/dist/esm/components/organisms/layer/layer-datasets.js"
     },
     "./ui/layer-dataset-shared": {
-      "source": "./src/ui/src/components/elements/layer/layer-dataset-shared.ts",
-      "types": "./src/ui/dist/esm/components/elements/layer/layer-dataset-shared.d.ts",
-      "import": "./src/ui/dist/esm/components/elements/layer/layer-dataset-shared.js",
-      "require": "./src/ui/dist/cjs/components/elements/layer/layer-dataset-shared.cjs",
-      "default": "./src/ui/dist/esm/components/elements/layer/layer-dataset-shared.js"
-    },
-    "./ui/boundary-outline-controller": {
-      "source": "./src/ui/src/utils/boundary-outline-controller.ts",
-      "types": "./src/ui/dist/esm/utils/boundary-outline-controller.d.ts",
-      "import": "./src/ui/dist/esm/utils/boundary-outline-controller.js",
-      "require": "./src/ui/dist/cjs/utils/boundary-outline-controller.cjs",
-      "default": "./src/ui/dist/esm/utils/boundary-outline-controller.js"
-    },
-    "./ui/boundary-map": {
-      "source": "./src/ui/src/utils/boundary-map.ts",
-      "types": "./src/ui/dist/esm/utils/boundary-map.d.ts",
-      "import": "./src/ui/dist/esm/utils/boundary-map.js",
-      "require": "./src/ui/dist/cjs/utils/boundary-map.cjs",
-      "default": "./src/ui/dist/esm/utils/boundary-map.js"
-    },
-    "./ui/choropleth-fill-layer": {
-      "source": "./src/ui/src/utils/choropleth-fill-layer.ts",
-      "types": "./src/ui/dist/esm/utils/choropleth-fill-layer.d.ts",
-      "import": "./src/ui/dist/esm/utils/choropleth-fill-layer.js",
-      "require": "./src/ui/dist/cjs/utils/choropleth-fill-layer.cjs",
-      "default": "./src/ui/dist/esm/utils/choropleth-fill-layer.js"
-    },
-    "./ui/choropleth-fill-paint": {
-      "source": "./src/ui/src/utils/choropleth-fill-paint.ts",
-      "types": "./src/ui/dist/esm/utils/choropleth-fill-paint.d.ts",
-      "import": "./src/ui/dist/esm/utils/choropleth-fill-paint.js",
-      "require": "./src/ui/dist/cjs/utils/choropleth-fill-paint.cjs",
-      "default": "./src/ui/dist/esm/utils/choropleth-fill-paint.js"
-    },
-    "./ui/geojson-source-options": {
-      "source": "./src/ui/src/utils/geojson-source-options.ts",
-      "types": "./src/ui/dist/esm/utils/geojson-source-options.d.ts",
-      "import": "./src/ui/dist/esm/utils/geojson-source-options.js",
-      "require": "./src/ui/dist/cjs/utils/geojson-source-options.cjs",
-      "default": "./src/ui/dist/esm/utils/geojson-source-options.js"
-    },
-    "./ui/fill-antialias": {
-      "source": "./src/ui/src/utils/fill-antialias.ts",
-      "types": "./src/ui/dist/esm/utils/fill-antialias.d.ts",
-      "import": "./src/ui/dist/esm/utils/fill-antialias.js",
-      "require": "./src/ui/dist/cjs/utils/fill-antialias.cjs",
-      "default": "./src/ui/dist/esm/utils/fill-antialias.js"
-    },
-    "./ui/map-terrain-disable": {
-      "source": "./src/ui/src/utils/map-terrain-disable.ts",
-      "types": "./src/ui/dist/esm/utils/map-terrain-disable.d.ts",
-      "import": "./src/ui/dist/esm/utils/map-terrain-disable.js",
-      "require": "./src/ui/dist/cjs/utils/map-terrain-disable.cjs",
-      "default": "./src/ui/dist/esm/utils/map-terrain-disable.js"
+      "source": "./src/ui/components/organisms/layer/layer-dataset-shared.ts",
+      "types": "./src/ui/dist/esm/components/organisms/layer/layer-dataset-shared.d.ts",
+      "import": "./src/ui/dist/esm/components/organisms/layer/layer-dataset-shared.js",
+      "require": "./src/ui/dist/cjs/components/organisms/layer/layer-dataset-shared.cjs",
+      "default": "./src/ui/dist/esm/components/organisms/layer/layer-dataset-shared.js"
     },
     "./ui/map-events": {
-      "source": "./src/ui/src/utils/map-events.ts",
-      "types": "./src/ui/dist/esm/utils/map-events.d.ts",
-      "import": "./src/ui/dist/esm/utils/map-events.js",
-      "require": "./src/ui/dist/cjs/utils/map-events.cjs",
-      "default": "./src/ui/dist/esm/utils/map-events.js"
+      "source": "./src/ui/core/facades/map-events.ts",
+      "types": "./src/ui/dist/esm/core/facades/map-events.d.ts",
+      "import": "./src/ui/dist/esm/core/facades/map-events.js",
+      "require": "./src/ui/dist/cjs/core/facades/map-events.cjs",
+      "default": "./src/ui/dist/esm/core/facades/map-events.js"
     },
     "./ui/map-utils": {
-      "source": "./src/ui/src/utils/map-utils.ts",
-      "types": "./src/ui/dist/esm/utils/map-utils.d.ts",
-      "import": "./src/ui/dist/esm/utils/map-utils.js",
-      "require": "./src/ui/dist/cjs/utils/map-utils.cjs",
-      "default": "./src/ui/dist/esm/utils/map-utils.js"
+      "source": "./src/ui/core/facades/map-utils.ts",
+      "types": "./src/ui/dist/esm/core/facades/map-utils.d.ts",
+      "import": "./src/ui/dist/esm/core/facades/map-utils.js",
+      "require": "./src/ui/dist/cjs/core/facades/map-utils.cjs",
+      "default": "./src/ui/dist/esm/core/facades/map-utils.js"
     },
     "./ui/preserve-custom-style-overlays": {
-      "source": "./src/ui/src/utils/preserve-custom-style-overlays.ts",
-      "types": "./src/ui/dist/esm/utils/preserve-custom-style-overlays.d.ts",
-      "import": "./src/ui/dist/esm/utils/preserve-custom-style-overlays.js",
-      "require": "./src/ui/dist/cjs/utils/preserve-custom-style-overlays.cjs",
-      "default": "./src/ui/dist/esm/utils/preserve-custom-style-overlays.js"
+      "source": "./src/ui/components/organisms/map/style/preserve-custom-style-overlays.ts",
+      "types": "./src/ui/dist/esm/components/organisms/map/style/preserve-custom-style-overlays.d.ts",
+      "import": "./src/ui/dist/esm/components/organisms/map/style/preserve-custom-style-overlays.js",
+      "require": "./src/ui/dist/cjs/components/organisms/map/style/preserve-custom-style-overlays.cjs",
+      "default": "./src/ui/dist/esm/components/organisms/map/style/preserve-custom-style-overlays.js"
     },
     "./ui/sync-gk-map-child-attributes": {
-      "source": "./src/ui/src/utils/sync-gk-map-child-attributes.ts",
-      "types": "./src/ui/dist/esm/utils/sync-gk-map-child-attributes.d.ts",
-      "import": "./src/ui/dist/esm/utils/sync-gk-map-child-attributes.js",
-      "require": "./src/ui/dist/cjs/utils/sync-gk-map-child-attributes.cjs",
-      "default": "./src/ui/dist/esm/utils/sync-gk-map-child-attributes.js"
+      "source": "./src/ui/components/organisms/map/sync-gk-map-child-attributes.ts",
+      "types": "./src/ui/dist/esm/components/organisms/map/sync-gk-map-child-attributes.d.ts",
+      "import": "./src/ui/dist/esm/components/organisms/map/sync-gk-map-child-attributes.js",
+      "require": "./src/ui/dist/cjs/components/organisms/map/sync-gk-map-child-attributes.cjs",
+      "default": "./src/ui/dist/esm/components/organisms/map/sync-gk-map-child-attributes.js"
     },
     "./ui/gk-h3-scope-paint": {
-      "source": "./src/ui/src/utils/gk-h3-scope-paint.ts",
-      "types": "./src/ui/dist/esm/utils/gk-h3-scope-paint.d.ts",
-      "import": "./src/ui/dist/esm/utils/gk-h3-scope-paint.js",
-      "require": "./src/ui/dist/cjs/utils/gk-h3-scope-paint.cjs",
-      "default": "./src/ui/dist/esm/utils/gk-h3-scope-paint.js"
+      "source": "./src/ui/components/organisms/map/gk-h3-scope-paint.ts",
+      "types": "./src/ui/dist/esm/components/organisms/map/gk-h3-scope-paint.d.ts",
+      "import": "./src/ui/dist/esm/components/organisms/map/gk-h3-scope-paint.js",
+      "require": "./src/ui/dist/cjs/components/organisms/map/gk-h3-scope-paint.cjs",
+      "default": "./src/ui/dist/esm/components/organisms/map/gk-h3-scope-paint.js"
     },
     "./ui/map-view-scope": {
-      "source": "./src/ui/src/map-view-scope/index.ts",
-      "types": "./src/ui/dist/esm/map-view-scope/index.d.ts",
-      "import": "./src/ui/dist/esm/map-view-scope/index.js",
-      "require": "./src/ui/dist/cjs/map-view-scope/index.cjs",
-      "default": "./src/ui/dist/esm/map-view-scope/index.js"
+      "source": "./src/ui/core/map-view-scope/index.ts",
+      "types": "./src/ui/dist/esm/core/map-view-scope/index.d.ts",
+      "import": "./src/ui/dist/esm/core/map-view-scope/index.js",
+      "require": "./src/ui/dist/cjs/core/map-view-scope/index.cjs",
+      "default": "./src/ui/dist/esm/core/map-view-scope/index.js"
     },
     "./ui/gk-h3-map-camera-scope": {
-      "source": "./src/ui/src/utils/gk-h3-map-camera-scope.ts",
-      "types": "./src/ui/dist/esm/utils/gk-h3-map-camera-scope.d.ts",
-      "import": "./src/ui/dist/esm/utils/gk-h3-map-camera-scope.js",
-      "require": "./src/ui/dist/cjs/utils/gk-h3-map-camera-scope.cjs",
-      "default": "./src/ui/dist/esm/utils/gk-h3-map-camera-scope.js"
-    },
-    "./ui/map-navigation-limit-logging": {
-      "source": "./src/ui/src/utils/map-navigation-limit-logging.ts",
-      "types": "./src/ui/dist/esm/utils/map-navigation-limit-logging.d.ts",
-      "import": "./src/ui/dist/esm/utils/map-navigation-limit-logging.js",
-      "require": "./src/ui/dist/cjs/utils/map-navigation-limit-logging.cjs",
-      "default": "./src/ui/dist/esm/utils/map-navigation-limit-logging.js"
-    },
-    "./ui/h3-grid-layer-controller": {
-      "source": "./src/ui/src/utils/h3-grid-layer-controller.ts",
-      "types": "./src/ui/dist/esm/utils/h3-grid-layer-controller.d.ts",
-      "import": "./src/ui/dist/esm/utils/h3-grid-layer-controller.js",
-      "require": "./src/ui/dist/cjs/utils/h3-grid-layer-controller.cjs",
-      "default": "./src/ui/dist/esm/utils/h3-grid-layer-controller.js"
-    },
-    "./ui/lazy-choropleth-controller": {
-      "source": "./src/ui/src/utils/lazy-choropleth-controller.ts",
-      "types": "./src/ui/dist/esm/utils/lazy-choropleth-controller.d.ts",
-      "import": "./src/ui/dist/esm/utils/lazy-choropleth-controller.js",
-      "require": "./src/ui/dist/cjs/utils/lazy-choropleth-controller.cjs",
-      "default": "./src/ui/dist/esm/utils/lazy-choropleth-controller.js"
+      "source": "./src/ui/core/map-view-scope/gk-h3-map-camera-scope.ts",
+      "types": "./src/ui/dist/esm/core/map-view-scope/gk-h3-map-camera-scope.d.ts",
+      "import": "./src/ui/dist/esm/core/map-view-scope/gk-h3-map-camera-scope.js",
+      "require": "./src/ui/dist/cjs/core/map-view-scope/gk-h3-map-camera-scope.cjs",
+      "default": "./src/ui/dist/esm/core/map-view-scope/gk-h3-map-camera-scope.js"
     },
     "./ui/shared-point-map-orchestrator": {
-      "source": "./src/ui/src/utils/shared-point-map-orchestrator.ts",
-      "types": "./src/ui/dist/esm/utils/shared-point-map-orchestrator.d.ts",
-      "import": "./src/ui/dist/esm/utils/shared-point-map-orchestrator.js",
-      "require": "./src/ui/dist/cjs/utils/shared-point-map-orchestrator.cjs",
-      "default": "./src/ui/dist/esm/utils/shared-point-map-orchestrator.js"
+      "source": "./src/ui/core/facades/shared-point-map-orchestrator.ts",
+      "types": "./src/ui/dist/esm/core/facades/shared-point-map-orchestrator.d.ts",
+      "import": "./src/ui/dist/esm/core/facades/shared-point-map-orchestrator.js",
+      "require": "./src/ui/dist/cjs/core/facades/shared-point-map-orchestrator.cjs",
+      "default": "./src/ui/dist/esm/core/facades/shared-point-map-orchestrator.js"
     },
     "./ui/shared-point-controller": {
-      "source": "./src/ui/src/utils/shared-point-layer-controller.ts",
-      "types": "./src/ui/dist/esm/utils/shared-point-layer-controller.d.ts",
-      "import": "./src/ui/dist/esm/utils/shared-point-layer-controller.js",
-      "require": "./src/ui/dist/cjs/utils/shared-point-layer-controller.cjs",
-      "default": "./src/ui/dist/esm/utils/shared-point-layer-controller.js"
-    },
-    "./ui/gk-dma-layer-bind": {
-      "source": "./src/ui/src/utils/gk-dma-layer-bind.ts",
-      "types": "./src/ui/dist/esm/utils/gk-dma-layer-bind.d.ts",
-      "import": "./src/ui/dist/esm/utils/gk-dma-layer-bind.js",
-      "require": "./src/ui/dist/cjs/utils/gk-dma-layer-bind.cjs",
-      "default": "./src/ui/dist/esm/utils/gk-dma-layer-bind.js"
-    },
-    "./ui/feature-state-hover": {
-      "source": "./src/ui/src/utils/feature-state-hover.ts",
-      "types": "./src/ui/dist/esm/utils/feature-state-hover.d.ts",
-      "import": "./src/ui/dist/esm/utils/feature-state-hover.js",
-      "require": "./src/ui/dist/cjs/utils/feature-state-hover.cjs",
-      "default": "./src/ui/dist/esm/utils/feature-state-hover.js"
+      "source": "./src/ui/core/facades/shared-point-controller.ts",
+      "types": "./src/ui/dist/esm/core/facades/shared-point-controller.d.ts",
+      "import": "./src/ui/dist/esm/core/facades/shared-point-controller.js",
+      "require": "./src/ui/dist/cjs/core/facades/shared-point-controller.cjs",
+      "default": "./src/ui/dist/esm/core/facades/shared-point-controller.js"
     },
     "./ui/debug/layer-draw-profiler": {
-      "source": "./src/ui/src/debug/layer-draw-profiler.ts",
-      "types": "./src/ui/dist/esm/debug/layer-draw-profiler.d.ts",
-      "import": "./src/ui/dist/esm/debug/layer-draw-profiler.js",
-      "require": "./src/ui/dist/cjs/debug/layer-draw-profiler.cjs",
-      "default": "./src/ui/dist/esm/debug/layer-draw-profiler.js"
-    },
-    "./ui/outline-ops": {
-      "source": "./src/ui/src/utils/outline-ops.ts",
-      "types": "./src/ui/dist/esm/utils/outline-ops.d.ts",
-      "import": "./src/ui/dist/esm/utils/outline-ops.js",
-      "require": "./src/ui/dist/cjs/utils/outline-ops.cjs",
-      "default": "./src/ui/dist/esm/utils/outline-ops.js"
-    },
-    "./ui/boundary-outline-preset": {
-      "source": "./src/ui/src/utils/boundary-outline-preset.ts",
-      "types": "./src/ui/dist/esm/utils/boundary-outline-preset.d.ts",
-      "import": "./src/ui/dist/esm/utils/boundary-outline-preset.js",
-      "require": "./src/ui/dist/cjs/utils/boundary-outline-preset.cjs",
-      "default": "./src/ui/dist/esm/utils/boundary-outline-preset.js"
-    },
-    "./ui/controls/actions": {
-      "source": "./src/ui/src/components/controls/actions-control.ts",
-      "types": "./src/ui/dist/esm/components/controls/actions-control.d.ts",
-      "import": "./src/ui/dist/esm/components/controls/actions-control.js",
-      "default": "./src/ui/dist/esm/components/controls/actions-control.js"
-    },
-    "./ui/controls/fullscreen": {
-      "source": "./src/ui/src/components/controls/fullscreen-control.ts",
-      "types": "./src/ui/dist/esm/components/controls/fullscreen-control.d.ts",
-      "import": "./src/ui/dist/esm/components/controls/fullscreen-control.js",
-      "default": "./src/ui/dist/esm/components/controls/fullscreen-control.js"
-    },
-    "./ui/controls/navigation": {
-      "source": "./src/ui/src/components/controls/navigation-control.ts",
-      "types": "./src/ui/dist/esm/components/controls/navigation-control.d.ts",
-      "import": "./src/ui/dist/esm/components/controls/navigation-control.js",
-      "default": "./src/ui/dist/esm/components/controls/navigation-control.js"
-    },
-    "./ui/controls/terrain": {
-      "source": "./src/ui/src/components/controls/terrain-control.ts",
-      "types": "./src/ui/dist/esm/components/controls/terrain-control.d.ts",
-      "import": "./src/ui/dist/esm/components/controls/terrain-control.js",
-      "default": "./src/ui/dist/esm/components/controls/terrain-control.js"
-    },
-    "./ui/controls/saved-scope": {
-      "source": "./src/ui/src/components/controls/saved-scope-control.ts",
-      "types": "./src/ui/dist/esm/components/controls/saved-scope-control.d.ts",
-      "import": "./src/ui/dist/esm/components/controls/saved-scope-control.js",
-      "default": "./src/ui/dist/esm/components/controls/saved-scope-control.js"
-    },
-    "./ui/controls/layer-toggles": {
-      "source": "./src/ui/src/components/controls/layer-toggles-control.ts",
-      "types": "./src/ui/dist/esm/components/controls/layer-toggles-control.d.ts",
-      "import": "./src/ui/dist/esm/components/controls/layer-toggles-control.js",
-      "default": "./src/ui/dist/esm/components/controls/layer-toggles-control.js"
-    },
-    "./ui/elements/isochrone": {
-      "source": "./src/ui/src/components/elements/isochrone/isochrone.ts",
-      "types": "./src/ui/dist/esm/components/elements/isochrone/isochrone.d.ts",
-      "import": "./src/ui/dist/esm/components/elements/isochrone/isochrone.js",
-      "default": "./src/ui/dist/esm/components/elements/isochrone/isochrone.js"
-    },
-    "./ui/elements/layer": {
-      "source": "./src/ui/src/components/elements/layer/layer.ts",
-      "types": "./src/ui/dist/esm/components/elements/layer/layer.d.ts",
-      "import": "./src/ui/dist/esm/components/elements/layer/layer.js",
-      "default": "./src/ui/dist/esm/components/elements/layer/layer.js"
-    },
-    "./ui/elements/map-collection": {
-      "source": "./src/ui/src/components/elements/map-collection/map-collection.ts",
-      "types": "./src/ui/dist/esm/components/elements/map-collection/map-collection.d.ts",
-      "import": "./src/ui/dist/esm/components/elements/map-collection/map-collection.js",
-      "default": "./src/ui/dist/esm/components/elements/map-collection/map-collection.js"
-    },
-    "./ui/elements/popup": {
-      "source": "./src/ui/src/components/elements/popup/popup.ts",
-      "types": "./src/ui/dist/esm/components/elements/popup/popup.d.ts",
-      "import": "./src/ui/dist/esm/components/elements/popup/popup.js",
-      "default": "./src/ui/dist/esm/components/elements/popup/popup.js"
+      "source": "./src/ui/core/layer-draw-profiler.ts",
+      "types": "./src/ui/dist/esm/core/layer-draw-profiler.d.ts",
+      "import": "./src/ui/dist/esm/core/layer-draw-profiler.js",
+      "require": "./src/ui/dist/cjs/core/layer-draw-profiler.cjs",
+      "default": "./src/ui/dist/esm/core/layer-draw-profiler.js"
     },
     "./ui/lifecycle": {
-      "source": "./src/ui/src/lifecycle.ts",
-      "types": "./src/ui/dist/esm/lifecycle.d.ts",
-      "import": "./src/ui/dist/esm/lifecycle.js",
+      "source": "./src/ui/core/lifecycle.ts",
+      "types": "./src/ui/dist/esm/core/lifecycle.d.ts",
+      "import": "./src/ui/dist/esm/core/lifecycle.js",
       "require": "./src/ui/dist/cjs/lifecycle.cjs",
-      "default": "./src/ui/dist/esm/lifecycle.js"
+      "default": "./src/ui/dist/esm/core/lifecycle.js"
     },
-    "./ui/dev-proxy/maptiler": {
-      "source": "./src/ui/src/dev-proxy/maptiler-dev-proxy.ts",
-      "types": "./src/ui/dist/esm/dev-proxy/maptiler-dev-proxy.d.ts",
-      "import": "./src/ui/dist/esm/dev-proxy/maptiler-dev-proxy.js",
-      "default": "./src/ui/dist/esm/dev-proxy/maptiler-dev-proxy.js"
-    },
-    "./ui/elements-lite": {
-      "source": "./src/ui/src/elements-lite.ts",
-      "types": "./src/ui/dist/esm/elements-lite.d.ts",
-      "import": "./src/ui/dist/esm/elements-lite.js",
-      "require": "./src/ui/dist/cjs/elements-lite.cjs",
-      "default": "./src/ui/dist/esm/elements-lite.js"
-    },
-    "./ui/elements-lite/register": {
-      "source": "./src/ui/src/elements-lite/register.ts",
-      "types": "./src/ui/dist/esm/elements-lite/register.d.ts",
-      "import": "./src/ui/dist/esm/elements-lite/register.js",
-      "require": "./src/ui/dist/cjs/elements-lite/register.cjs",
-      "default": "./src/ui/dist/esm/elements-lite/register.js"
-    },
-    "./ui/elements/map": {
-      "source": "./src/ui/src/components/elements/map/map.ts",
-      "types": "./src/ui/dist/esm/components/elements/map/map.d.ts",
-      "import": "./src/ui/dist/esm/components/elements/map/map.js",
-      "default": "./src/ui/dist/esm/components/elements/map/map.js"
-    },
-    "./ui/elements/point": {
-      "source": "./src/ui/src/components/elements/point/point-static-factory.ts",
-      "types": "./src/ui/dist/esm/components/elements/point/point-static-factory.d.ts",
-      "import": "./src/ui/dist/esm/components/elements/point/point-static-factory.js",
-      "default": "./src/ui/dist/esm/components/elements/point/point-static-factory.js"
-    },
-    "./ui/elements/point-visual": {
-      "source": "./src/ui/src/components/elements/point/point-visual.ts",
-      "types": "./src/ui/dist/esm/components/elements/point/point-visual.d.ts",
-      "import": "./src/ui/dist/esm/components/elements/point/point-visual.js",
-      "default": "./src/ui/dist/esm/components/elements/point/point-visual.js"
-    },
-    "./ui/elements/h3": {
-      "source": "./src/ui/src/components/elements/h3.ts",
-      "types": "./src/ui/dist/esm/components/elements/h3.d.ts",
-      "import": "./src/ui/dist/esm/components/elements/h3.js",
-      "default": "./src/ui/dist/esm/components/elements/h3.js"
-    },
+    "./ui/dev-proxy/maptiler": "./utils/config/maptiler-dev-proxy",
     "./ui/storage": {
-      "types": "./src/ui/dist/esm/storage/index.d.ts",
-      "import": "./src/ui/dist/esm/storage/index.js",
-      "default": "./src/ui/dist/esm/storage/index.js"
+      "types": "./src/ui/dist/esm/core/storage/index.d.ts",
+      "import": "./src/ui/dist/esm/core/storage/index.js",
+      "default": "./src/ui/dist/esm/core/storage/index.js"
     },
     "./ui/geojson-loader": {
-      "types": "./src/ui/dist/esm/geojson-loader/index.d.ts",
-      "import": "./src/ui/dist/esm/geojson-loader/index.js",
-      "default": "./src/ui/dist/esm/geojson-loader/index.js"
+      "types": "./src/ui/dist/esm/core/geojson-loader/index.d.ts",
+      "import": "./src/ui/dist/esm/core/geojson-loader/index.js",
+      "default": "./src/ui/dist/esm/core/geojson-loader/index.js"
     },
-    "./ui/config/map-style": {
-      "types": "./src/ui/dist/esm/config/map-style.d.ts",
-      "import": "./src/ui/dist/esm/config/map-style.js",
-      "default": "./src/ui/dist/esm/config/map-style.js"
-    },
-    "./ui/config/tile-cdn": {
-      "types": "./src/ui/dist/esm/config/tile-cdn.d.ts",
-      "import": "./src/ui/dist/esm/config/tile-cdn.js",
-      "default": "./src/ui/dist/esm/config/tile-cdn.js"
-    },
-    "./ui/config/geo-proxy": {
-      "source": "./src/ui/src/config/geo-proxy.ts",
-      "types": "./src/ui/dist/esm/config/geo-proxy.d.ts",
-      "import": "./src/ui/dist/esm/config/geo-proxy.js",
-      "default": "./src/ui/dist/esm/config/geo-proxy.js"
-    },
-    "./ui/config/maptiler-dev-proxy": {
-      "source": "./src/ui/src/config/maptiler-dev-proxy.ts",
-      "types": "./src/ui/dist/esm/config/maptiler-dev-proxy.d.ts",
-      "import": "./src/ui/dist/esm/config/maptiler-dev-proxy.js",
-      "default": "./src/ui/dist/esm/config/maptiler-dev-proxy.js"
-    },
+    "./utils/config/map-style": "./core/config/map-style",
+    "./utils/config/tile-cdn": "./core/config/tile-cdn",
+    "./utils/config/geo-proxy": "./core/config/geo-proxy",
+    "./utils/config/maptiler-dev-proxy": "./core/config/maptiler-dev-proxy",
     "./ui/storage/map-local-store": {
-      "types": "./src/ui/dist/esm/storage/map-local-store.d.ts",
-      "import": "./src/ui/dist/esm/storage/map-local-store.js",
-      "default": "./src/ui/dist/esm/storage/map-local-store.js"
+      "types": "./src/ui/dist/esm/core/storage/map-local-store.d.ts",
+      "import": "./src/ui/dist/esm/core/storage/map-local-store.js",
+      "default": "./src/ui/dist/esm/core/storage/map-local-store.js"
     },
     "./ui/storage/map-offline-tile-cache": {
-      "types": "./src/ui/dist/esm/storage/map-offline-tile-cache.d.ts",
-      "import": "./src/ui/dist/esm/storage/map-offline-tile-cache.js",
-      "default": "./src/ui/dist/esm/storage/map-offline-tile-cache.js"
+      "types": "./src/ui/dist/esm/core/storage/map-offline-tile-cache.d.ts",
+      "import": "./src/ui/dist/esm/core/storage/map-offline-tile-cache.js",
+      "default": "./src/ui/dist/esm/core/storage/map-offline-tile-cache.js"
     },
     "./ui/storage/indexed-db": {
-      "types": "./src/ui/dist/esm/storage/indexed-db.d.ts",
-      "import": "./src/ui/dist/esm/storage/indexed-db.js",
-      "default": "./src/ui/dist/esm/storage/indexed-db.js"
+      "types": "./src/ui/dist/esm/core/storage/indexed-db.d.ts",
+      "import": "./src/ui/dist/esm/core/storage/indexed-db.js",
+      "default": "./src/ui/dist/esm/core/storage/indexed-db.js"
     },
     "./ui/storage/map-offline-context-loader": {
-      "types": "./src/ui/dist/esm/storage/map-offline-context-loader.d.ts",
-      "import": "./src/ui/dist/esm/storage/map-offline-context-loader.js",
-      "default": "./src/ui/dist/esm/storage/map-offline-context-loader.js"
+      "types": "./src/ui/dist/esm/core/storage/map-offline-context-loader.d.ts",
+      "import": "./src/ui/dist/esm/core/storage/map-offline-context-loader.js",
+      "default": "./src/ui/dist/esm/core/storage/map-offline-context-loader.js"
     },
     "./ui/geojson-loader/shard-loader": {
-      "types": "./src/ui/dist/esm/geojson-loader/shard-loader.d.ts",
-      "import": "./src/ui/dist/esm/geojson-loader/shard-loader.js",
-      "default": "./src/ui/dist/esm/geojson-loader/shard-loader.js"
+      "types": "./src/ui/dist/esm/core/geojson-loader/shard-loader.d.ts",
+      "import": "./src/ui/dist/esm/core/geojson-loader/shard-loader.js",
+      "default": "./src/ui/dist/esm/core/geojson-loader/shard-loader.js"
+    },
+    "./ui/organisms/layer": {
+      "source": "./src/ui/components/organisms/layer/public-api.ts",
+      "types": "./src/ui/dist/esm/components/organisms/layer/public-api.d.ts",
+      "import": "./src/ui/dist/esm/components/organisms/layer/public-api.js",
+      "require": "./src/ui/dist/cjs/components/organisms/layer/public-api.cjs",
+      "default": "./src/ui/dist/esm/components/organisms/layer/public-api.js"
+    },
+    "./ui/organisms/map": {
+      "source": "./src/ui/components/organisms/map/map.ts",
+      "types": "./src/ui/dist/esm/components/organisms/map/map.d.ts",
+      "import": "./src/ui/dist/esm/components/organisms/map/map.js",
+      "require": "./src/ui/dist/cjs/components/organisms/map/map.cjs",
+      "default": "./src/ui/dist/esm/components/organisms/map/map.js"
+    },
+    "./utils": "./core",
+    "./utils/bounds": "./core/bounds",
+    "./utils/contract": "./core/contract",
+    "./utils/coordinates": "./core/coordinates",
+    "./utils/distance": "./core/distance",
+    "./utils/geohash": "./core/geohash",
+    "./utils/geojson": "./core/geojson",
+    "./utils/h3": "./h3",
+    "./utils/h3/lite": "./h3/lite",
+    "./utils/normalize": "./core/normalize",
+    "./utils/simplify": "./core/simplify",
+    "./utils/spatial": "./core/spatial",
+    "./utils/spatial/decode": "./core/spatial/decode",
+    "./utils/static-map": "./core/static-map",
+    "./utils/turf": "./core/turf",
+    "./utils/types": "./core/types",
+    "./utils/types/env": {
+      "source": "./src/utils/env/src/types/env.ts",
+      "types": "./src/utils/env/dist/esm/types/env.d.ts",
+      "import": "./src/utils/env/dist/esm/types/env.js",
+      "default": "./src/utils/env/dist/esm/types/env.js"
+    },
+    "./utils/types/geojson-loader": "./core/types/geojson-loader",
+    "./utils/types/map-display": "./core/types/map-display",
+    "./utils/types/map-provider": "./core/types/map-provider",
+    "./utils/h3/cell-to-region-index": "./h3/cell-to-region-index",
+    "./utils/utils/cache": "./core/utils/cache",
+    "./utils/utils/retry": "./core/utils/retry",
+    "./utils/buffer-point": "./core/buffer-point",
+    "./utils/containment": "./core/containment",
+    "./utils/buffer": "./core/buffer",
+    "./utils/types/layer-datasets": "./core/types/layer-datasets",
+    "./utils/types/cell-layers.types": "./core/types/cell-layers.types",
+    "./utils/contract/offline": "./core/contract/offline",
+    "./utils/crosswalk": "./crosswalk",
+    "./utils/crosswalk/us": "./crosswalk/us",
+    "./utils/crosswalk/geohash": "./crosswalk/geohash",
+    "./utils/crosswalk/h3/project": "./crosswalk/h3/project",
+    "./utils/crosswalk/generated/us": "./crosswalk/generated/us",
+    "./utils/crosswalk/market-cells": "./crosswalk/market-cells",
+    "./utils/env": "./env",
+    "./utils/env/service-keys": "./env/service-keys",
+    "./utils/env/map-credentials": "./env/map-credentials",
+    "./utils/env/primitives": "./env/primitives",
+    "./utils/env/bootstrap": "./env/bootstrap",
+    "./utils/h3/map-ui": "./h3/map-ui",
+    "./utils/h3/map-max-bounds": "./h3/map-max-bounds",
+    "./utils/h3/apply-h3-map-bounds": "./h3/apply-h3-map-bounds",
+    "./utils/h3/apply-h3-geo-scope-map-bounds": "./h3/apply-h3-geo-scope-map-bounds",
+    "./utils/h3/apply-h3-pan-lock-map-bounds": "./h3/apply-h3-pan-lock-map-bounds",
+    "./utils/h3/map-max-bounds-core": "./h3/map-max-bounds-core",
+    "./utils/h3/cell-map-view": "./h3/cell-map-view",
+    "./utils/h3/map-camera-scope-cells": "./h3/map-camera-scope-cells",
+    "./utils/h3/map-scope-hover-h3-cells": "./h3/map-scope-hover-h3-cells",
+    "./utils/h3/h3-pan-lock-resolution-containing-viewport": "./h3/h3-pan-lock-resolution-containing-viewport",
+    "./utils/h3/map-viewport-h3": "./h3/map-viewport-h3",
+    "./utils/formats": "./formats",
+    "./ui/atoms/h3": {
+      "source": "./src/ui/components/atoms/h3.ts",
+      "types": "./src/ui/dist/esm/components/atoms/h3.d.ts",
+      "import": "./src/ui/dist/esm/components/atoms/h3.js",
+      "default": "./src/ui/dist/esm/components/atoms/h3.js"
+    },
+    "./ui/atoms/isochrone": {
+      "source": "./src/ui/components/atoms/isochrone/isochrone.ts",
+      "types": "./src/ui/dist/esm/components/atoms/isochrone/isochrone.d.ts",
+      "import": "./src/ui/dist/esm/components/atoms/isochrone/isochrone.js",
+      "default": "./src/ui/dist/esm/components/atoms/isochrone/isochrone.js"
+    },
+    "./ui/molecules/controls/actions-control": {
+      "source": "./src/ui/components/molecules/controls/actions-control.ts",
+      "types": "./src/ui/dist/esm/components/molecules/controls/actions-control.d.ts",
+      "import": "./src/ui/dist/esm/components/molecules/controls/actions-control.js",
+      "default": "./src/ui/dist/esm/components/molecules/controls/actions-control.js"
+    },
+    "./ui/molecules/controls/fullscreen-control": {
+      "source": "./src/ui/components/molecules/controls/fullscreen-control.ts",
+      "types": "./src/ui/dist/esm/components/molecules/controls/fullscreen-control.d.ts",
+      "import": "./src/ui/dist/esm/components/molecules/controls/fullscreen-control.js",
+      "default": "./src/ui/dist/esm/components/molecules/controls/fullscreen-control.js"
+    },
+    "./ui/molecules/controls/layer-toggles-control": {
+      "source": "./src/ui/components/molecules/controls/layer-toggles-control.ts",
+      "types": "./src/ui/dist/esm/components/molecules/controls/layer-toggles-control.d.ts",
+      "import": "./src/ui/dist/esm/components/molecules/controls/layer-toggles-control.js",
+      "default": "./src/ui/dist/esm/components/molecules/controls/layer-toggles-control.js"
     }
   },
   "dependencies": {
@@ -1047,11 +900,11 @@
   "packageManager": "yarn@4.18.1",
   "files": [
     "README.md",
-    "src/core/dist",
-    "src/crosswalk/dist",
-    "src/env/dist",
-    "src/formats/dist",
-    "src/h3/dist",
+    "src/utils/geo/dist",
+    "src/utils/crosswalk/dist",
+    "src/utils/env/dist",
+    "src/utils/formats/dist",
+    "src/utils/h3/dist",
     "src/service/dist",
     "src/ui/dist",
     "src/providers/foursquare/dist"

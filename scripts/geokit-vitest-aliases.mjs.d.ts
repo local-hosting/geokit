@@ -1,0 +1,1 @@
+export function buildGeokitVitestAliases(repoRoot: string): Record<string, string>;

@@ -1,6 +1,6 @@
 // Shared-point selection demos: click ring, events, setSelectedPoint, gk-point focus.
 import { setupMapsDemo } from '../shared/bootstrap-maps.js';
-import { createSharedPointLayers } from '../../src/ui/src/utils/layer-styles.ts';
+import { createSharedPointLayers } from '../../src/ui/components/organisms/layer/_impl/layers/styles/index.ts';
 
 await setupMapsDemo({ elements: ['point'] });
 

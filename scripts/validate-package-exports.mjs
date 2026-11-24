@@ -52,9 +52,9 @@ function validatePackage(packageJsonPath) {
 
 const targets = [
   join(repoRoot, 'package.json'),
-  join(repoRoot, 'src/env/package.json'),
+  join(repoRoot, 'src/utils/env/package.json'),
   join(repoRoot, 'src/service/package.json'),
-  join(repoRoot, 'src/h3/package.json'),
+  join(repoRoot, 'src/utils/h3/package.json'),
   join(repoRoot, 'src/providers/foursquare/package.json'),
 ];
 

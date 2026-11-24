@@ -24,7 +24,11 @@ export function createLibraryTsupConfig(packageRoot) {
       }
       return entries;
     }
-    return walk(join(packageRoot, 'src'));
+    const roots = ['src', 'service', 'util'].filter((name) =>
+      existsSync(join(packageRoot, name)),
+    );
+    if (roots.length === 0) return walk(join(packageRoot, 'src'));
+    return roots.flatMap((name) => walk(join(packageRoot, name)));
   }
 
   async function fixEsmImports(dir) {
