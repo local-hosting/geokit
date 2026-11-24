@@ -4,8 +4,8 @@
 
 import { describe, it, expect, beforeEach } from 'vitest';
 import { createCompositeService } from '../src/services/composite-service';
-import { MockAPIProvider } from '../../core/tests/mocks/mock-api-provider';
-import { NYC } from '../../core/tests/fixtures/locations';
+import { MockAPIProvider } from '../utils/geo/tests/mocks/mock-api-provider';
+import { NYC } from '../utils/geo/tests/fixtures/locations';
 
 describe('CompositeService', () => {
   let primary: MockAPIProvider;

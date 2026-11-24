@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { MockAPIProvider } from '../../core/tests/mocks/mock-api-provider';
+import { MockAPIProvider } from '../utils/geo/tests/mocks/mock-api-provider';
 import {
   _resetRegistries,
   getCapabilityRouter,

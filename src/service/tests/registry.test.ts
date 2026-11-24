@@ -11,10 +11,10 @@ import {
   registerCapabilityRouter,
   getService,
 } from '../src/services/registry';
-import { MockAPIProvider } from '../../core/tests/mocks/mock-api-provider';
+import { MockAPIProvider } from '../utils/geo/tests/mocks/mock-api-provider';
 import { createCompositeService } from '../src/services/composite-service';
 import { useCleanAPIRegistry } from './setup/registries.ts';
-import { NYC } from '../../core/tests/fixtures/locations';
+import { NYC } from '../utils/geo/tests/fixtures/locations';
 
 describe('API Provider Registry', () => {
   useCleanAPIRegistry();
