@@ -11,7 +11,10 @@ for (const section of ['dependencies', 'optionalDependencies', 'peerDependencies
   const block = pkg[section];
   if (!block || typeof block !== 'object') continue;
   for (const [name, spec] of Object.entries(block)) {
-    if (typeof spec === 'string' && spec.startsWith('link:')) {
+    if (
+      typeof spec === 'string' &&
+      (spec.startsWith('link:') || spec.startsWith('portal:'))
+    ) {
       delete block[name];
     }
   }
@@ -22,4 +25,4 @@ if (!pkg.dependencies?.['h3-js']) {
 }
 
 writeFileSync(path, `${JSON.stringify(pkg, null, 2)}\n`);
-console.log('[prepare-publish-package-json] stripped link: dependencies');
+console.log('[prepare-publish-package-json] stripped link:/portal: dependencies');
