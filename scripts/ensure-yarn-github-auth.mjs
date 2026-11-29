@@ -16,8 +16,13 @@ if (process.env.SKIP_YARN_GITHUB_AUTH === '1') {
 
 const token = resolveGithubPackagesToken(root);
 if (!token) {
+  mkdirSync(dirname(envAuthPath), { recursive: true });
+  writeFileSync(
+    envAuthPath,
+    '# No GitHub Packages token — public @westlane/* may still install.\nNODE_AUTH_TOKEN=\nNPM_TOKEN=\n',
+  );
   console.warn(
-    '[ensure-yarn-github-auth] no GitHub Packages token — set NODE_AUTH_TOKEN/NPM_TOKEN or run `gh auth login`, then re-run yarn install',
+    '[ensure-yarn-github-auth] no token — wrote empty .env.yarn-auth (public @westlane/* only)',
   );
   process.exit(0);
 }
