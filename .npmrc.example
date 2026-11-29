@@ -1,3 +1,5 @@
-# GitHub Packages (@local-hosting/geokit). Copy to .npmrc when installing or publishing.
+# Optional for npm CLI; Yarn 4 uses .yarnrc.yml scopes + `.env.yarn-auth` from `yarn prepare`.
+# Run `node scripts/ensure-yarn-github-auth.mjs` (or `gh auth login`) before `yarn install`.
 @local-hosting:registry=https://npm.pkg.github.com
+@westlane:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}

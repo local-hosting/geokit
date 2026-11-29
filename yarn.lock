@@ -810,7 +810,7 @@ __metadata:
     "@typescript-eslint/parser": "npm:^8.47.0"
     "@vitest/browser": "npm:^5.1.1"
     "@vitest/coverage-v8": "npm:^5.1.1"
-    "@westlane/pino-blanc": "portal:../../westlane/pino-blanc"
+    "@westlane/pino-blanc": "npm:^0.1.6"
     dotenv: "npm:^17.2.3"
     eslint: "npm:^9.39.1"
     eslint-plugin-unused-imports: "npm:^4.4.1"
@@ -2306,9 +2306,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@westlane/pino-blanc@portal:../../westlane/pino-blanc::locator=%40local-hosting%2Fgeokit%40workspace%3A.":
-  version: 0.0.0-use.local
-  resolution: "@westlane/pino-blanc@portal:../../westlane/pino-blanc::locator=%40local-hosting%2Fgeokit%40workspace%3A."
+"@westlane/pino-blanc@npm:^0.1.6":
+  version: 0.1.6
+  resolution: "@westlane/pino-blanc@npm:0.1.6::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40westlane%2Fpino-blanc%2F0.1.6%2F3b3db1e89b1b4fce38c8cf8adf318e52fc77a3c4"
   dependencies:
     js-yaml: "npm:^5.4.3"
     pino: "npm:^9.14.0"
@@ -2316,15 +2316,9 @@ __metadata:
     react: ">=18"
     svelte: ">=4"
     vue: ">=3.3"
-  peerDependenciesMeta:
-    react:
-      optional: true
-    svelte:
-      optional: true
-    vue:
-      optional: true
+  checksum: 10c0/c4b5b7b56e5e8fa35e40731e8ee844a04ec6781c6381c723b2b414da292ec8fd856d4f0af60288fc84860b12f072258ebaed9d1824f015bd67c3f91820a14cf2
   languageName: node
-  linkType: soft
+  linkType: hard
 
 "@yarnpkg/lockfile@npm:^1.1.0":
   version: 1.1.0

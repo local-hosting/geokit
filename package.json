@@ -39,7 +39,7 @@
     "check:parity-fixtures": "node scripts/link-self-for-dev.mjs && node src/core/scripts/check-parity-fixtures.mjs",
     "check:folder-layout": "node scripts/check-folder-layout.mjs",
     "link-self": "node scripts/link-self-for-dev.mjs",
-    "prepare": "node scripts/link-self-for-dev.mjs",
+    "prepare": "node scripts/ensure-yarn-github-auth.mjs && node scripts/link-self-for-dev.mjs",
     "test:crosswalk": "vitest run --config config/vitest.crosswalk.config.ts",
     "typecheck": "yarn typecheck:core && yarn typecheck:crosswalk && yarn typecheck:ui && yarn typecheck:service && yarn typecheck:h3 && yarn typecheck:env && yarn typecheck:formats && yarn typecheck:providers",
     "typecheck:core": "yarn run -T tsc -p src/core/config/tsconfig.json --noEmit",
@@ -1024,7 +1024,6 @@
     "@westlane/pino-blanc": "^0.1.6"
   },
   "devDependencies": {
-    "@westlane/pino-blanc": "portal:../../westlane/pino-blanc",
     "@modelcontextprotocol/sdk": "^1.29.0",
     "@types/jsdom": "^27.0.0",
     "@types/node": "^24.10.1",
@@ -1035,6 +1034,7 @@
     "@typescript-eslint/parser": "^8.47.0",
     "@vitest/browser": "^5.1.1",
     "@vitest/coverage-v8": "^5.1.1",
+    "@westlane/pino-blanc": "^0.1.6",
     "dotenv": "^17.2.3",
     "eslint": "^9.39.1",
     "eslint-plugin-unused-imports": "^4.4.1",

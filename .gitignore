@@ -11,6 +11,7 @@ src/ui/config/tsconfig.build.paths.json
 *.log
 .env
 .env.local
+.env.yarn-auth
 .npmrc
 tests/unit/**/__screenshots__
 .yarn/
