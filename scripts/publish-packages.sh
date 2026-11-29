@@ -6,5 +6,5 @@ if [[ -z "${NODE_AUTH_TOKEN:-}" ]]; then
   exit 1
 fi
 cd "${root}"
-npm publish --registry=https://npm.pkg.github.com
+npm publish --access public --registry=https://npm.pkg.github.com
 echo "publish-packages OK"

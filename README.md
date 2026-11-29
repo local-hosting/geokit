@@ -22,7 +22,19 @@
 
 ## Docs
 
-See [docs/README.md](docs/README.md). Start with [docs/architecture.md](docs/architecture.md) (three-layer model and [Install](docs/architecture.md#install) for subpath imports). Registry auth: [.npmrc.example](.npmrc.example).
+See [docs/README.md](docs/README.md). Start with [docs/architecture.md](docs/architecture.md) (three-layer model and [Install](docs/architecture.md#install) for subpath imports).
+
+**Install:** Public consumers use **[npmjs.com](https://www.npmjs.com/package/@local-hosting/geokit)** — no token:
+
+```bash
+npm install @local-hosting/geokit
+```
+
+GitHub Packages (`npm.pkg.github.com`) stays available for org CI; see [.npmrc.example](.npmrc.example). Maintainer **npmjs** publish: **[Trusted Publishing](docs/npm-publish.md)** via workflow **Publish npmjs.com** (OIDC — no long-lived npm token).
+
+**npmjs tarball vs monorepo:** the published package ships **built slices** under `src/<slice>/dist/` (see [docs/npm-publish.md](docs/npm-publish.md)). Provider plugins **`./mapbox`**, **`./google`**, and **`./maptiler`** are **monorepo-only** today (source under `src/providers/*/src/`); npm publish includes **`./foursquare`** only. Use `@local-hosting/geokit/service` and env keys for routing in apps that install from npmjs.
+
+**Node:** **≥ 26** locally and in CI (`engines`, `TOOLCHAIN_NODE` in workflows).
 
 ## Commands
 

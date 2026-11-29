@@ -6,6 +6,10 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+  packages: read
+
 env:
   TOOLCHAIN_NODE: "26"
   TOOLCHAIN_YARN: "4.18.1"
@@ -25,18 +29,10 @@ jobs:
           parent="$(dirname "${GITHUB_WORKSPACE}")"
           git clone --depth 1 https://github.com/local-hosting/geokit-swift.git "${parent}/geokit-swift"
 
-      - name: Clone pino-blanc (portal logger sibling)
-        run: |
-          set -euo pipefail
-          work="$(dirname "$(dirname "${GITHUB_WORKSPACE}")")"
-          mkdir -p "${work}/westlane"
-          git clone --depth 1 https://github.com/westlane/pino-blanc.git "${work}/westlane/pino-blanc"
-          cd "${work}/westlane/pino-blanc"
-          corepack enable && corepack prepare yarn@4.9.2 --activate
-          yarn install --immutable
-          yarn build
-
       - run: yarn install --immutable
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          YARN_NPM_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: yarn build
       - run: yarn check:parity-fixtures
       - run: yarn check
