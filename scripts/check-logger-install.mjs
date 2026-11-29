@@ -11,7 +11,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 const yarnrc = readFileSync(join(root, '.yarnrc.yml'), 'utf8');
 
-const LOGGER_RANGE = '^0.1.9';
+const LOGGER_RANGE = '^0.1.10';
 
 assert.equal(
   pkg.devDependencies?.['@local-hosting/logger'],
@@ -21,7 +21,7 @@ assert.equal(
 assert.equal(
   pkg.peerDependencies?.['@local-hosting/logger'],
   LOGGER_RANGE,
-  'peerDependency @local-hosting/logger must be ^0.1.9',
+  'peerDependency @local-hosting/logger must be ^0.1.10',
 );
 
 const devSpec = pkg.devDependencies?.['@local-hosting/logger'];
@@ -41,7 +41,7 @@ assert.ok(
 );
 assert.equal(
   pkg.resolutions?.['@local-hosting/logger'],
-  'npm:^0.1.9',
+  `npm:${LOGGER_RANGE}`,
   'resolutions must pin @local-hosting/logger to public npmjs',
 );
 
