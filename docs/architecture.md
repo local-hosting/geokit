@@ -1,5 +1,7 @@
 # Architecture
 
+**Utils vs UI folders:** [folder-structure.md](folder-structure.md).
+
 Geokit uses **provider** in three layers. Each has its own registry — they are not interchangeable.
 
 | Layer | Location | Role |

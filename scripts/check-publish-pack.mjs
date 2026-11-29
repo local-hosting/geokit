@@ -23,6 +23,13 @@ const FORBIDDEN = [
 
 const ALLOWED_DIST = /^src\/(?:core|crosswalk|env|formats|h3|service|ui|providers\/[^/]+)\/dist\//;
 
+/** In-repo navigation only; not shipped to consumers (dist-only tarball policy). */
+const ALLOWED_REPO_DOCS = new Set([
+  'src/README.md',
+  'src/ui/README.md',
+  'src/core/src/utils/README.md',
+]);
+
 function main() {
   const result = spawnSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], {
     cwd: root,
@@ -48,6 +55,9 @@ function main() {
   for (const { path: filePath } of files) {
     const normalized = filePath.replace(/^package\//, '');
     if (normalized === 'package.json' || normalized === 'README.md' || normalized === 'LICENSE') {
+      continue;
+    }
+    if (ALLOWED_REPO_DOCS.has(normalized)) {
       continue;
     }
     if (FORBIDDEN.some((re) => re.test(normalized))) {

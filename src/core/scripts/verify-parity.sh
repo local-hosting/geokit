@@ -6,11 +6,12 @@ SWIFT_ROOT="$(cd "$GEOKIT_ROOT/../geokit-swift" && pwd)"
 
 cd "$GEOKIT_ROOT"
 node scripts/link-self-for-dev.mjs
+export NODE_PATH="${GEOKIT_ROOT}/node_modules"
 yarn build:h3
 yarn build:core:bundle
 
 cd "$ROOT"
-node scripts/export-parity-fixtures.mjs > "$SWIFT_ROOT/Tests/GeoKitCoreTests/Fixtures/parity-fixtures.json"
+node scripts/export-parity-fixtures.mjs --write-swift
 node scripts/check-parity-fixtures.mjs
 
 cd "$SWIFT_ROOT"
