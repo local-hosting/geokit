@@ -1,6 +1,6 @@
 {
   "name": "@local-hosting/geokit",
-  "version": "0.4.8",
+  "version": "0.4.10",
   "description": "Geospatial SDK for map hosts and place search",
   "license": "MPL-2.0",
   "type": "module",
@@ -13,7 +13,7 @@
     "access": "public"
   },
   "resolutions": {
-    "@local-hosting/logger": "npm:^0.1.8"
+    "@local-hosting/logger": "npm:^0.1.9"
   },
   "scripts": {
     "clean": "node scripts/clean-dist.mjs",
@@ -1017,7 +1017,7 @@
     "latlon-geohash": "^2.0.0",
     "lru-cache": "^11.2.4",
     "mapbox-gl": "^3.17.0",
-    "maplibre-gl": "~5.14.0",
+    "maplibre-gl": "~6.4.1",
     "pmtiles": "^4.5.0",
     "shapefile": "^0.6.6",
     "topojson-client": "^3.1.0",
@@ -1029,7 +1029,7 @@
   },
   "devDependencies": {
     "@local-hosting/logger": "^0.1.8",
-    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@types/jsdom": "^27.0.0",
     "@types/node": "^24.10.1",
     "@types/react": "^19.0.0",
@@ -1040,9 +1040,9 @@
     "@vitest/browser": "^5.1.1",
     "@vitest/coverage-v8": "^5.1.1",
     "dotenv": "^17.2.3",
-    "eslint": "^9.39.1",
+    "eslint": "^10.16.0",
     "eslint-plugin-unused-imports": "^4.4.1",
-    "happy-dom": "^20.1.0",
+    "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
     "jsdom": "^27.2.0",
     "lint-staged": "^16.2.6",
@@ -1057,7 +1057,7 @@
     "vitest": "^5.1.1",
     "vue": "^3.5.13",
     "yauzl": "^3.2.0",
-    "zod": "^3.25.0"
+    "zod": "^3.25.76"
   },
   "packageManager": "yarn@4.18.1",
   "files": [
