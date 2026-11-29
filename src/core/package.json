@@ -322,7 +322,6 @@
     "access": "restricted"
   },
   "devDependencies": {
-    "@westlane/pino-blanc": "portal:../../../../westlane/pino-blanc",
     "@modelcontextprotocol/sdk": "^1.29.0",
     "@types/jsdom": "^27.0.0",
     "@types/node": "^24.10.1",
