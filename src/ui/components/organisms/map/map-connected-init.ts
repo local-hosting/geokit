@@ -10,6 +10,7 @@
 import {
   registerUIProvider,
   getProviderByName,
+  getProviderConfig,
   setUIProvider,
 } from '../../../providers/registry';
 import { ensureMaptilerUIProviderRegistered } from '../../../providers/lazy-ui-provider';
@@ -29,6 +30,14 @@ import {
   mapUnavailableLogDetail,
   mapUnavailableMessage,
 } from './style/map-unavailable-message';
+import { readMapBasemapEnvKeys } from './style/resolve-map-basemap';
+import { resolveStandaloneMapBasemap } from './style/resolve-standalone-map-basemap';
+import { isStandaloneBasemapReady } from './style/standalone-basemap-readiness';
+import {
+  STANDALONE_BASEMAP_POLL_MS,
+  STANDALONE_BASEMAP_WAIT_MS,
+  createStandaloneBasemapReadinessPoll,
+} from './style/wait-for-standalone-basemap';
 import {
   isMaplibreLayoutCssLoaded,
 } from './style/map-controls-styles';
@@ -111,7 +120,7 @@ export class MapConnectedInit extends MapBase {
     // When maps are moved between cards, connectedCallback can be called again,
     // but we should reuse the existing map instance to avoid creating new WebGL contexts
     if (!this.isInitialized && !this.map) {
-      await this.initializeMap();
+      this.beginStandaloneInitWhenReady();
     } else if (this.map && !this.isInitialized) {
       // Map exists but not marked as initialized - mark it as initialized
       // This can happen if the map was created but the load event hasn't fired yet
@@ -218,6 +227,31 @@ export class MapConnectedInit extends MapBase {
     return inFlight;
   }
 
+  /** Wait for host bootstrap / attrs, then init — avoids missing-provider spam on first connect. */
+  protected beginStandaloneInitWhenReady(): void {
+    if (this.map || this.isInitialized || this._isInitializing) return;
+
+    if (isStandaloneBasemapReady(this)) {
+      void this.initializeMap();
+      return;
+    }
+
+    mapEl(this).showPlaceholder('Loading map...');
+    const poll = createStandaloneBasemapReadinessPoll({
+      check: () => this.isConnected && isStandaloneBasemapReady(this),
+      intervalMs: STANDALONE_BASEMAP_POLL_MS,
+      maxWaitMs: STANDALONE_BASEMAP_WAIT_MS,
+    });
+    void poll().then((ready) => {
+      if (!this.isConnected || this.map) return;
+      if (ready) {
+        void this.initializeMap();
+        return;
+      }
+      this.scheduleStandaloneInitRetry();
+    });
+  }
+
   /** Retry init when WebGL budget or transient createMap failure left the placeholder visible. */
   protected scheduleStandaloneInitRetry(delayMs: number = 750): void {
     if (!this.isConnected || this.hasAttribute('data-pool-managed')) return;
@@ -250,10 +284,28 @@ export class MapConnectedInit extends MapBase {
     this._isInitializing = true;
 
     try {
-      // Get provider name from attribute or try auto-detection
-      const providerName = this.getAttribute('provider');
-      const apiKey = this.getAttribute('api-key');
-      const accessToken = this.getAttribute('access-token');
+      const env = readMapBasemapEnvKeys();
+      const basemap = resolveStandaloneMapBasemap({
+        providerAttr: this.getAttribute('provider'),
+        apiKeyAttr: this.getAttribute('api-key'),
+        accessTokenAttr: this.getAttribute('access-token'),
+        maptilerRegistryKey: getProviderConfig('maptiler')?.apiKey,
+        mapboxRegistryToken: getProviderConfig('mapbox')?.accessToken,
+        maptilerEnvKey: env.maptilerKey,
+        mapboxEnvToken: env.mapboxToken,
+      });
+      const providerName = basemap.providerName;
+      const apiKey = basemap.apiKey;
+      const accessToken = basemap.accessToken;
+      if (providerName && !this.getAttribute('provider')) {
+        this.setAttribute('provider', providerName);
+      }
+      if (providerName === 'maptiler' && apiKey && !this.getAttribute('api-key')) {
+        this.setAttribute('api-key', apiKey);
+      }
+      if (providerName === 'mapbox' && accessToken && !this.getAttribute('access-token')) {
+        this.setAttribute('access-token', accessToken);
+      }
 
       let provider;
 
@@ -363,7 +415,7 @@ export class MapConnectedInit extends MapBase {
 
       applyMapHostLayoutFromAncestors(this);
 
-      // First-paint style: host style-url (Corio) > map-style > theme stock name.
+      // First-paint style: host style-url > map-style > theme stock name.
       // DO NOT use 'style' attribute - that's for CSS, not map tiles!
       const themeAttr = this.getAttribute('theme');
       const mapStyleAttr = this.getAttribute('map-style');

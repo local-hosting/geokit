@@ -19,7 +19,7 @@ export type EnsureMapReadyOptions = {
     accessToken?: string;
     /** Single style URI override (locks light/dark unless styleUrls is set). */
     styleUrl?: string;
-    /** Theme-keyed style URIs (e.g. Corio light/dark). */
+    /** Theme-keyed style URIs (e.g. host light/dark). */
     styleUrls?: { light?: string; dark?: string };
     defer?: boolean;
     idleTimeoutMs?: number;

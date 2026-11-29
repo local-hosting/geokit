@@ -194,7 +194,7 @@ describe('map-terrain-buildings', () => {
     expect(spec).toEqual({ type: 'raster', url: fallback, tileSize: 256 });
   });
 
-  it('identifies Corio/Mapbox contour + style hillshade layers as terrain chrome', () => {
+  it('identifies host Mapbox contour + style hillshade layers as terrain chrome', () => {
     expect(isBasemapTerrainChromeLayer({ id: 'contour-line', 'source-layer': 'contour' })).toBe(
       true
     );
@@ -281,6 +281,15 @@ describe('map-terrain-buildings', () => {
   it('setBasemapTerrainChromeVisible is a no-op without style APIs', () => {
     expect(() => setBasemapTerrainChromeVisible(null, false)).not.toThrow();
     expect(() => setBasemapTerrainChromeVisible({} as never, true)).not.toThrow();
+  });
+
+  it('cleanupTerrain completes when style is not readable', () => {
+    const map = createMapStub([{ id: 'contour-line', type: 'line', 'source-layer': 'contour' }]);
+    map.getTerrain = vi.fn(() => ({ source: 'mapbox-dem' }));
+    map.isStyleLoaded = vi.fn(() => false);
+    expect(() => cleanupTerrain(map as never, null)).not.toThrow();
+    expect(map.setTerrain).toHaveBeenCalledWith(null);
+    expect(map.getStyle).not.toHaveBeenCalled();
   });
 
   it('findBuildingsInsertBeforeLayer prefers GeoJSON venue layers', () => {

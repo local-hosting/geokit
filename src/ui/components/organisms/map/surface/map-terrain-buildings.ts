@@ -9,6 +9,7 @@ import {
   healOverlayLayerAbove3dTerrain,
   isSharedPointTerrainDraped,
 } from '../../layer/_impl/paint/shared-point/layer-ids';
+import { readMapStyleIfReady } from '../_impl/map-surface/map-style-read';
 
 export interface MapTerrainContext {
   getAttribute(name: string): string | null;
@@ -63,9 +64,13 @@ export function ensureGeoJsonOverlaysAbove3dBuildings(map: MapInstance | null | 
   const buildingsActive = Boolean(m.getLayer?.(BUILDINGS_LAYER_ID));
   if (!terrainActive && !buildingsActive) return;
 
-  const style = m.getStyle();
-  const sources = style?.sources ?? {};
-  const layers = style?.layers ?? [];
+  const style = readMapStyleIfReady(map) as {
+    sources?: Record<string, StyleSourceRef>;
+    layers?: StyleLayerRef[];
+  } | null;
+  if (!style) return;
+  const sources = style.sources ?? {};
+  const layers = style.layers ?? [];
   for (const layer of layers) {
     const src = layer.source ? sources[layer.source] : undefined;
     if (src?.type !== 'geojson') continue;
@@ -115,7 +120,7 @@ export const MAPTILER_HAND_DRAWN_HILLSHADE_MAX_ZOOM = 9;
 /** MapTiler terrain-rgb-v2 tiles.json maxzoom. */
 export const MAPTILER_TERRAIN_RGB_MAX_ZOOM = 14;
 
-/** Basemap vector layers painted for relief (Corio/Mapbox outdoors) — not `gk-hillshade-layer`. */
+/** Basemap vector layers painted for relief (host Mapbox outdoors) — not `gk-hillshade-layer`. */
 const BASEMAP_TERRAIN_CHROME_SOURCE_LAYERS = new Set(['contour', 'hillshade']);
 
 /** True for style contour / hillshade layers the terrain toggle should show/hide. */
@@ -132,21 +137,24 @@ export function isBasemapTerrainChromeLayer(layer: {
 
 /**
  * Show/hide basemap contour lines + style hillshade (independent of DEM `setTerrain`).
- * Mapbox Corio keeps these layers visible even after `setTerrain(null)`.
+ * Some host styles keep these layers visible even after `setTerrain(null)`.
  */
 export function setBasemapTerrainChromeVisible(
   map: MapInstance | null | Record<string, unknown>,
   visible: boolean
 ): void {
   const m = map as {
-    getStyle?: () => { layers?: Array<{ id: string; 'source-layer'?: string }> };
     getLayoutProperty?: (id: string, key: string) => unknown;
     setLayoutProperty?: (id: string, key: string, value: string) => void;
   } | null;
-  if (!m?.getStyle || !m.setLayoutProperty) return;
+  if (!m?.setLayoutProperty) return;
+
+  const style = readMapStyleIfReady(map as MapInstance);
+  if (!style) return;
 
   const visibility = visible ? 'visible' : 'none';
-  const layers = m.getStyle()?.layers ?? [];
+  const layers =
+    (style.layers as Array<{ id: string; 'source-layer'?: string }> | undefined) ?? [];
   for (const layer of layers) {
     if (!isBasemapTerrainChromeLayer(layer)) continue;
     try {
@@ -173,11 +181,14 @@ function mapTilerTileTemplate(
   ).url;
 }
 
-/** First raster-dem source id already present in the style (e.g. Corio `mapbox-dem`). */
+/** First raster-dem source id already present in the style (e.g. host `mapbox-dem`). */
 export function findStyleRasterDemSourceId(map: {
   getStyle?: () => { sources?: Record<string, { type?: string } | undefined> };
+  isStyleLoaded?: () => boolean;
 }): string | null {
-  const sources = map.getStyle?.()?.sources;
+  const sources = readMapStyleIfReady(map as MapInstance)?.sources as
+    | Record<string, { type?: string } | undefined>
+    | undefined;
   if (!sources) return null;
   for (const [id, source] of Object.entries(sources)) {
     if (source?.type === 'raster-dem') return id;
@@ -293,7 +304,7 @@ export function createTerrainZoomHandler(ctx: MapTerrainContext): (() => void) |
     if (styleDemId) return styleDemId;
 
     if (provider === 'mapbox') {
-      // Corio/outdoors embeds mapbox-dem; do not fall back to MapLibre demotiles.
+      // Host outdoors styles may embed mapbox-dem; do not fall back to MapLibre demotiles.
       return null;
     }
 

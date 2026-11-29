@@ -491,7 +491,7 @@ export function applySharedPointFloatedVenueLayersAboveBasemap(
   }
 }
 
-/** Venue markers above Corio / Mapbox Standard 3D buildings and `gk-3d-buildings`. */
+/** Venue markers above host Mapbox Standard 3D buildings and `gk-3d-buildings`. */
 export function applySharedPointLayersAbove3dExtrusions(
   map: MapInstance,
   ids: Pick<SharedPointLayerIds, 'glowLayerId' | 'pointLayerId'>,
