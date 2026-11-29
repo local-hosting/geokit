@@ -449,10 +449,10 @@
     "access": "public"
   },
   "dependencies": {
-    "@maptiler/sdk": "3.10.2",
+    "@maptiler/sdk": "5.0.0",
     "@protomaps/basemaps": "^5.7.2",
     "mapbox-gl": "^3.17.0",
-    "maplibre-gl": "~6.4.1",
+    "maplibre-gl": "~6.11.2",
     "pmtiles": "^4.5.0"
   },
   "peerDependencies": {

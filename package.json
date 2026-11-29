@@ -1,6 +1,6 @@
 {
   "name": "@local-hosting/geokit",
-  "version": "0.4.10",
+  "version": "0.4.11",
   "description": "Geospatial SDK for map hosts and place search",
   "license": "MPL-2.0",
   "type": "module",
@@ -13,7 +13,7 @@
     "registry": "https://registry.npmjs.org"
   },
   "resolutions": {
-    "@local-hosting/logger": "npm:^0.1.9"
+    "@local-hosting/logger": "npm:^0.1.10"
   },
   "scripts": {
     "clean": "node scripts/clean-dist.mjs",
@@ -989,7 +989,7 @@
     }
   },
   "dependencies": {
-    "@maptiler/sdk": "3.10.2",
+    "@maptiler/sdk": "5.0.0",
     "@protomaps/basemaps": "^5.7.2",
     "@turf/along": "^7.3.0",
     "@turf/area": "^7.3.0",
@@ -1017,7 +1017,7 @@
     "latlon-geohash": "^2.0.0",
     "lru-cache": "^11.2.4",
     "mapbox-gl": "^3.17.0",
-    "maplibre-gl": "~6.4.1",
+    "maplibre-gl": "~6.11.2",
     "pmtiles": "^4.5.0",
     "shapefile": "^0.6.6",
     "topojson-client": "^3.1.0",
@@ -1025,10 +1025,10 @@
     "topojson-simplify": "^3.0.3"
   },
   "peerDependencies": {
-    "@local-hosting/logger": "^0.1.9"
+    "@local-hosting/logger": "^0.1.10"
   },
   "devDependencies": {
-    "@local-hosting/logger": "^0.1.9",
+    "@local-hosting/logger": "^0.1.10",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@types/jsdom": "^27.0.0",
     "@types/node": "^24.10.1",
