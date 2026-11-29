@@ -27,6 +27,7 @@ export default defineConfig({
       '**/dist/**',
       '**/tests/unit/ui/browser/**',
       '**/tests/integration/**',
+      'scripts/tests/**',
     ],
     pool: 'forks',
     coverage: {

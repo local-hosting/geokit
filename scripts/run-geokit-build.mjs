@@ -13,7 +13,7 @@ const phases = JSON.parse(
 );
 const steps = phases[mode];
 if (!Array.isArray(steps)) {
-  console.error(`[build] unknown mode "${mode}" (use full | publish)`);
+  console.error(`[build] unknown mode "${mode}" (use full | publish | spatial | consumer)`);
   process.exit(1);
 }
 
