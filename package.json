@@ -1021,7 +1021,7 @@
     "topojson-simplify": "^3.0.3"
   },
   "peerDependencies": {
-    "@westlane/pino-blanc": "^0.1.6"
+    "@westlane/pino-blanc": "^0.1.7"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
@@ -1034,7 +1034,7 @@
     "@typescript-eslint/parser": "^8.47.0",
     "@vitest/browser": "^5.1.1",
     "@vitest/coverage-v8": "^5.1.1",
-    "@westlane/pino-blanc": "^0.1.6",
+    "@westlane/pino-blanc": "github:westlane/pino-blanc#v0.1.7",
     "dotenv": "^17.2.3",
     "eslint": "^9.39.1",
     "eslint-plugin-unused-imports": "^4.4.1",
