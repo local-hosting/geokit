@@ -9,8 +9,8 @@
     "url": "git+https://github.com/local-hosting/geokit.git"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "public"
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
   },
   "resolutions": {
     "@local-hosting/logger": "npm:^0.1.9"
