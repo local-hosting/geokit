@@ -1,5 +1,7 @@
 # Geokit docs
 
+**Utils vs UI:** [folder-structure.md](folder-structure.md) (TypeScript ↔ Swift).
+
 | Doc | Contents |
 |-----|----------|
 | [architecture.md](architecture.md) | Three-layer model, package graph, import tiers |
