@@ -41,6 +41,7 @@ jobs:
         run: yarn install --immutable
 
       - name: Publish packages
-        run: bash scripts/publish-packages.sh
+        run: bash scripts/publish-registries.sh
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPMJS_TOKEN: ${{ secrets.NPM_TOKEN }}
