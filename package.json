@@ -1,6 +1,6 @@
 {
   "name": "@local-hosting/geokit",
-  "version": "0.4.6",
+  "version": "0.4.7",
   "description": "Geospatial SDK for map hosts and place search",
   "license": "MPL-2.0",
   "type": "module",
@@ -63,6 +63,7 @@
     "build:foursquare": "cd src/providers/foursquare && tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json",
     "normalize:exports": "node scripts/normalize-package-exports.mjs",
     "validate:exports": "node scripts/validate-package-exports.mjs && node scripts/tests/consumer-export-surface.smoke.mjs && node scripts/tests/parity-swift-fixture-path.smoke.mjs",
+    "validate:exports:publish": "node scripts/validate-package-exports.mjs && node scripts/tests/consumer-export-surface.smoke.mjs",
     "prepublishOnly": "yarn prepare:publish",
     "generate:tsconfig-paths": "node scripts/generate-geokit-tsconfig-paths.mjs",
     "generate:dev-config": "node scripts/generate-dev-config.mjs",
@@ -1008,7 +1009,6 @@
     "@turf/simplify": "^7.3.0",
     "@turf/union": "^7.3.1",
     "@types/geojson": "^7946.0.16",
-    "@westlane/pino-blanc": "portal:../../westlane/pino-blanc",
     "h3-js": "^4.3.0",
     "latlon-geohash": "^2.0.0",
     "lru-cache": "^11.2.4",
@@ -1020,7 +1020,11 @@
     "topojson-server": "^3.0.1",
     "topojson-simplify": "^3.0.3"
   },
+  "peerDependencies": {
+    "@westlane/pino-blanc": "^0.1.6"
+  },
   "devDependencies": {
+    "@westlane/pino-blanc": "portal:../../westlane/pino-blanc",
     "@modelcontextprotocol/sdk": "^1.29.0",
     "@types/jsdom": "^27.0.0",
     "@types/node": "^24.10.1",

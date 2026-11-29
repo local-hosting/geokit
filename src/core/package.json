@@ -322,6 +322,7 @@
     "access": "restricted"
   },
   "devDependencies": {
+    "@westlane/pino-blanc": "portal:../../../../westlane/pino-blanc",
     "@modelcontextprotocol/sdk": "^1.29.0",
     "@types/jsdom": "^27.0.0",
     "@types/node": "^24.10.1",
@@ -359,7 +360,6 @@
     ]
   },
   "dependencies": {
-    "@westlane/pino-blanc": "portal:../../../../westlane/pino-blanc",
     "@turf/along": "^7.3.0",
     "@turf/area": "^7.3.0",
     "@turf/bbox": "^7.3.0",
@@ -389,7 +389,8 @@
     "topojson-simplify": "^3.0.3"
   },
   "peerDependencies": {
-    "@local-hosting/geokit-service": ">=0.1.0"
+    "@local-hosting/geokit-service": ">=0.1.0",
+    "@westlane/pino-blanc": "^0.1.6"
   },
   "peerDependenciesMeta": {
     "@local-hosting/geokit-service": {
