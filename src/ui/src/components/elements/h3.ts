@@ -188,7 +188,7 @@ export class H3Element extends MapChildElement {
     const setData = existingSource &&
       typeof (existingSource as { setData?: (data: typeof geojson) => void }).setData ===
         'function'
-      ? (existingSource as { setData: (data: typeof geojson) => void }).setData.bind(
+      ? (existingSource as unknown as { setData: (data: typeof geojson) => void }).setData.bind(
           existingSource,
         )
       : null;

@@ -626,7 +626,9 @@ export class MapConnectedInit extends MapBase {
           this.hasPainted = true;
         }
 
-        debug.log('ready', { label: this.getMapLabel() });
+        debug.log('ready', {
+          label: (this as unknown as { getMapLabel?: () => string }).getMapLabel?.() ?? '',
+        });
 
         // Dispatch map-ready immediately so layers can be added
         this.dispatchEvent(

@@ -76,7 +76,7 @@ export class MapCollectionPool extends MapCollectionBase {
     }
 
     if (typeof document !== 'undefined') {
-      reconcileLiveMapCountFromDom(mapCollectionEl(this));
+      reconcileLiveMapCountFromDom(mapCollectionEl(this) as unknown as ParentNode);
     }
     mapCollectionEl(this).syncActiveCount();
     const now = Date.now();
@@ -245,8 +245,9 @@ export class MapCollectionPool extends MapCollectionBase {
           slotInfo.isActive = false;
           mapCollectionEl(this).activeCount--;
         });
-        const lastSkip = (slotInfo.mapElement as { _lastInitSkipReason?: string | null })
-          ._lastInitSkipReason;
+        const lastSkip = (
+          slotInfo.mapElement as unknown as { _lastInitSkipReason?: string | null }
+        )._lastInitSkipReason;
         if (isRecoverableMapInitSkipReason(lastSkip ?? null)) {
           mapCollectionDebug('activateSlot: transient init, skip freeze', {
             slotIndex: mapCollectionEl(this).slots.indexOf(slotInfo),

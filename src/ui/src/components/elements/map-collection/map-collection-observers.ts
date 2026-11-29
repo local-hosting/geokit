@@ -182,7 +182,7 @@ export class MapCollectionObservers extends MapCollectionPool {
     const el = slot.mapElement;
     const message =
       typeof el.getPlaceholderMessage === 'function' ? el.getPlaceholderMessage() : '';
-    const isInit = (el as { isInitialized?: boolean }).isInitialized;
+    const isInit = (el as unknown as { isInitialized?: boolean }).isInitialized;
     if (message !== 'Restoring...' || isInit) {
       slot.firstSeenRestoringAt = 0;
       return;
@@ -193,7 +193,7 @@ export class MapCollectionObservers extends MapCollectionPool {
     }
     if (now - slot.firstSeenRestoringAt < STUCK_RESTORING_PLACEHOLDER_MS) return;
     slot.firstSeenRestoringAt = 0;
-    mapCollectionDebug('health: slot stuck on Restoring..., scheduling retry', {
+    debug.warn('health: slot stuck on Restoring..., scheduling retry', {
       slotId: mapCollectionEl(this).getSlotId(slot.slotElement),
     });
     slot.failCount = 0;
