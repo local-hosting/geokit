@@ -15,6 +15,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Clone westlane/pino-blanc (portal dep)
+        run: |
+          set -euo pipefail
+          work_root="$(dirname "$(dirname "$GITHUB_WORKSPACE")")"
+          mkdir -p "${work_root}/westlane"
+          git clone --depth 1 https://github.com/westlane/pino-blanc.git "${work_root}/westlane/pino-blanc"
+
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.TOOLCHAIN_NODE }}
