@@ -25,15 +25,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '26'
-
       - name: Enable Corepack
         run: |
           corepack enable
           corepack prepare yarn@4.18.1 --activate
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          registry-url: https://registry.npmjs.org
+
+      - name: Upgrade npm for Trusted Publishing (OIDC needs npm 11.5.1+)
+        run: npm install -g npm@latest
 
       - name: Install dependencies
         run: yarn install --immutable
