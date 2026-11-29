@@ -6,6 +6,15 @@ import { join } from 'node:path';
 
 const root = process.cwd();
 
+const clean = spawnSync('node', ['scripts/clean-dist.mjs'], {
+  cwd: root,
+  stdio: 'inherit',
+  env: process.env,
+});
+if (clean.status !== 0) {
+  process.exit(clean.status ?? 1);
+}
+
 const build = spawnSync('node', ['scripts/run-geokit-build.mjs', 'publish'], {
   cwd: root,
   stdio: 'inherit',

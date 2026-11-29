@@ -1,6 +1,6 @@
 {
   "name": "@local-hosting/geokit",
-  "version": "0.4.7",
+  "version": "0.4.13",
   "description": "Geospatial SDK for map hosts and place search",
   "license": "MPL-2.0",
   "type": "module",
@@ -9,8 +9,23 @@
     "url": "git+https://github.com/local-hosting/geokit.git"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "resolutions": {
+    "@local-hosting/logger": "npm:^0.1.10",
+    "@hono/node-server": "^2.1.6",
+    "body-parser": "^2.4.0",
+    "brace-expansion": "^5.1.0",
+    "esbuild": "^0.28.1",
+    "fast-uri": "^3.1.9",
+    "hono": "^4.13.16",
+    "proxy-addr": "^2.0.8",
+    "undici": "^8.12.2",
+    "source-map-js": "^1.2.2"
   },
   "scripts": {
     "verify:toolchain": "node scripts/verify-toolchain.mjs",
@@ -28,7 +43,7 @@
     "build:publish": "node scripts/build-publish-dist.mjs",
     "prepare:publish": "node scripts/prepare-publish.mjs",
     "test": "yarn test:core && yarn test:crosswalk && yarn test:ui && yarn test:service && yarn test:h3 && yarn test:env && yarn test:providers && yarn validate:exports",
-    "check": "yarn verify:toolchain && node scripts/check-folder-layout.mjs && node scripts/check-vendor-neutral.mjs && node scripts/check-no-retired-scopes-in-dist.mjs && node scripts/check-publish-pack.mjs && yarn generate:tsconfig-paths && yarn typecheck && yarn lint && yarn test",
+    "check": "yarn verify:toolchain && node scripts/check-folder-layout.mjs && node scripts/check-vendor-neutral.mjs && node scripts/check-logger-install.mjs && node scripts/check-no-retired-scopes-in-dist.mjs && node scripts/check-publish-pack.mjs && yarn generate:tsconfig-paths && yarn typecheck && yarn lint && yarn test",
     "pretest": "yarn generate:dev-config",
     "test:core": "vitest run --config src/core/config/vitest.config.ts",
     "test:ui": "yarn generate:dev-config && yarn run -T vitest run --config src/ui/config/vitest.config.ts",
@@ -56,7 +71,8 @@
     "lint:ui": "node scripts/run-in-slice.mjs src/ui eslint --config config/eslint.config.mjs src tests --max-warnings 0",
     "pretypecheck": "yarn generate:tsconfig-paths",
     "demo": "vite --config vite.demo.config.js",
-    "publish:package": "npm publish --registry=https://npm.pkg.github.com",
+    "publish:package": "npm publish --access public --registry=https://npm.pkg.github.com",
+    "publish:npmjs": "npm publish --access public --registry=https://registry.npmjs.org",
     "build:env": "cd src/env && tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json",
     "build:service": "cd src/service && tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json",
     "build:h3": "cd src/h3 && tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json",
@@ -64,6 +80,7 @@
     "build:foursquare": "cd src/providers/foursquare && tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json",
     "normalize:exports": "node scripts/normalize-package-exports.mjs",
     "validate:exports": "node scripts/validate-package-exports.mjs && node scripts/tests/consumer-export-surface.smoke.mjs && node scripts/tests/parity-swift-fixture-path.smoke.mjs",
+    "validate:exports:publish": "node scripts/validate-package-exports.mjs && node scripts/tests/consumer-export-surface.smoke.mjs && node scripts/tests/strip-publish-exports.smoke.mjs",
     "prepublishOnly": "yarn prepare:publish",
     "generate:tsconfig-paths": "node scripts/generate-geokit-tsconfig-paths.mjs",
     "generate:dev-config": "node scripts/generate-dev-config.mjs",
@@ -77,11 +94,11 @@
   "exports": {
     "./core": {
       "source": "./src/core/src/index.ts",
+      "development": "./src/core/dist/esm/index.js",
       "types": "./src/core/dist/esm/index.d.ts",
       "import": "./src/core/dist/esm/index.js",
       "require": "./src/core/dist/cjs/index.cjs",
-      "default": "./src/core/dist/esm/index.js",
-      "development": "./src/core/dist/esm/index.js"
+      "default": "./src/core/dist/esm/index.js"
     },
     "./core/bounds": {
       "source": "./src/core/src/utils/bounds/index.ts",
@@ -262,7 +279,7 @@
       "source": "./src/core/src/utils/buffer/buffer-point.ts",
       "types": "./src/core/dist/esm/utils/buffer/buffer-point.d.ts",
       "import": "./src/core/dist/esm/utils/buffer/buffer-point.js",
-      "require": "./src/core/dist/esm/utils/buffer/buffer-point.cjs",
+      "require": "./src/core/dist/cjs/utils/buffer/buffer-point.cjs",
       "default": "./src/core/dist/esm/utils/buffer/buffer-point.js"
     },
     "./core/containment": {
@@ -305,11 +322,11 @@
       "default": "./src/core/dist/esm/contract/offline.js"
     },
     "./crosswalk": {
+      "source": "./src/crosswalk/src/index.ts",
+      "development": "./src/crosswalk/src/index.ts",
       "types": "./src/crosswalk/dist/esm/src/index.d.ts",
       "import": "./src/crosswalk/dist/esm/src/index.js",
-      "default": "./src/crosswalk/dist/esm/src/index.js",
-      "source": "./src/crosswalk/src/index.ts",
-      "development": "./src/crosswalk/src/index.ts"
+      "default": "./src/crosswalk/dist/esm/src/index.js"
     },
     "./crosswalk/us": {
       "types": "./src/crosswalk/dist/esm/src/us/index.d.ts",
@@ -364,11 +381,11 @@
       "default": "./src/env/dist/esm/bootstrap.js"
     },
     "./h3": {
-      "types": "./src/h3/dist/esm/index.d.ts",
       "source": "./src/h3/src/index.ts",
+      "development": "./src/h3/dist/esm/index.js",
+      "types": "./src/h3/dist/esm/index.d.ts",
       "import": "./src/h3/dist/esm/index.js",
-      "default": "./src/h3/dist/esm/index.js",
-      "development": "./src/h3/dist/esm/index.js"
+      "default": "./src/h3/dist/esm/index.js"
     },
     "./h3/lite": {
       "types": "./src/h3/dist/esm/lite.d.ts",
@@ -447,10 +464,10 @@
       "default": "./src/h3/dist/esm/cell/cell-to-region-index.js"
     },
     "./formats": {
+      "source": "./src/formats/src/index.ts",
       "types": "./src/formats/dist/esm/index.d.ts",
       "import": "./src/formats/dist/esm/index.js",
-      "default": "./src/formats/dist/esm/index.js",
-      "source": "./src/formats/src/index.ts"
+      "default": "./src/formats/dist/esm/index.js"
     },
     "./foursquare": {
       "source": "./src/providers/foursquare/src/index.ts",
@@ -562,9 +579,9 @@
     "./ui/bootstrap/vite-consumer-resolve": {
       "source": "./src/ui/src/bootstrap/vite-consumer-resolve.ts",
       "types": "./src/ui/dist/esm/bootstrap/vite-consumer-resolve.d.ts",
-      "import": "./src/ui/src/bootstrap/vite-consumer-resolve.ts",
+      "import": "./src/ui/dist/esm/bootstrap/vite-consumer-resolve.js",
       "require": "./src/ui/dist/cjs/bootstrap/vite-consumer-resolve.cjs",
-      "default": "./src/ui/src/bootstrap/vite-consumer-resolve.ts"
+      "default": "./src/ui/dist/esm/bootstrap/vite-consumer-resolve.js"
     },
     "./ui/adapters/shared": {
       "source": "./src/ui/src/adapters/shared/index.ts",
@@ -985,7 +1002,7 @@
     }
   },
   "dependencies": {
-    "@maptiler/sdk": "3.10.2",
+    "@maptiler/sdk": "5.0.0",
     "@protomaps/basemaps": "^5.7.2",
     "@turf/along": "^7.3.0",
     "@turf/area": "^7.3.0",
@@ -1013,7 +1030,7 @@
     "latlon-geohash": "^2.0.0",
     "lru-cache": "^11.2.4",
     "mapbox-gl": "^3.17.0",
-    "maplibre-gl": "~5.14.0",
+    "maplibre-gl": "~6.11.2",
     "pmtiles": "^4.5.0",
     "shapefile": "^0.6.6",
     "topojson-client": "^3.1.0",
@@ -1021,11 +1038,11 @@
     "topojson-simplify": "^3.0.3"
   },
   "peerDependencies": {
-    "@westlane/pino-blanc": "^0.1.6"
+    "@local-hosting/logger": "^0.1.10"
   },
   "devDependencies": {
-    "@westlane/pino-blanc": "portal:../../westlane/pino-blanc",
-    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@local-hosting/logger": "^0.1.10",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@types/jsdom": "^27.0.0",
     "@types/node": "^24.10.1",
     "@types/react": "^19.0.0",
@@ -1036,9 +1053,9 @@
     "@vitest/browser": "^5.1.1",
     "@vitest/coverage-v8": "^5.1.1",
     "dotenv": "^17.2.3",
-    "eslint": "^9.39.1",
+    "eslint": "^10.16.0",
     "eslint-plugin-unused-imports": "^4.4.1",
-    "happy-dom": "^20.1.0",
+    "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
     "jsdom": "^27.2.0",
     "lint-staged": "^16.2.6",
@@ -1053,7 +1070,7 @@
     "vitest": "^5.1.1",
     "vue": "^3.5.13",
     "yauzl": "^3.2.0",
-    "zod": "^3.25.0"
+    "zod": "^4.6.7"
   },
   "packageManager": "yarn@4.18.1",
   "files": [

@@ -65,6 +65,40 @@ function clone(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
+/** Custom conditions before runtime; `default` must be last (esbuild + Node). */
+const EXPORT_CONDITION_ORDER = [
+  'source',
+  'development',
+  'types',
+  'import',
+  'require',
+  'node',
+  'browser',
+  'default',
+];
+
+function sortExportConditions(exportsMap) {
+  const sorted = {};
+
+  for (const [key, value] of Object.entries(exportsMap)) {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) {
+      sorted[key] = value;
+      continue;
+    }
+
+    const entry = {};
+    for (const condition of EXPORT_CONDITION_ORDER) {
+      if (condition in value) entry[condition] = value[condition];
+    }
+    for (const condition of Object.keys(value)) {
+      if (!(condition in entry)) entry[condition] = value[condition];
+    }
+    sorted[key] = entry;
+  }
+
+  return sorted;
+}
+
 function resolveAliasExports(exportsMap) {
   let changed = true;
   const resolved = clone(exportsMap);
@@ -107,7 +141,9 @@ function normalizePackageJson(packageJsonPath) {
   if (!pkg.exports) return false;
 
   const before = JSON.stringify(pkg.exports);
-  pkg.exports = normalizeRuntimePaths(resolveAliasExports(pkg.exports), pkgDir, isRootPackage);
+  pkg.exports = sortExportConditions(
+    normalizeRuntimePaths(resolveAliasExports(pkg.exports), pkgDir, isRootPackage),
+  );
   const after = JSON.stringify(pkg.exports);
 
   if (before !== after) {

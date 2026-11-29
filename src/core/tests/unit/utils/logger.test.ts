@@ -1,5 +1,5 @@
 /**
- * Debug logger — createLogger, setDebugEnabled, isDebugEnabled, pino-blanc routing
+ * Debug logger — createLogger, setDebugEnabled, isDebugEnabled, @local-hosting/logger routing
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
@@ -11,7 +11,7 @@ const pbSpy = vi.hoisted(() => ({
   child: vi.fn(),
 }));
 
-vi.mock('@westlane/pino-blanc/browser', () => ({
+vi.mock('@local-hosting/logger/browser', () => ({
   createBrowserLogger: vi.fn(() => ({
     child: pbSpy.child.mockImplementation(() => ({
       debug: pbSpy.debug,
@@ -83,21 +83,21 @@ describe('logger', () => {
   });
 
   describe('debug.log / debug.warn', () => {
-    it('should not call pino-blanc when debug is disabled', () => {
+    it('should not call @local-hosting/logger when debug is disabled', () => {
       getWindow()[FLAG] = false;
       const logger = createLogger({ windowFlag: FLAG });
       logger.debug.log('msg', 1);
       expect(pbSpy.debug).not.toHaveBeenCalled();
     });
 
-    it('should call pino-blanc debug when debug is enabled', () => {
+    it('should call @local-hosting/logger debug when debug is enabled', () => {
       const logger = createLogger({ windowFlag: FLAG });
       logger.setDebugEnabled(true);
       logger.debug.log('hello', 42);
       expect(pbSpy.debug).toHaveBeenCalledWith('hello', { detail: 42 });
     });
 
-    it('should call pino-blanc warn when debug is enabled', () => {
+    it('should call @local-hosting/logger warn when debug is enabled', () => {
       const logger = createLogger({ windowFlag: FLAG });
       logger.setDebugEnabled(true);
       logger.debug.warn('warn');
@@ -106,7 +106,7 @@ describe('logger', () => {
   });
 
   describe('debug.error', () => {
-    it('should always call pino-blanc error regardless of debug flag', () => {
+    it('should always call @local-hosting/logger error regardless of debug flag', () => {
       const logger = createLogger({ windowFlag: FLAG });
       logger.debug.error('err');
       expect(pbSpy.error).toHaveBeenCalledWith('err');
@@ -118,7 +118,7 @@ describe('logger', () => {
   });
 
   describe('geokitNotify', () => {
-    it('always calls pino-blanc warn even when debug flag is off', () => {
+    it('always calls @local-hosting/logger warn even when debug flag is off', () => {
       getWindow()[FLAG] = false;
       const notify = geokitNotify('api');
       notify.warn('rate limited', { attempt: 1 });
@@ -132,7 +132,7 @@ describe('logger', () => {
       expect(geokitTag('gk-map')).toBe('[gk-map]');
     });
 
-    it('createGeokitLogger emits plain msg (module tag is pino-blanc %md%)', () => {
+    it('createGeokitLogger emits plain msg (module tag is logger %md%)', () => {
       const logger = createGeokitLogger('h3', { windowFlag: FLAG });
       logger.setDebugEnabled(true);
       logger.debug.log('viewport cells', 3);

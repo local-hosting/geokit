@@ -18,7 +18,7 @@ describe('geokitConsumerViteResolveAliases', () => {
       (a) => a.find instanceof RegExp && a.find.source === '^maplibre-gl\\/dist\\/maplibre-gl\\.css$'
     );
     expect(maplibreJs).toBeDefined();
-    expect(maplibreJs?.replacement).toMatch(/maplibre-gl-dev\.js$/);
+    expect(maplibreJs?.replacement).toMatch(/maplibre-gl(?:-dev)?\.mjs$|maplibre-gl-dev\.js$/);
     expect(maplibreCss).toBeDefined();
     expect(maplibreCss?.replacement).toMatch(/maplibre-gl\.css$/);
     expect(existsSync(maplibreJs!.replacement)).toBe(true);

@@ -7,7 +7,7 @@ const pbSpy = vi.hoisted(() => ({
   child: vi.fn(),
 }));
 
-vi.mock('@westlane/pino-blanc/browser', () => ({
+vi.mock('@local-hosting/logger/browser', () => ({
   createBrowserLogger: vi.fn(() => ({
     child: pbSpy.child.mockImplementation(() => ({
       debug: pbSpy.debug,
