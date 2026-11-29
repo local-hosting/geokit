@@ -293,7 +293,7 @@
     "prepare": "husky",
     "prepublishOnly": "yarn build && yarn test",
     "postinstall": "patch-package || true",
-    "export:parity-fixtures": "node scripts/export-parity-fixtures.mjs > ../../../geokit-swift/Tests/GeoKitCoreTests/Fixtures/parity-fixtures.json",
+    "export:parity-fixtures": "node scripts/export-parity-fixtures.mjs --write-swift",
     "check:parity-fixtures": "node scripts/check-parity-fixtures.mjs",
     "verify:parity": "bash scripts/verify-parity.sh",
     "bundle-smoke": "node scripts/bundle-smoke.mjs"

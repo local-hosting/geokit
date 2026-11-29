@@ -19,6 +19,13 @@ jobs:
         with:
           node-version: ${{ env.TOOLCHAIN_NODE }}
       - run: corepack enable && corepack prepare yarn@${{ env.TOOLCHAIN_YARN }} --activate
+      - name: Clone geokit-swift (parity fixture sibling)
+        run: |
+          set -euo pipefail
+          parent="$(dirname "${GITHUB_WORKSPACE}")"
+          git clone --depth 1 https://github.com/local-hosting/geokit-swift.git "${parent}/geokit-swift"
+
       - run: yarn install --immutable
       - run: yarn build
+      - run: yarn check:parity-fixtures
       - run: yarn check

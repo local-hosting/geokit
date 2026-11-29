@@ -7,12 +7,10 @@ import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { resolveGeokitSwiftParityFixturePath } from '../../../scripts/parity-swift-fixture-path.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const fixturePath = path.resolve(
-  root,
-  '../../../geokit-swift/Tests/GeoKitCoreTests/Fixtures/parity-fixtures.json'
-);
+const fixturePath = resolveGeokitSwiftParityFixturePath();
 
 if (!fs.existsSync(path.join(root, 'dist/esm/utils/bounds/index.js'))) {
   console.error('check-parity-fixtures: run `yarn build` first (dist/esm missing)');
@@ -25,8 +23,9 @@ if (!fs.existsSync(fixturePath)) {
 }
 
 const committed = fs.readFileSync(fixturePath, 'utf8').trimEnd();
-const generated = execSync('node scripts/export-parity-fixtures.mjs', {
-  cwd: root,
+const geokitRoot = path.resolve(root, '../..');
+const generated = execSync('node src/core/scripts/export-parity-fixtures.mjs', {
+  cwd: geokitRoot,
   encoding: 'utf8',
 }).trimEnd();
 

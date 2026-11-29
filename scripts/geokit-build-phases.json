@@ -6,6 +6,21 @@
     "generate:tsconfig-paths",
     "build:core:bundle"
   ],
+  "spatial": [
+    "generate:tsconfig-paths",
+    "build:h3",
+    "generate:tsconfig-paths",
+    "build:core:bundle",
+    "generate:pre-ui-tsconfig-paths",
+    "build:core:types:pre-ui",
+    "generate:tsconfig-paths",
+    "build:service",
+    "build:crosswalk",
+    "generate:tsconfig-paths",
+    "build:ui:bundle",
+    "build:postprocess-dist",
+    "validate:exports"
+  ],
   "publish": [
     "generate:tsconfig-paths",
     "build:env",
@@ -21,7 +36,8 @@
     "build:crosswalk",
     "generate:tsconfig-paths",
     "build:foursquare",
-    "build:ui:bundle"
+    "build:ui:bundle",
+    "build:postprocess-dist"
   ],
   "full": [
     "generate:tsconfig-paths",
@@ -41,6 +57,7 @@
     "build:ui",
     "generate:tsconfig-paths",
     "build:foursquare",
-    "generate:tsconfig-paths"
+    "generate:tsconfig-paths",
+    "build:postprocess-dist"
   ]
 }
