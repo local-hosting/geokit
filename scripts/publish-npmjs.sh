@@ -8,7 +8,9 @@ if [[ -z "${NODE_AUTH_TOKEN:-}" ]] && [[ "${GITHUB_ACTIONS:-}" != "true" ]]; the
     exit 1
   fi
 fi
-npm publish --access public \
-  --registry=https://registry.npmjs.org \
-  --@local-hosting:registry=https://registry.npmjs.org
+publish_args=(--access public --registry=https://registry.npmjs.org --@local-hosting:registry=https://registry.npmjs.org)
+if [[ "${GITHUB_ACTIONS:-}" == "true" ]]; then
+  publish_args+=(--provenance)
+fi
+npm publish "${publish_args[@]}"
 echo "publish-npmjs OK"

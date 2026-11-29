@@ -776,7 +776,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@local-hosting/geokit@workspace:."
   dependencies:
-    "@local-hosting/logger": "npm:^0.1.7"
+    "@local-hosting/logger": "npm:^0.1.8"
     "@maptiler/sdk": "npm:3.10.2"
     "@modelcontextprotocol/sdk": "npm:^1.29.0"
     "@protomaps/basemaps": "npm:^5.7.2"
@@ -841,11 +841,11 @@ __metadata:
     yauzl: "npm:^3.2.0"
     zod: "npm:^3.25.0"
   peerDependencies:
-    "@local-hosting/logger": ^0.1.7
+    "@local-hosting/logger": ^0.1.8
   languageName: unknown
   linkType: soft
 
-"@local-hosting/logger@npm:^0.1.7":
+"@local-hosting/logger@npm:^0.1.8":
   version: 0.1.8
   resolution: "@local-hosting/logger@npm:0.1.8"
   dependencies:

@@ -13,7 +13,7 @@
     "access": "public"
   },
   "resolutions": {
-    "@local-hosting/logger": "npm:^0.1.7"
+    "@local-hosting/logger": "npm:^0.1.8"
   },
   "scripts": {
     "clean": "node scripts/clean-dist.mjs",
@@ -1025,10 +1025,10 @@
     "topojson-simplify": "^3.0.3"
   },
   "peerDependencies": {
-    "@local-hosting/logger": "^0.1.7"
+    "@local-hosting/logger": "^0.1.8"
   },
   "devDependencies": {
-    "@local-hosting/logger": "^0.1.7",
+    "@local-hosting/logger": "^0.1.8",
     "@modelcontextprotocol/sdk": "^1.29.0",
     "@types/jsdom": "^27.0.0",
     "@types/node": "^24.10.1",
