@@ -26,7 +26,6 @@ jobs:
           parent="$(dirname "${GITHUB_WORKSPACE}")"
           git clone --depth 1 https://github.com/local-hosting/geokit-swift.git "${parent}/geokit-swift"
 
-      - run: node scripts/ensure-yarn-github-auth.mjs
       - run: yarn install --immutable
       - run: yarn build
       - run: yarn check:parity-fixtures

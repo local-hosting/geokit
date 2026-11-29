@@ -38,9 +38,7 @@ jobs:
           corepack prepare yarn@4.18.1 --activate
 
       - name: Install dependencies
-        run: |
-          node scripts/ensure-yarn-github-auth.mjs
-          yarn install --immutable
+        run: yarn install --immutable
 
       - name: Publish packages
         run: bash scripts/publish-packages.sh

@@ -1,5 +1,4 @@
-# Optional for npm CLI; Yarn 4 uses .yarnrc.yml scopes + `.env.yarn-auth` from `yarn prepare`.
-# Run `node scripts/ensure-yarn-github-auth.mjs` (or `gh auth login`) before `yarn install`.
+# Copy to .npmrc (gitignored). Local: export NODE_AUTH_TOKEN="$(gh auth token)" before yarn install.
 @local-hosting:registry=https://npm.pkg.github.com
 @westlane:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
