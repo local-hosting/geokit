@@ -25,6 +25,13 @@ jobs:
           parent="$(dirname "${GITHUB_WORKSPACE}")"
           git clone --depth 1 https://github.com/local-hosting/geokit-swift.git "${parent}/geokit-swift"
 
+      - name: Clone pino-blanc (portal logger sibling)
+        run: |
+          set -euo pipefail
+          work="$(dirname "$(dirname "${GITHUB_WORKSPACE}")")"
+          mkdir -p "${work}/westlane"
+          git clone --depth 1 https://github.com/westlane/pino-blanc.git "${work}/westlane/pino-blanc"
+
       - run: yarn install --immutable
       - run: yarn build
       - run: yarn check:parity-fixtures
