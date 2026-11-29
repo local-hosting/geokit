@@ -24,7 +24,7 @@
 
 See [docs/README.md](docs/README.md). Start with [docs/architecture.md](docs/architecture.md) (three-layer model and [Install](docs/architecture.md#install) for subpath imports).
 
-**Install auth:** `@local-hosting/*` needs `NODE_AUTH_TOKEN` — see [.npmrc.example](.npmrc.example). `@westlane/pino-blanc` is a **dev** dependency from the public Git tag `github:westlane/pino-blanc#v0.1.7` (no GitHub Packages token for pino).
+**Install auth:** `@local-hosting/*` and **`@westlane/pino-blanc`** (public on GitHub Packages) use `NODE_AUTH_TOKEN` — see [.npmrc.example](.npmrc.example). Dev dependency is **`^0.1.7`** from `npm.pkg.github.com` (same token as `@local-hosting/*`).
 
 ## Commands
 

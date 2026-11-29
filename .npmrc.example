@@ -1,5 +1,5 @@
-# For publishing @local-hosting/geokit or installing other @local-hosting/* packages.
-# @westlane/pino-blanc devDep resolves from public GitHub (github:westlane/pino-blanc#v0.1.7) — no token.
+# For @local-hosting/* and @westlane/pino-blanc (public GitHub Packages).
 # export NODE_AUTH_TOKEN="$(gh auth token)"
 @local-hosting:registry=https://npm.pkg.github.com
+@westlane:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
