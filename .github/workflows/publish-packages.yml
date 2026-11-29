@@ -20,6 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       NODE_OPTIONS: --max-old-space-size=4096
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -35,13 +36,6 @@ jobs:
         run: |
           corepack enable
           corepack prepare yarn@4.18.1 --activate
-
-      - name: Clone pino-blanc (portal logger sibling)
-        run: |
-          set -euo pipefail
-          work="$(dirname "$(dirname "${GITHUB_WORKSPACE}")")"
-          mkdir -p "${work}/westlane"
-          git clone --depth 1 https://github.com/westlane/pino-blanc.git "${work}/westlane/pino-blanc"
 
       - name: Install dependencies
         run: yarn install --immutable
