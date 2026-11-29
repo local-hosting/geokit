@@ -11,6 +11,7 @@ import {
   resolveShowCommittedMapViewScopeOverlays,
   resolveTentativeMapViewScopeViewport,
 } from '../../map-view-scope';
+import type { ViewScopeCells } from '../../map-view-scope/resolve-map-view-scope-cells';
 import {
   coreGkH3PaintForTheme,
   outerRegionGkH3PaintForTheme,
@@ -51,6 +52,8 @@ export type UseGkMapViewScopeReturn = {
   committedOuterGkH3El: ShallowRef<HTMLElement | null>;
   tentativeInnerGkH3El: ShallowRef<HTMLElement | null>;
   tentativeOuterGkH3El: ShallowRef<HTMLElement | null>;
+  scopeSource: ComputedRef<ViewScopeCells['source']>;
+  previewScopeSource: ComputedRef<ViewScopeCells['source']>;
   clearSavePreviewHover: () => void;
 };
 
