@@ -278,7 +278,7 @@
       "source": "./src/core/src/utils/buffer/buffer-point.ts",
       "types": "./src/core/dist/esm/utils/buffer/buffer-point.d.ts",
       "import": "./src/core/dist/esm/utils/buffer/buffer-point.js",
-      "require": "./src/core/dist/esm/utils/buffer/buffer-point.cjs",
+      "require": "./src/core/dist/cjs/utils/buffer/buffer-point.cjs",
       "default": "./src/core/dist/esm/utils/buffer/buffer-point.js"
     },
     "./core/containment": {
