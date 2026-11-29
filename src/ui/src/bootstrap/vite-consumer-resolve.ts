@@ -25,7 +25,11 @@ export function geokitConsumerViteResolveAliases(geokitPackageRoot: string): Ali
 
   const maplibrePkg = nestedPackageRoot(geokitPackageRoot, 'maplibre-gl');
   if (maplibrePkg) {
-    const maplibreDev = resolve(maplibrePkg, 'dist/maplibre-gl-dev.js');
+    const maplibreDev = firstExistingPath([
+      resolve(maplibrePkg, 'dist/maplibre-gl-dev.mjs'),
+      resolve(maplibrePkg, 'dist/maplibre-gl-dev.js'),
+      resolve(maplibrePkg, 'dist/maplibre-gl.mjs'),
+    ]);
     const maplibreCss = resolve(maplibrePkg, 'dist/maplibre-gl.css');
     if (existsSync(maplibreCss)) {
       aliases.push({
@@ -33,7 +37,7 @@ export function geokitConsumerViteResolveAliases(geokitPackageRoot: string): Ali
         replacement: maplibreCss,
       });
     }
-    if (existsSync(maplibreDev)) {
+    if (maplibreDev) {
       aliases.push({ find: /^maplibre-gl$/, replacement: maplibreDev });
     }
   }
