@@ -53,7 +53,7 @@ export class MapboxUIProvider extends BaseUIProvider {
 
     // Return resolved promise if already loaded
     if (this.sdk) {
-      return Promise.resolve(this.sdk);
+      return;
     }
 
     // Check if SDK is already loaded globally
@@ -63,7 +63,7 @@ export class MapboxUIProvider extends BaseUIProvider {
       try {
         this.sdk = resolveMapboxGlRuntime(globalSdk);
         trySetMapboxAccessToken(this.sdk, config?.accessToken);
-        return Promise.resolve(this.sdk);
+        return;
       } catch {
         // Stale or partial global from a prior failed load — import again.
       }
@@ -177,7 +177,7 @@ export class MapboxUIProvider extends BaseUIProvider {
     console.warn = filteredWarn;
 
     const map = new this.sdk.Map(mapOptions);
-    wrapMapResize(map);
+    wrapMapResize(map as Parameters<typeof wrapMapResize>[0]);
 
     const mapWithRemove = map as { once?: (event: string, fn: () => void) => void };
     mapWithRemove.once?.('remove', () => {
@@ -192,10 +192,11 @@ export class MapboxUIProvider extends BaseUIProvider {
       throw new Error('Mapbox GL JS not initialized. Call initialize() first.');
     }
 
+    const sdk = this.sdk;
     switch (type) {
       case 'navigation': {
         const showCompass = options.showCompass !== false;
-        return new this.sdk.NavigationControl({
+        return new sdk.NavigationControl!({
           showCompass,
           showZoom: options.showZoom !== false,
           visualizePitch: showCompass,
@@ -203,18 +204,18 @@ export class MapboxUIProvider extends BaseUIProvider {
       }
 
       case 'scale':
-        return new this.sdk.ScaleControl({
+        return new sdk.ScaleControl!({
           maxWidth: 100,
           unit: options.unit || 'metric',
         });
 
       case 'fullscreen':
-        return new this.sdk.FullscreenControl({
+        return new sdk.FullscreenControl!({
           container: options.container ? document.querySelector(options.container) : undefined,
         });
 
       case 'geolocate':
-        return new this.sdk.GeolocateControl({
+        return new sdk.GeolocateControl!({
           trackUserLocation: options.trackUserLocation || false,
           showAccuracyCircle: options.showAccuracyCircle !== false,
           showUserHeading: options.showUserHeading || false,
@@ -230,7 +231,7 @@ export class MapboxUIProvider extends BaseUIProvider {
       throw new Error('Mapbox GL JS not initialized. Call initialize() first.');
     }
 
-    return new this.sdk.Marker(options);
+    return new this.sdk!.Marker!(options);
   }
 
   createPopup(options: PopupOptions): any {
@@ -238,7 +239,7 @@ export class MapboxUIProvider extends BaseUIProvider {
       throw new Error('Mapbox GL JS not initialized. Call initialize() first.');
     }
 
-    return new this.sdk.Popup(options);
+    return new this.sdk!.Popup!(options);
   }
 
   getSDK(): any {

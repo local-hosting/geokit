@@ -3,6 +3,7 @@ export type MapboxGlRuntime = {
   NavigationControl?: new (...args: unknown[]) => unknown;
   ScaleControl?: new (...args: unknown[]) => unknown;
   FullscreenControl?: new (...args: unknown[]) => unknown;
+  GeolocateControl?: new (...args: unknown[]) => unknown;
   Marker?: new (...args: unknown[]) => unknown;
   Popup?: new (...args: unknown[]) => unknown;
   accessToken?: string;

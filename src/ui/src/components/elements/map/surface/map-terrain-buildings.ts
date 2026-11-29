@@ -71,7 +71,7 @@ export function ensureGeoJsonOverlaysAbove3dBuildings(map: MapInstance | null | 
     if (src?.type !== 'geojson') continue;
     const t = layer.type ?? '';
     if (t !== 'circle' && t !== 'symbol' && t !== 'line') continue;
-    if (!m.getLayer(layer.id)) continue;
+    if (!m.getLayer?.(layer.id)) continue;
     try {
       healOverlayLayerAbove3dTerrain(m as never, layer.id, t);
       if (!m.setSlot || !isSharedPointTerrainDraped(m as never)) {

@@ -185,7 +185,7 @@ export function moveSharedPointLayer(
       setVenueLayerSlotTop(m, layerId);
     } else if (canMoveLayer) {
       try {
-        m.moveLayer(layerId);
+        m.moveLayer!(layerId);
       } catch {
         /* style swap */
       }
@@ -215,7 +215,7 @@ export function moveSharedPointLayer(
     }
     if (!canMoveLayer) return;
     try {
-      m.moveLayer(layerId);
+      m.moveLayer!(layerId);
     } catch {
       /* style swap */
     }
@@ -225,8 +225,8 @@ export function moveSharedPointLayer(
   if (!canMoveLayer) return;
 
   try {
-    if (beforeId !== undefined) m.moveLayer(layerId, beforeId);
-    else m.moveLayer(layerId);
+    if (beforeId !== undefined) m.moveLayer!(layerId, beforeId);
+    else m.moveLayer!(layerId);
   } catch {
     /* style swap / concurrent mutation */
   }
