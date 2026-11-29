@@ -132,7 +132,7 @@ describe('rounded-rect map chrome', () => {
       }
     );
 
-    // Shadow-only select — selection-source rounded chrome stays hidden.
+    // Resource rounded stack — circle shadow hidden; rounded layers and glyph shown.
     expect(setPaintProperty).toHaveBeenCalledWith(
       sharedPointSelectionBadgeLayerId(pointLayerId),
       'circle-opacity',
@@ -141,12 +141,12 @@ describe('rounded-rect map chrome', () => {
     expect(setPaintProperty).toHaveBeenCalledWith(
       sharedPointSelectionRoundedBodyLayerId(pointLayerId),
       'icon-opacity',
-      0
+      1
     );
     expect(setPaintProperty).toHaveBeenCalledWith(
       `${pointLayerId}-selection-badge-icon`,
       'icon-opacity',
-      0
+      1
     );
   });
 });
