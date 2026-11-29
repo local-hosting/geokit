@@ -22,7 +22,9 @@
 
 ## Docs
 
-See [docs/README.md](docs/README.md). Start with [docs/architecture.md](docs/architecture.md) (three-layer model and [Install](docs/architecture.md#install) for subpath imports). Registry auth: [.npmrc.example](.npmrc.example).
+See [docs/README.md](docs/README.md). Start with [docs/architecture.md](docs/architecture.md) (three-layer model and [Install](docs/architecture.md#install) for subpath imports).
+
+**Install auth:** `@local-hosting/*` needs `NODE_AUTH_TOKEN` — see [.npmrc.example](.npmrc.example). `@westlane/pino-blanc` is a **dev** dependency from the public Git tag `github:westlane/pino-blanc#v0.1.7` (no GitHub Packages token for pino).
 
 ## Commands
 
