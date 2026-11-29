@@ -35,6 +35,12 @@ Say **service**, **plugin**, or **UI provider** — not bare "provider".
 
 ## Install
 
+Public install from [npmjs.com](https://www.npmjs.com/package/@local-hosting/geokit) (no token):
+
+```bash
+npm install @local-hosting/geokit
+```
+
 npm ships **one** dependency: `@local-hosting/geokit` (all dist slices in the tarball). A slim app is built by **which subpaths you import**, not by installing multiple packages — your bundler only pulls what you reference.
 
 | Need | Import subpath |
