@@ -1,6 +1,6 @@
 {
   "name": "@local-hosting/geokit",
-  "version": "0.4.7",
+  "version": "0.4.8",
   "description": "Geospatial SDK for map hosts and place search",
   "license": "MPL-2.0",
   "type": "module",
@@ -10,7 +10,7 @@
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
+    "access": "public"
   },
   "scripts": {
     "clean": "node scripts/clean-dist.mjs",
@@ -55,7 +55,7 @@
     "lint:ui": "node scripts/run-in-slice.mjs src/ui eslint --config config/eslint.config.mjs src tests --max-warnings 0",
     "pretypecheck": "yarn generate:tsconfig-paths",
     "demo": "vite --config vite.demo.config.js",
-    "publish:package": "npm publish --registry=https://npm.pkg.github.com",
+    "publish:package": "npm publish --access public --registry=https://npm.pkg.github.com",
     "build:env": "cd src/env && tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json",
     "build:service": "cd src/service && tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json",
     "build:h3": "cd src/h3 && tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json",
