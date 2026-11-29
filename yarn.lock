@@ -776,6 +776,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@local-hosting/geokit@workspace:."
   dependencies:
+    "@local-hosting/logger": "npm:^0.1.7"
     "@maptiler/sdk": "npm:3.10.2"
     "@modelcontextprotocol/sdk": "npm:^1.29.0"
     "@protomaps/basemaps": "npm:^5.7.2"
@@ -810,7 +811,6 @@ __metadata:
     "@typescript-eslint/parser": "npm:^8.47.0"
     "@vitest/browser": "npm:^5.1.1"
     "@vitest/coverage-v8": "npm:^5.1.1"
-    "@westlane/pino-blanc": "npm:^0.1.7"
     dotenv: "npm:^17.2.3"
     eslint: "npm:^9.39.1"
     eslint-plugin-unused-imports: "npm:^4.4.1"
@@ -841,9 +841,30 @@ __metadata:
     yauzl: "npm:^3.2.0"
     zod: "npm:^3.25.0"
   peerDependencies:
-    "@westlane/pino-blanc": ^0.1.7
+    "@local-hosting/logger": ^0.1.7
   languageName: unknown
   linkType: soft
+
+"@local-hosting/logger@npm:^0.1.7":
+  version: 0.1.8
+  resolution: "@local-hosting/logger@npm:0.1.8"
+  dependencies:
+    js-yaml: "npm:^5.4.3"
+    pino: "npm:^9.14.0"
+  peerDependencies:
+    react: ">=18"
+    svelte: ">=4"
+    vue: ">=3.3"
+  peerDependenciesMeta:
+    react:
+      optional: true
+    svelte:
+      optional: true
+    vue:
+      optional: true
+  checksum: 10c0/9048e436f16068c2687c44000da1e832123d64216627aa5ee8af99f9b3e0397e55e2b25afdb30667afe89a2af9ee64b6af77c41dd91ed75dd5e8f366dc21a327
+  languageName: node
+  linkType: hard
 
 "@mapbox/geojson-rewind@npm:^0.5.2":
   version: 0.5.2
@@ -2303,20 +2324,6 @@ __metadata:
   version: 3.5.42
   resolution: "@vue/shared@npm:3.5.42"
   checksum: 10c0/9926d037d7956d1ca50b4bf20497c4663dd37e6bafa117be5df49d3929c8ec4ffc0ee5d3983805e86cdea5f8f9f7c1f3a0cbeb8f956e1812909635198f21a048
-  languageName: node
-  linkType: hard
-
-"@westlane/pino-blanc@npm:^0.1.7":
-  version: 0.1.7
-  resolution: "@westlane/pino-blanc@npm:0.1.7::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40westlane%2Fpino-blanc%2F0.1.7%2Fb4ea1161bd4d6561826d285741368ae13503c9da"
-  dependencies:
-    js-yaml: "npm:^5.4.3"
-    pino: "npm:^9.14.0"
-  peerDependencies:
-    react: ">=18"
-    svelte: ">=4"
-    vue: ">=3.3"
-  checksum: 10c0/24daa5c5295fcd919f1999aba986041ebabd404637cf203d28354cc22c4b7b77b2a49fdcbc08f637af72fa22bfea32bd989dc3e83e4598c124ef244ad28f69dc
   languageName: node
   linkType: hard
 
