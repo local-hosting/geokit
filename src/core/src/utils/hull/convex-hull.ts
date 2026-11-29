@@ -29,7 +29,7 @@ export function convexHull(points: LatLon[]): Polygon | null {
   try {
     // Convert from [lat, lon] to [lon, lat] for Turf
     const coords = toLonLatArray(points);
-    const ring = monotoneChainConvexHullLonLat(coords);
+    const ring = monotoneChainConvexHullLonLat(coords as [number, number][]);
     if (!ring) return null;
 
     return { type: 'Polygon', coordinates: [ring] };
