@@ -32,4 +32,4 @@ npm view @local-hosting/geokit version --registry=https://registry.npmjs.org
 
 ## Consumers
 
-Fieldwise, twinfile, and siblings resolve **`@local-hosting/geokit`** from public npmjs when root `resolutions` use `npm:^x.y.z` and `.npmrc` does **not** set `@local-hosting:registry` to GitHub Packages for the whole scope.
+Downstream apps resolve **`@local-hosting/geokit`** from public npmjs when root `resolutions` use `npm:^x.y.z` and `.npmrc` does **not** set `@local-hosting:registry` to GitHub Packages for the whole scope.
