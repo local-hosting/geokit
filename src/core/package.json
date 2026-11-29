@@ -319,7 +319,7 @@
   "packageManager": "yarn@4.18.1",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
+    "access": "public"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
