@@ -18,6 +18,7 @@ run('node', [rel('build-publish-dist.mjs')]);
 run('yarn', ['normalize:exports']);
 run('yarn', ['validate:exports:publish']);
 run('node', [rel('prepare-publish-package-json.mjs')]);
+run('node', [rel('validate-publish-exports.mjs')]);
 run('node', [rel('check-publish-pack.mjs')]);
 
 console.log('[prepare:publish] ok');
