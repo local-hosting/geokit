@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  packages: read
   id-token: write # npm Trusted Publishing (OIDC)
 
 concurrency:
@@ -28,8 +29,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '26'
-          registry-url: https://registry.npmjs.org
-          scope: '@local-hosting'
 
       - name: Enable Corepack
         run: |
@@ -38,6 +37,9 @@ jobs:
 
       - name: Install dependencies
         run: yarn install --immutable
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          YARN_NPM_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Publish to npmjs.com
         run: bash scripts/publish-npmjs.sh
