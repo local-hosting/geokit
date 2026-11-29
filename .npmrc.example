@@ -1,5 +1,3 @@
-# For @local-hosting/* and @westlane/pino-blanc (public GitHub Packages).
-# export NODE_AUTH_TOKEN="$(gh auth token)"
-@local-hosting:registry=https://npm.pkg.github.com
-@westlane:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+# @local-hosting/logger — public npmjs.com (no token).
+# Other @local-hosting/* dev deps — GitHub Packages when using portal siblings.
+# export NODE_AUTH_TOKEN=<github pat with read:packages>
