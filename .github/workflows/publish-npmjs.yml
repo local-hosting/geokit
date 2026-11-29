@@ -45,5 +45,8 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           YARN_NPM_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Prepare publish tarball
+        run: yarn prepare:publish
+
       - name: Publish to npmjs.com
         run: bash scripts/publish-npmjs.sh
