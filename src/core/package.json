@@ -389,7 +389,7 @@
   },
   "peerDependencies": {
     "@local-hosting/geokit-service": ">=0.1.0",
-    "@westlane/pino-blanc": "^0.1.6"
+    "@westlane/pino-blanc": "^0.1.7"
   },
   "peerDependenciesMeta": {
     "@local-hosting/geokit-service": {
