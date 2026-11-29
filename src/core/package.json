@@ -389,7 +389,7 @@
   },
   "peerDependencies": {
     "@local-hosting/geokit-service": ">=0.1.0",
-    "@local-hosting/logger": "^0.1.8"
+    "@local-hosting/logger": "^0.1.10"
   },
   "peerDependenciesMeta": {
     "@local-hosting/geokit-service": {

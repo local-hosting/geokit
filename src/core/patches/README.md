@@ -1,5 +1,5 @@
 # Patches
 
-## `maplibre-gl+5.14.0.patch`
+`patch-package` runs from `src/core` on `postinstall` (`patch-package || true`).
 
-Defensive fix in MapLibre `SourceFeatureState.coalesceChanges`: treat `deletedStates[sourceLayer][feature] === undefined` like `null` so `Object.keys(undefined)` cannot throw during feature-state teardown or style churn. Applied via `patch-package` on `postinstall`. Drop when upstream merges an equivalent guard.
+No active patches. The former `maplibre-gl@5.14.0` guard was dropped when geokit moved to MapLibre 6.x only (via `@maptiler/sdk@5`).
