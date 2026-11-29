@@ -9,6 +9,7 @@
 | [events.md](events.md) | `gk-*` custom events |
 | [parity.md](parity.md) | TypeScript ↔ Swift layout and fixture parity |
 | [offline.md](offline.md) | Offline map contract (`@local-hosting/geokit/core/contract`, `@local-hosting/geokit/ui/storage`) |
+| [socket-ci.md](socket-ci.md) | Socket GitHub App, branch protection, `socket.yml` (no duplicate CLI workflow) |
 
 ## Package READMEs
 
