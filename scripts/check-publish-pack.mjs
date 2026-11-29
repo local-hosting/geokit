@@ -41,14 +41,21 @@ function main() {
     console.error(result.stderr ?? result.stdout);
     process.exit(result.status ?? 1);
   }
-  const jsonBlock = result.stdout.match(/\[[\s\S]*\]\s*$/);
+  const stdout = result.stdout.trim();
+  const jsonBlock = stdout.match(/(\[[\s\S]*\]|\{[\s\S]*\})\s*$/);
   if (!jsonBlock) {
-    console.error('[check-publish-pack] npm pack --json produced no JSON array');
-    console.error(result.stdout.slice(0, 500));
+    console.error('[check-publish-pack] npm pack --json produced no JSON payload');
+    console.error(stdout.slice(0, 500));
     process.exit(1);
   }
-  const packed = JSON.parse(jsonBlock[0]);
-  const entry = Array.isArray(packed) ? packed[0] : packed;
+  const packed = JSON.parse(jsonBlock[1]);
+  let entry = packed;
+  if (Array.isArray(packed)) {
+    entry = packed[0];
+  } else if (packed && typeof packed === 'object') {
+    const firstKey = Object.keys(packed)[0];
+    entry = firstKey ? packed[firstKey] : packed;
+  }
   const files = entry?.files ?? [];
   const bad = [];
 
