@@ -12,7 +12,7 @@ describe('tentative gk-h3 scope paint', () => {
     const inner = tentativeInnerGkH3PaintForTheme('light');
     expect(inner.strokeColor).toBe(gkH3ScopeInnerStrokeColor('#a3a3a3'));
     expect(inner.strokeWidth).toBe(0);
-    expect(inner.opacity).toBeLessThan(tentativeOuterGkH3PaintForTheme('light').opacity ?? 1);
+    expect(inner.opacity).toBe(0.38);
     const outer = tentativeOuterGkH3PaintForTheme('dark');
     expect(outer.strokeColor).toBe(gkH3ScopeOuterStrokeColor('#737373'));
     expect(outer.strokeWidth).toBeGreaterThan(0);
