@@ -24,7 +24,13 @@
 
 See [docs/README.md](docs/README.md). Start with [docs/architecture.md](docs/architecture.md) (three-layer model and [Install](docs/architecture.md#install) for subpath imports).
 
-**Install auth:** `@local-hosting/*` and **`@westlane/pino-blanc`** (public on GitHub Packages) use `NODE_AUTH_TOKEN` — see [.npmrc.example](.npmrc.example). Dev dependency is **`^0.1.7`** from `npm.pkg.github.com` (same token as `@local-hosting/*`).
+**Install:** Public consumers use **[npmjs.com](https://www.npmjs.com/package/@local-hosting/geokit)** — no token:
+
+```bash
+npm install @local-hosting/geokit
+```
+
+GitHub Packages (`npm.pkg.github.com`) stays available for org CI; see [.npmrc.example](.npmrc.example). Maintainer **npmjs** publish: **[Trusted Publishing](docs/npmjs-publish.md)** via workflow **Publish npmjs.com** (OIDC — no long-lived npm token).
 
 ## Commands
 

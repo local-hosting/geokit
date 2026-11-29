@@ -1,0 +1,53 @@
+# Publish `@local-hosting/geokit` on npmjs.com
+
+Prefer **[npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/)** (OIDC from GitHub Actions). Do not add long-lived **`NPM_TOKEN`** write secrets unless you have no other option.
+
+## One-time: Trusted Publisher on npmjs.com
+
+Requires npm CLI **11.5.1+** and Node **22.14+** in CI (this repo uses Node **26**).
+
+1. Join or create the **`@local-hosting`** org on [npmjs.com](https://www.npmjs.com/org/create) with publish rights.
+2. Open **Packages** → **`@local-hosting/geokit`** (or add the package once it exists) → **Settings** → **Trusted publishing** → **GitHub Actions**.
+3. Register **one row per workflow file** that calls `npm publish` (filename only, case-sensitive):
+
+   | Organization or user | Repository | Workflow filename |
+   | --- | --- | --- |
+   | `local-hosting` | `geokit` | `publish-npmjs.yml` |
+   | `local-hosting` | `geokit` | `publish-packages.yml` (optional, dual-publish) |
+
+4. Enable **Allow `npm publish`** (direct publish, not only staged).
+5. Finish the **first successful publish within 2 days** or the config expires ([docs](https://docs.npmjs.com/trusted-publishers/#trusted-publisher-configuration-expiry)).
+
+`package.json` **`repository.url`** must match `https://github.com/local-hosting/geokit` (OIDC validation).
+
+After Trusted Publishing works, consider **Settings → Publishing access → Require 2FA and disallow tokens** on the package ([recommended](https://docs.npmjs.com/trusted-publishers/#recommended-restrict-token-access-when-using-trusted-publishers)).
+
+## CI (OIDC — no publish token)
+
+Workflows grant `id-token: write`. `npm publish` on GitHub-hosted runners exchanges an OIDC token automatically; provenance is generated for public repos.
+
+| Workflow | When |
+| --- | --- |
+| [publish-npmjs.yml](../.github/workflows/publish-npmjs.yml) | `workflow_dispatch` or tag `v*` |
+| [publish-packages.yml](../.github/workflows/publish-packages.yml) | tag `v*` or manual (GitHub Packages + npmjs) |
+
+**First release:** merge publish workflow changes, configure Trusted Publisher, run **Actions → Publish npmjs.com → Run workflow** (or push tag `v0.4.8`).
+
+## Local / laptop (optional)
+
+Trusted Publishing does **not** apply on your machine. Options:
+
+- **Preferred:** trigger the GitHub workflow above.
+- **One-off:** `npm login` + **2FA at publish time**, or a **granular automation token** with publish + 2FA bypass (npm warns about token risk — use only for bootstrap, then revoke).
+
+```bash
+yarn prepare:publish
+git checkout package.json   # restore after prepare strips portal/link deps
+bash scripts/publish-npmjs.sh
+```
+
+## Verify
+
+```bash
+npm view @local-hosting/geokit version --registry=https://registry.npmjs.org
+```
