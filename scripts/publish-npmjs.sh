@@ -11,6 +11,8 @@ fi
 publish_args=(--access public --registry=https://registry.npmjs.org --@local-hosting:registry=https://registry.npmjs.org)
 if [[ "${GITHUB_ACTIONS:-}" == "true" ]]; then
   publish_args+=(--provenance)
+  # workflow already ran `yarn prepare:publish`; skip prepublishOnly rebuild.
+  publish_args+=(--ignore-scripts)
 fi
 npm publish "${publish_args[@]}"
 echo "publish-npmjs OK"
