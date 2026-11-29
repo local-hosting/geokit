@@ -2,7 +2,7 @@
  * Configurable debug logger
  *
  * Emits through {@link @local-hosting/logger} in browser and Node test hosts.
- * Geokit scopes use `gk-<scope>` child module names; pino-blanc renders `[gk-<scope>]` via `%md%`.
+ * Geokit scopes use `gk-<scope>` child module names; @local-hosting/logger renders `[gk-<scope>]` via `%md%`.
  */
 
 import { createBrowserLogger } from '@local-hosting/logger/browser';
@@ -11,7 +11,7 @@ import { GEOKIT_LOG_THEME } from './geokit-log-theme';
 
 export interface LoggerOptions {
   windowFlag?: string;
-  /** Geokit scope — binds pino-blanc `module` (`gk-<scope>`); do not put tags in `msg`. */
+  /** Geokit scope — binds @local-hosting/logger `module` (`gk-<scope>`); do not put tags in `msg`. */
   scope?: string;
 }
 
@@ -77,7 +77,7 @@ export function geokitTag(scope: string): string {
   return `[${normalized}]`;
 }
 
-/** Strip a legacy `[gk-*]` prefix from `msg`; scope tag comes from pino-blanc `module`. */
+/** Strip a legacy `[gk-*]` prefix from `msg`; scope tag comes from @local-hosting/logger `module`. */
 export function formatGeokitMessage(scope: string | undefined, message: string): string {
   void scope;
   return message.replace(GEOKIT_TAG_PREFIX, '');
@@ -117,7 +117,7 @@ export function createGeokitLogger(
 }
 
 /**
- * Operational log surface — always emits through pino-blanc (not gated by `__GEOKIT_DEBUG__`).
+ * Operational log surface — always emits through @local-hosting/logger (not gated by `__GEOKIT_DEBUG__`).
  */
 export function geokitNotify(scope: string): Pick<DebugLogger, 'log' | 'warn' | 'error'> {
   const defaultPb = pbForModule(moduleNameForScope(scope));
