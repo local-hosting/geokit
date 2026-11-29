@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write # npm Trusted Publishing (OIDC)
 
 concurrency:
   group: geokit-publish-npmjs-${{ github.ref }}
@@ -40,5 +41,3 @@ jobs:
 
       - name: Publish to npmjs.com
         run: bash scripts/publish-npmjs.sh
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

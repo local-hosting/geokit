@@ -2,9 +2,9 @@
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "${root}"
-if [[ -z "${NODE_AUTH_TOKEN:-}" ]]; then
+if [[ -z "${NODE_AUTH_TOKEN:-}" ]] && [[ "${GITHUB_ACTIONS:-}" != "true" ]]; then
   if ! npm whoami --registry=https://registry.npmjs.org >/dev/null 2>&1; then
-    echo "publish-npmjs: npm login or set NODE_AUTH_TOKEN (automation token for @local-hosting)" >&2
+    echo "publish-npmjs: use GitHub Actions Trusted Publishing, npm login, or NODE_AUTH_TOKEN" >&2
     exit 1
   fi
 fi

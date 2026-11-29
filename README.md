@@ -30,7 +30,7 @@ See [docs/README.md](docs/README.md). Start with [docs/architecture.md](docs/arc
 npm install @local-hosting/geokit
 ```
 
-GitHub Packages (`npm.pkg.github.com`) stays available for org CI; see [.npmrc.example](.npmrc.example). Maintainer **npmjs** publish: repo secret **`NPM_TOKEN`** (automation token for the **`@local-hosting`** npm org) plus `bash scripts/publish-npmjs.sh` or workflow **Publish npmjs.com**.
+GitHub Packages (`npm.pkg.github.com`) stays available for org CI; see [.npmrc.example](.npmrc.example). Maintainer **npmjs** publish: **[Trusted Publishing](docs/npmjs-publish.md)** via workflow **Publish npmjs.com** (OIDC — no long-lived npm token).
 
 ## Commands
 

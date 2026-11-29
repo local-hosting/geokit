@@ -9,6 +9,7 @@ on:
 permissions:
   contents: read
   packages: write
+  id-token: write # npm Trusted Publishing when dual-publishing to npmjs
 
 concurrency:
   group: geokit-publish-${{ github.ref }}
@@ -44,4 +45,3 @@ jobs:
         run: bash scripts/publish-registries.sh
         env:
           GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPMJS_TOKEN: ${{ secrets.NPM_TOKEN }}
