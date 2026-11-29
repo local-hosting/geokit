@@ -220,7 +220,7 @@
       "source": "./src/utils/buffer/buffer-point.ts",
       "types": "./dist/esm/utils/buffer/buffer-point.d.ts",
       "import": "./dist/esm/utils/buffer/buffer-point.js",
-      "require": "./dist/esm/utils/buffer/buffer-point.cjs",
+      "require": "./dist/cjs/utils/buffer/buffer-point.cjs",
       "default": "./dist/esm/utils/buffer/buffer-point.js"
     },
     "./containment": {

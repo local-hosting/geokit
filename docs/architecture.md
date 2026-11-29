@@ -41,7 +41,7 @@ Public install from [npmjs.com](https://www.npmjs.com/package/@local-hosting/geo
 npm install @local-hosting/geokit
 ```
 
-npm ships **one** dependency: `@local-hosting/geokit` (all dist slices in the tarball). A slim app is built by **which subpaths you import**, not by installing multiple packages — your bundler only pulls what you reference.
+npm ships **one** dependency: `@local-hosting/geokit` (built slices under `src/*/dist/` in the tarball). A slim app is built by **which subpaths you import**, not by installing multiple packages — your bundler only pulls what you reference. The npm publish build does **not** include provider plugin subpaths for Mapbox, Google, or MapTiler (monorepo/checkout only); **`./foursquare`** is published. See [npm-publish.md](./npm-publish.md).
 
 | Need | Import subpath |
 |------|----------------|

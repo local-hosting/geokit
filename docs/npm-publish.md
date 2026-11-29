@@ -19,6 +19,10 @@ GitHub Packages publishing (optional, separate) remains in `scripts/publish-pack
 
 Workflow grants `id-token: write`; `setup-node` uses `registry-url: https://registry.npmjs.org`; `scripts/publish-npmjs.sh` passes `--provenance` on GitHub-hosted runners.
 
+### Published export map
+
+In the git repo, root `exports` may include a `source` condition (TypeScript under `src/<slice>/src/`) for monorepo Vite portals. **`yarn prepare:publish`** removes `source`, repoints stray `development` entries to built `src/<slice>/dist/…` paths, drops `types` targets that are not in the tarball, and **removes subpaths** that are not built for npm (e.g. `./mapbox`, `./google`, `./maptiler` — publish build only ships `src/providers/foursquare/dist`). **`validate-publish-exports.mjs`** fails the release if any remaining condition points outside `src/*/dist/`. Restore `package.json` after a local prepare (`git checkout package.json`) — see `docs/npmjs-publish.md`.
+
 ## CI release
 
 1. Merge to `main` with a **new** `package.json` **version** (npm rejects republishing an existing version).

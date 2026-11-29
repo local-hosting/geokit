@@ -22,7 +22,7 @@ npm **Trusted publishing** is configured under **existing** package settings. Fo
 
 ## One-time: Trusted Publisher on npmjs.com
 
-Requires npm CLI **11.5.1+** and Node **22.14+** in CI (this repo uses Node **26**).
+Requires npm CLI **11.5.1+** (bundled with Node **26** in CI; see `TOOLCHAIN_NODE` in [ci.yml](../.github/workflows/ci.yml) and publish workflows).
 
 1. Join or create the **`@local-hosting`** org on [npmjs.com](https://www.npmjs.com/org/create) with publish rights.
 2. Open **Packages** → **`@local-hosting/geokit`** (or add the package once it exists) → **Settings** → **Trusted publishing** → **GitHub Actions**.
@@ -60,7 +60,7 @@ Trusted Publishing does **not** apply on your machine. Options:
 
 ```bash
 yarn prepare:publish
-git checkout package.json   # restore after prepare strips portal/link deps
+git checkout package.json   # restore after prepare strips portal/link deps and monorepo export conditions
 bash scripts/publish-npmjs.sh
 ```
 

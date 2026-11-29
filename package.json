@@ -1,6 +1,6 @@
 {
   "name": "@local-hosting/geokit",
-  "version": "0.4.12",
+  "version": "0.4.13",
   "description": "Geospatial SDK for map hosts and place search",
   "license": "MPL-2.0",
   "type": "module",
@@ -11,6 +11,9 @@
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org"
+  },
+  "engines": {
+    "node": ">=26.0.0"
   },
   "resolutions": {
     "@local-hosting/logger": "npm:^0.1.10",
@@ -76,7 +79,7 @@
     "build:foursquare": "cd src/providers/foursquare && tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json",
     "normalize:exports": "node scripts/normalize-package-exports.mjs",
     "validate:exports": "node scripts/validate-package-exports.mjs && node scripts/tests/consumer-export-surface.smoke.mjs && node scripts/tests/parity-swift-fixture-path.smoke.mjs",
-    "validate:exports:publish": "node scripts/validate-package-exports.mjs && node scripts/tests/consumer-export-surface.smoke.mjs",
+    "validate:exports:publish": "node scripts/validate-package-exports.mjs && node scripts/tests/consumer-export-surface.smoke.mjs && node scripts/tests/strip-publish-exports.smoke.mjs",
     "prepublishOnly": "yarn prepare:publish",
     "generate:tsconfig-paths": "node scripts/generate-geokit-tsconfig-paths.mjs",
     "generate:dev-config": "node scripts/generate-dev-config.mjs",
@@ -275,7 +278,7 @@
       "source": "./src/core/src/utils/buffer/buffer-point.ts",
       "types": "./src/core/dist/esm/utils/buffer/buffer-point.d.ts",
       "import": "./src/core/dist/esm/utils/buffer/buffer-point.js",
-      "require": "./src/core/dist/esm/utils/buffer/buffer-point.cjs",
+      "require": "./src/core/dist/cjs/utils/buffer/buffer-point.cjs",
       "default": "./src/core/dist/esm/utils/buffer/buffer-point.js"
     },
     "./core/containment": {

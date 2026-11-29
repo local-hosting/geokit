@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stripPublishExports } from './strip-publish-exports.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const path = join(root, 'package.json');
@@ -22,6 +23,14 @@ for (const section of ['dependencies', 'optionalDependencies', 'peerDependencies
 
 if (!pkg.dependencies?.['h3-js']) {
   throw new Error('prepare-publish-package-json: h3-js must be in dependencies');
+}
+
+if (pkg.exports) {
+  const { exports, changed } = stripPublishExports(pkg.exports, root);
+  pkg.exports = exports;
+  if (changed > 0) {
+    console.log(`[prepare-publish-package-json] stripped ${changed} monorepo-only export condition(s)`);
+  }
 }
 
 writeFileSync(path, `${JSON.stringify(pkg, null, 2)}\n`);
