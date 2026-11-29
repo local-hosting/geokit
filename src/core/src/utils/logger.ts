@@ -1,12 +1,12 @@
 /**
  * Configurable debug logger
  *
- * Emits through {@link @westlane/pino-blanc} in browser and Node test hosts.
+ * Emits through {@link @local-hosting/logger} in browser and Node test hosts.
  * Geokit scopes use `gk-<scope>` child module names; pino-blanc renders `[gk-<scope>]` via `%md%`.
  */
 
-import { createBrowserLogger } from '@westlane/pino-blanc/browser';
-import type { PBLogger } from '@westlane/pino-blanc';
+import { createBrowserLogger } from '@local-hosting/logger/browser';
+import type { PBLogger } from '@local-hosting/logger';
 import { GEOKIT_LOG_THEME } from './geokit-log-theme';
 
 export interface LoggerOptions {

@@ -11,7 +11,7 @@ const pbSpy = vi.hoisted(() => ({
   child: vi.fn(),
 }));
 
-vi.mock('@westlane/pino-blanc/browser', () => ({
+vi.mock('@local-hosting/logger/browser', () => ({
   createBrowserLogger: vi.fn(() => ({
     child: pbSpy.child.mockImplementation(() => ({
       debug: pbSpy.debug,
@@ -132,7 +132,7 @@ describe('logger', () => {
       expect(geokitTag('gk-map')).toBe('[gk-map]');
     });
 
-    it('createGeokitLogger emits plain msg (module tag is pino-blanc %md%)', () => {
+    it('createGeokitLogger emits plain msg (module tag is logger %md%)', () => {
       const logger = createGeokitLogger('h3', { windowFlag: FLAG });
       logger.setDebugEnabled(true);
       logger.debug.log('viewport cells', 3);

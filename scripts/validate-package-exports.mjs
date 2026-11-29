@@ -5,6 +5,32 @@ import { fileURLToPath } from 'node:url';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
+const EXPORT_CONDITION_ORDER = [
+  'source',
+  'development',
+  'types',
+  'import',
+  'require',
+  'node',
+  'browser',
+  'default',
+];
+
+function exportConditionRank(condition) {
+  const index = EXPORT_CONDITION_ORDER.indexOf(condition);
+  return index === -1 ? EXPORT_CONDITION_ORDER.length : index;
+}
+
+function validateExportConditionOrder(subpath, conditions) {
+  const keys = Object.keys(conditions);
+  for (let i = 1; i < keys.length; i += 1) {
+    if (exportConditionRank(keys[i]) < exportConditionRank(keys[i - 1])) {
+      return `${subpath}: export conditions out of order (${keys.join(', ')})`;
+    }
+  }
+  return null;
+}
+
 function resolveAliasExports(exportsMap) {
   const resolved = structuredClone(exportsMap);
   let changed = true;
@@ -39,6 +65,8 @@ function validatePackage(packageJsonPath) {
       failures.push(`${subpath}: unresolved alias ${conditions}`);
       continue;
     }
+    const orderIssue = validateExportConditionOrder(subpath, conditions);
+    if (orderIssue) failures.push(orderIssue);
     const runtime = pickRuntimePath(conditions);
     if (!runtime || !runtime.startsWith('./')) continue;
     const abs = join(pkgDir, runtime);
