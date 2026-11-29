@@ -6,12 +6,19 @@
  */
 
 import { type MapElement } from '../map/map';
+import { geokitDebug } from '@local-hosting/geokit/core';
 import { debug } from '../../../utils/logger';
+
+const mapCollectionLog = geokitDebug('map-collection');
+import { getProviderConfig } from '../../../providers/registry';
 import {
   delayForWebGLRelease,
   getLiveMapCount,
   getWebGLMapBudget,
+  reconcileLiveMapCountFromDom,
 } from '../map/lifecycle/map-freeze';
+import { resolveSlotEnsureOptions, slotHasBasemapCredentials } from './resolve-slot-ensure-options';
+import { isRecoverableMapInitSkipReason } from '../map/lifecycle/map-init-skip-reason';
 
 interface SlotInfo {
   slotElement: HTMLElement;
@@ -41,16 +48,8 @@ const RETRY_BACKOFF_MS = 2000; // Wait 2s between retries
 const ACTIVATION_VIEWPORT_MARGIN_PX = 50;
 
 function mapCollectionDebug(msg: string, data?: Record<string, unknown>): void {
-  if (
-    typeof window !== 'undefined' &&
-    (window as unknown as { __GEOKIT_DEBUG__?: boolean }).__GEOKIT_DEBUG__
-  ) {
-    if (data !== undefined) {
-      console.warn('[gk-map-collection]', msg, data);
-    } else {
-      console.warn('[gk-map-collection]', msg);
-    }
-  }
+  if (data !== undefined) mapCollectionLog.warn(msg, data);
+  else mapCollectionLog.warn(msg);
 }
 
 import { mapCollectionEl } from './map-collection-el';
@@ -76,6 +75,9 @@ export class MapCollectionPool extends MapCollectionBase {
       return;
     }
 
+    if (typeof document !== 'undefined') {
+      reconcileLiveMapCountFromDom(mapCollectionEl(this) as unknown as ParentNode);
+    }
     mapCollectionEl(this).syncActiveCount();
     const now = Date.now();
     const { vh, margin } = mapCollectionEl(this).getViewportConstants();
@@ -122,16 +124,34 @@ export class MapCollectionPool extends MapCollectionBase {
     }
   }
 
-  /** Set api key and style on the slot's map element before unfreeze. */
+  /** Fill missing provider/credentials on pool-managed gk-map before unfreeze. */
   protected ensureSlotAttributes(slotInfo: SlotInfo): void {
     const el = slotInfo.mapElement;
     if (typeof el.ensureAttributes !== 'function') return;
-    el.ensureAttributes({
-      apiKey: mapCollectionEl(this).apiKey,
-      provider: 'maptiler',
+    const options = resolveSlotEnsureOptions({
+      existingProvider: el.getAttribute('provider'),
+      collectionProvider: mapCollectionEl(this).basemapProvider,
+      collectionApiKey: mapCollectionEl(this).apiKey,
+      collectionAccessToken: mapCollectionEl(this).accessToken,
       mapStyle: mapCollectionEl(this).mapStyle,
       minZoom: mapCollectionEl(this).minZoom,
       maxZoom: mapCollectionEl(this).maxZoom,
+      mapboxConfig: getProviderConfig('mapbox'),
+      maptilerConfig: getProviderConfig('maptiler'),
+    });
+    el.ensureAttributes(options);
+  }
+
+  protected slotReadyForActivation(slotInfo: SlotInfo): boolean {
+    return slotHasBasemapCredentials({
+      slotProvider: slotInfo.mapElement.getAttribute('provider'),
+      slotAccessToken: slotInfo.mapElement.getAttribute('access-token'),
+      slotApiKey: slotInfo.mapElement.getAttribute('api-key'),
+      collectionProvider: mapCollectionEl(this).basemapProvider,
+      collectionAccessToken: mapCollectionEl(this).accessToken,
+      collectionApiKey: mapCollectionEl(this).apiKey,
+      mapboxConfig: getProviderConfig('mapbox'),
+      maptilerConfig: getProviderConfig('maptiler'),
     });
   }
 
@@ -199,10 +219,21 @@ export class MapCollectionPool extends MapCollectionBase {
       if (!reserved) return;
 
       mapCollectionEl(this).ensureSlotAttributes(slotInfo);
+      if (!mapCollectionEl(this).slotReadyForActivation(slotInfo)) {
+        await mapCollectionEl(this).runPoolExclusive(async () => {
+          slotInfo.isActive = false;
+          mapCollectionEl(this).activeCount--;
+        });
+        mapCollectionDebug('activateSlot: defer until slot has basemap credentials', {
+          slotIndex: mapCollectionEl(this).slots.indexOf(slotInfo),
+        });
+        setTimeout(() => mapCollectionEl(this).processVisibilityChanges(), 120);
+        return;
+      }
       const success = await mapCollectionEl(this).unfreezeSlot(slotInfo);
 
       if (success) {
-        debug.log('[gk-map-collection] active', {
+        debug.log('active', {
           slotId: mapCollectionEl(this).getSlotId(slotInfo.slotElement),
           activeCount: mapCollectionEl(this).activeCount,
         });
@@ -214,15 +245,44 @@ export class MapCollectionPool extends MapCollectionBase {
           slotInfo.isActive = false;
           mapCollectionEl(this).activeCount--;
         });
+        const lastSkip = (
+          slotInfo.mapElement as unknown as { _lastInitSkipReason?: string | null }
+        )._lastInitSkipReason;
+        if (isRecoverableMapInitSkipReason(lastSkip ?? null)) {
+          mapCollectionDebug('activateSlot: transient init, skip freeze', {
+            slotIndex: mapCollectionEl(this).slots.indexOf(slotInfo),
+            lastSkip,
+          });
+          if (slotInfo.isVisible) {
+            setTimeout(() => mapCollectionEl(this).processVisibilityChanges(), 750);
+          }
+          return;
+        }
         await slotInfo.mapElement.freeze().catch(() => {});
-        slotInfo.failCount++;
-        slotInfo.lastFailTime = Date.now();
+        const rect = slotInfo.slotElement.getBoundingClientRect();
+        const layoutPending = rect.width === 0 || rect.height === 0;
+        if (layoutPending && slotInfo.isVisible) {
+          mapCollectionDebug('activateSlot: waiting for card layout before retry', {
+            slotIndex: mapCollectionEl(this).slots.indexOf(slotInfo),
+            width: rect.width,
+            height: rect.height,
+          });
+          setTimeout(() => mapCollectionEl(this).processVisibilityChanges(), 250);
+          return;
+        }
+        const webglSaturated = getLiveMapCount() >= getWebGLMapBudget();
+        if (!webglSaturated) {
+          slotInfo.failCount++;
+          slotInfo.lastFailTime = Date.now();
+        }
         mapCollectionDebug('activateSlot: rollback (unfreeze failed)', {
           slotIndex: mapCollectionEl(this).slots.indexOf(slotInfo),
           failCount: slotInfo.failCount,
+          webglSaturated,
         });
-        if (slotInfo.isVisible && slotInfo.failCount < MAX_FAIL_COUNT) {
-          setTimeout(() => mapCollectionEl(this).processVisibilityChanges(), RETRY_BACKOFF_MS * slotInfo.failCount);
+        if (slotInfo.isVisible && (webglSaturated || slotInfo.failCount < MAX_FAIL_COUNT)) {
+          const delay = webglSaturated ? 500 : RETRY_BACKOFF_MS * Math.max(slotInfo.failCount, 1);
+          setTimeout(() => mapCollectionEl(this).processVisibilityChanges(), delay);
         }
       }
     } finally {
@@ -264,7 +324,7 @@ export class MapCollectionPool extends MapCollectionBase {
     await toFreeze.mapElement.freeze();
     toFreeze.isActive = false;
     mapCollectionEl(this).activeCount = Math.max(0, mapCollectionEl(this).activeCount - 1);
-    debug.log('[gk-map-collection] frozen', { slotId, activeCount: mapCollectionEl(this).activeCount });
+    debug.log('frozen', { slotId, activeCount: mapCollectionEl(this).activeCount });
     return true;
   }
 
@@ -318,7 +378,7 @@ export class MapCollectionPool extends MapCollectionBase {
         mapCollectionEl(this).handleNewMapsRafId = requestAnimationFrame(() => {
           mapCollectionEl(this).handleNewMapsRafId = null;
           const count = mapCollectionEl(this).querySelectorAll('gk-map').length;
-          debug.log('[gk-map-collection] rAF handleNewMaps', { gkMapCountInDom: count });
+          debug.log('rAF handleNewMaps', { gkMapCountInDom: count });
           mapCollectionEl(this).handleNewMaps();
         });
       }

@@ -14,6 +14,7 @@ import {
   sharedPointFloatingBadgeOuterStrokeWidthExpression,
   sharedPointFloatingBadgeRingWidthExpression,
   sharedPointFloatingBadgeSelectedRadiusExpression,
+  hideAllFloatingBadgeSelectionLayers,
   hideFloatingBadgeCircleSelectionLayers,
   sharedPointSelectionBadgeLayerId,
   sharedPointSelectionBadgeOuterLayerId,
@@ -204,7 +205,7 @@ function applyRoundedFloatingBadgeSelectionChrome(
   iconSize: unknown
 ): void {
   const iconLayerId = `${pointLayerId}-selection-badge-icon`;
-  // Rounded resources use symbol chrome; hide circle selection disks.
+  // Rounded resources use symbol chrome; hide circle selection disks first.
   hideFloatingBadgeCircleSelectionLayers(map, pointLayerId);
   applySharedPointRoundedRectSelectionChrome(map, pointLayerId, {
     accentColor: spec.accentColor,

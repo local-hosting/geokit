@@ -32,7 +32,7 @@ import {
 import {
   isMaplibreLayoutCssLoaded,
 } from './style/map-controls-styles';
-import { ensureMapboxGlCss } from '../../../utils/map-provider-css';
+import { ensureMapboxGlCss, ensureMaplibreGlCss } from '../../../utils/map-provider-css';
 
 
 
@@ -42,6 +42,7 @@ import { ensureMapboxGlCss } from '../../../utils/map-provider-css';
 
 
 import {
+  delayForWebGLRelease,
   registerLiveMap,
   waitUntilCanCreateMap,
 } from './lifecycle/map-freeze';
@@ -51,7 +52,9 @@ import {
 
 
 import { MapBase } from './map-base';
+import { applyMapHostLayoutFromAncestors, measureMapHostLayout } from './map-host-layout';
 import { mapEl } from './map-el';
+import { clampMapZoom } from './map-url-sync';
 
 /** How long a detached gk-map keeps its map before releasing WebGL. */
 const DETACHED_FREEZE_GRACE_MS = 300;
@@ -199,28 +202,52 @@ export class MapConnectedInit extends MapBase {
   }
 
   async initializeMap(): Promise<void> {
-    // Prevent concurrent initialization
-    if (this._isInitializing) {
-      debug.warn('[gk-map] Already initializing, skipping duplicate call');
-      return;
-    }
-
     // Reuse a live map — creating another instance leaks WebGL contexts
     if (this.map && this.isInitialized && !this._isFrozen) {
       return;
     }
 
+    if (this._initializeInFlight) {
+      return this._initializeInFlight;
+    }
+
+    const inFlight = this.runInitializeMap().finally(() => {
+      this._initializeInFlight = null;
+    });
+    this._initializeInFlight = inFlight;
+    return inFlight;
+  }
+
+  /** Retry init when WebGL budget or transient createMap failure left the placeholder visible. */
+  protected scheduleStandaloneInitRetry(delayMs: number = 750): void {
+    if (!this.isConnected || this.hasAttribute('data-pool-managed')) return;
+    if (isUpgradedMapCollectionAncestor(this)) return;
+    if (this.map) return;
+    window.setTimeout(() => {
+      if (!this.isConnected || this.map || this._isInitializing) return;
+      void this.initializeMap();
+    }, delayMs);
+  }
+
+  protected noteMapInitSkip(reason: string, extra?: Record<string, unknown>): void {
+    this._lastInitSkipReason = reason;
+    debug.warn('init skipped', {
+      reason,
+      id: (this as HTMLElement).id || undefined,
+      poolManaged: this.hasAttribute('data-pool-managed'),
+      layout: measureMapHostLayout(this as HTMLElement),
+      ...extra,
+    });
+  }
+
+  private async runInitializeMap(): Promise<void> {
+    this._lastInitSkipReason = null;
     // Tear down any stale/partial map before acquiring the init lock
     if (this.map) {
       await mapEl(this).teardownMapInstance({ markFrozen: false });
     }
 
     this._isInitializing = true;
-    debug.log('[gk-map] initializeMap start', {
-      _isFrozen: this._isFrozen,
-      hasMap: !!this.map,
-      isInitialized: this.isInitialized,
-    });
 
     try {
       // Get provider name from attribute or try auto-detection
@@ -243,7 +270,7 @@ export class MapConnectedInit extends MapBase {
           await ensureMapboxGlCss();
         } else if (providerName === 'protomaps') {
           if (!isMaplibreLayoutCssLoaded()) {
-            await import('maplibre-gl/dist/maplibre-gl.css');
+            await ensureMaplibreGlCss();
           }
         }
 
@@ -313,7 +340,7 @@ export class MapConnectedInit extends MapBase {
         } catch {
           // No provider set, auto-initialize MapTiler if we have an API key
           if (apiKey) {
-            debug.warn('[gk-map] Auto-initializing MapTiler provider from api-key attribute');
+            debug.warn('Auto-initializing MapTiler provider from api-key attribute');
             await ensureMaptilerUIProviderRegistered();
             provider = await getProviderByName('maptiler', { apiKey });
             if (!this.getAttribute('provider')) {
@@ -333,6 +360,8 @@ export class MapConnectedInit extends MapBase {
       if (!container) {
         throw new Error('Map container not found');
       }
+
+      applyMapHostLayoutFromAncestors(this);
 
       // First-paint style: host style-url (Corio) > map-style > theme stock name.
       // DO NOT use 'style' attribute - that's for CSS, not map tiles!
@@ -373,11 +402,13 @@ export class MapConnectedInit extends MapBase {
 
       // Check for URL hash state if sync-url is enabled
       const urlState = this.hasAttribute('sync-url') ? mapEl(this).parseUrlHashState() : null;
+      const attributeZoom = parseFloat(this.getAttribute('zoom') || '2');
+      const initialZoom = urlState?.zoom ?? attributeZoom;
 
       const options = {
         lat: urlState?.lat ?? parseFloat(this.getAttribute('lat') || '0'),
         lng: urlState?.lng ?? parseFloat(this.getAttribute('lng') || '0'),
-        zoom: urlState?.zoom ?? parseFloat(this.getAttribute('zoom') || '2'),
+        zoom: clampMapZoom(initialZoom, { minZoom, maxZoom }),
         minZoom,
         maxZoom,
         pitch: urlState?.pitch ?? parseFloat(this.getAttribute('pitch') || '0'),
@@ -388,16 +419,23 @@ export class MapConnectedInit extends MapBase {
       };
 
       // Create map; if browser is at WebGL context limit, wait for pool eviction first
-      const canCreate = await waitUntilCanCreateMap();
+      let canCreate = await waitUntilCanCreateMap();
       if (!canCreate) {
-        debug.warn('[gk-map] WebGL budget full, deferring map creation');
+        debug.warn('WebGL budget full, waiting for pool eviction');
         mapEl(this).showPlaceholder('Loading map...');
         this.isInitialized = false;
-        this._isInitializing = false;
-        window.setTimeout(() => {
-          if (!this.isInitialized && this.isConnected) void this.initializeMap();
-        }, 500);
-        return;
+        await delayForWebGLRelease(500);
+        if (!this.isConnected) {
+          this.noteMapInitSkip('disconnected-during-webgl-wait');
+          return;
+        }
+        canCreate = await waitUntilCanCreateMap();
+        if (!canCreate) {
+          this.noteMapInitSkip('webgl-budget-full');
+          debug.warn('WebGL budget still full after retry');
+          this.scheduleStandaloneInitRetry(1000);
+          return;
+        }
       }
 
       try {
@@ -407,17 +445,43 @@ export class MapConnectedInit extends MapBase {
           this._registeredForWebGLBudget = true;
         }
       } catch (err) {
-        debug.warn('[gk-map] Map creation failed (e.g. too many WebGL contexts):', err);
+        debug.warn('Map creation failed (e.g. too many WebGL contexts):', err);
         mapEl(this).showPlaceholder('Loading map...');
         this.isInitialized = false;
-        this._isInitializing = false;
-        return;
+        await delayForWebGLRelease(500);
+        if (this.isConnected && !this.map) {
+          const retryOk = await waitUntilCanCreateMap(4000);
+          if (retryOk) {
+            try {
+              this.map = await provider.createMap(container, options);
+              if (this.map && !this._registeredForWebGLBudget) {
+                registerLiveMap();
+                this._registeredForWebGLBudget = true;
+              }
+            } catch (retryErr) {
+              this.noteMapInitSkip('create-map-retry-failed', {
+                error: retryErr instanceof Error ? retryErr.message : String(retryErr),
+              });
+              debug.warn('Map creation retry failed:', retryErr);
+              this.scheduleStandaloneInitRetry();
+              return;
+            }
+          }
+        }
+        if (!this.map) {
+          this.noteMapInitSkip('create-map-failed', {
+            error: err instanceof Error ? err.message : String(err),
+          });
+          this.scheduleStandaloneInitRetry();
+          return;
+        }
       }
 
       const mapInstance = this.map;
       if (!mapInstance) {
+        this.noteMapInitSkip('create-map-null-instance');
         this.isInitialized = false;
-        this._isInitializing = false;
+        this.scheduleStandaloneInitRetry();
         return;
       }
 
@@ -549,10 +613,6 @@ export class MapConnectedInit extends MapBase {
       // Non-critical setup (controls, URL sync) is deferred to avoid blocking
       const dispatchMapReady = () => {
         if (this.isInitialized) return;
-        debug.log('[gk-map] dispatchMapReady (hiding placeholder)', {
-          _isFrozen: this._isFrozen,
-          source: styleAlreadyLoaded ? 'styleAlreadyLoaded' : 'load-or-fallback',
-        });
         this.isInitialized = true;
         mapEl(this).hidePlaceholder();
 
@@ -565,6 +625,10 @@ export class MapConnectedInit extends MapBase {
         } else {
           this.hasPainted = true;
         }
+
+        debug.log('ready', {
+          label: (this as unknown as { getMapLabel?: () => string }).getMapLabel?.() ?? '',
+        });
 
         // Dispatch map-ready immediately so layers can be added
         this.dispatchEvent(
@@ -605,11 +669,9 @@ export class MapConnectedInit extends MapBase {
 
       // MapTiler SDK (MapLibre) events: 'load' = style loaded; 'idle' = no pending renders (tiles painted)
       if (styleAlreadyLoaded) {
-        debug.log('[gk-map] style already loaded, dispatching map-ready immediately');
         dispatchMapReady();
       } else {
         if (this.map) {
-          debug.log('[gk-map] waiting for map load event (and 5s fallback)');
           this.map.once('load', () => {
             this.clearStyleLoadPoll();
             dispatchMapReady();
@@ -628,9 +690,6 @@ export class MapConnectedInit extends MapBase {
             const map = this.map as { isStyleLoaded?: () => boolean } | undefined;
             if (typeof map?.isStyleLoaded === 'function' && map.isStyleLoaded()) {
               this.clearStyleLoadPoll();
-              debug.log('[gk-map] fallback: style loaded, dispatching map-ready', {
-                check: fallbackCount,
-              });
               dispatchMapReady();
               return;
             }
@@ -659,7 +718,7 @@ export class MapConnectedInit extends MapBase {
       const message = error instanceof Error ? error.message : String(error);
       const kind = classifyMapInitFailure(message);
       if (kind === 'webgl') {
-        debug.warn('[gk-map]', mapUnavailableLogDetail(kind, message));
+        debug.warn(mapUnavailableLogDetail(kind, message));
       } else {
         console.error('[gk-map]', mapUnavailableLogDetail(kind, message), error);
       }

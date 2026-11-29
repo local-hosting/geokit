@@ -5,10 +5,18 @@
 import { debug } from '../../../../utils/map-surface/logger';
 import { getProviderConfig } from '../../../../providers/registry';
 import type { MapInstance } from '../../../../providers/types';
+import {
+  healOverlayLayerAbove3dTerrain,
+  isSharedPointTerrainDraped,
+} from '../../../../utils/paint/shared-point/layer-ids';
 
 export interface MapTerrainContext {
   getAttribute(name: string): string | null;
   map: MapInstance | null;
+  /** Fired after each terrain enable/disable application (setTerrain). */
+  afterTerrainUpdate?: () => void;
+  /** Fired after `gk-3d-buildings` is added or removed. */
+  afterBuildingsUpdate?: () => void;
 }
 
 const TERRAIN_SOURCE_ID = 'gk-terrain-dem';
@@ -37,14 +45,24 @@ export function findBuildingsInsertBeforeLayer(
   return undefined;
 }
 
-/** After 3D buildings mount, keep GeoJSON venue layers on top of fill-extrusion. */
+/**
+ * After 3D terrain or buildings mount, keep GeoJSON venue layers on top and
+ * disable depth occlusion (terrain alone does not add `gk-3d-buildings`).
+ */
 export function ensureGeoJsonOverlaysAbove3dBuildings(map: MapInstance | null | undefined): void {
   const m = map as {
     getStyle?: () => { sources?: Record<string, StyleSourceRef>; layers?: StyleLayerRef[] };
     getLayer?: (id: string) => unknown;
+    getTerrain?: () => unknown;
     moveLayer?: (id: string) => void;
+    setSlot?: (id: string, slot?: string | null) => void;
+    setPaintProperty?: (id: string, k: string, v: unknown) => void;
   } | null;
-  if (!m?.getStyle || !m.getLayer?.(BUILDINGS_LAYER_ID) || !m.moveLayer) return;
+  if (!m?.getStyle || !m.moveLayer) return;
+  const terrainActive = Boolean(m.getTerrain?.());
+  const buildingsActive = Boolean(m.getLayer?.(BUILDINGS_LAYER_ID));
+  if (!terrainActive && !buildingsActive) return;
+
   const style = m.getStyle();
   const sources = style?.sources ?? {};
   const layers = style?.layers ?? [];
@@ -53,15 +71,11 @@ export function ensureGeoJsonOverlaysAbove3dBuildings(map: MapInstance | null | 
     if (src?.type !== 'geojson') continue;
     const t = layer.type ?? '';
     if (t !== 'circle' && t !== 'symbol' && t !== 'line') continue;
-    if (!m.getLayer(layer.id)) continue;
+    if (!m.getLayer?.(layer.id)) continue;
     try {
-      m.moveLayer(layer.id);
-      const setSlot = (m as { setSlot?: (id: string, slot?: string | null) => void }).setSlot;
-      setSlot?.(layer.id, 'top');
-      if (t === 'line') {
-        const setPaint = (m as { setPaintProperty?: (id: string, k: string, v: unknown) => void })
-          .setPaintProperty;
-        setPaint?.(layer.id, 'line-occlusion-opacity', 0);
+      healOverlayLayerAbove3dTerrain(m as never, layer.id, t);
+      if (!m.setSlot || !isSharedPointTerrainDraped(m as never)) {
+        m.moveLayer(layer.id);
       }
     } catch {
       /* concurrent style mutation */
@@ -270,7 +284,7 @@ export function createTerrainZoomHandler(ctx: MapTerrainContext): (() => void) |
         map.addSource(TERRAIN_SOURCE_ID, buildTerrainDemSource({ provider, apiKey, explicitUrl }));
         return TERRAIN_SOURCE_ID;
       } catch (err) {
-        debug.warn('[gk-map] Failed to add terrain source', err);
+        debug.warn('Failed to add terrain source', err);
         return null;
       }
     }
@@ -289,7 +303,7 @@ export function createTerrainZoomHandler(ctx: MapTerrainContext): (() => void) |
       map.addSource(TERRAIN_SOURCE_ID, buildTerrainDemSource({ provider, apiKey, explicitUrl }));
       return TERRAIN_SOURCE_ID;
     } catch (err) {
-      debug.warn('[gk-map] Failed to add terrain source', err);
+      debug.warn('Failed to add terrain source', err);
       return null;
     }
   };
@@ -314,6 +328,15 @@ export function createTerrainZoomHandler(ctx: MapTerrainContext): (() => void) |
       } else {
         clearMapTerrain(map);
         setBasemapTerrainChromeVisible(map, false);
+      }
+      const notify = (): void => {
+        ensureGeoJsonOverlaysAbove3dBuildings(map);
+        ctx.afterTerrainUpdate?.();
+      };
+      if (typeof globalThis.requestAnimationFrame === 'function') {
+        globalThis.requestAnimationFrame(notify);
+      } else {
+        notify();
       }
     } catch {
       // ignore
@@ -433,6 +456,7 @@ export function createBuildingsZoomHandler(ctx: MapTerrainContext): (() => void)
               map.addLayer(layerSpec as any);
             }
             ensureGeoJsonOverlaysAbove3dBuildings(map);
+            ctx.afterBuildingsUpdate?.();
           } catch {
             // Layer add failed
           }
@@ -440,6 +464,7 @@ export function createBuildingsZoomHandler(ctx: MapTerrainContext): (() => void)
       } else if (!shouldShow && existingLayer) {
         try {
           map.removeLayer(BUILDINGS_LAYER_ID);
+          ctx.afterBuildingsUpdate?.();
         } catch {
           // ignore
         }
@@ -485,20 +510,23 @@ export function cleanup3DBuildings(map: MapInstance | null, handler: (() => void
 export function setupHillshade(ctx: MapTerrainContext): (() => void) | null {
   if (!ctx.map) return null;
 
+  const hillshadeEnabled =
+    ctx.getAttribute('hillshade-enabled') !== null &&
+    ctx.getAttribute('hillshade-enabled') !== 'false';
+  if (!hillshadeEnabled) return null;
+
   const map = ctx.map as any;
   if (!map.addSource || !map.addLayer) return null;
 
   const provider = ctx.getAttribute('provider');
-  const apiKey = ctx.getAttribute('api-key');
-  const sourceUrl =
-    provider === 'maptiler' && apiKey
-      ? `https://api.maptiler.com/tiles/hand-drawn-hillshade/tiles.json?key=${apiKey}`
-      : null;
-
-  if (!sourceUrl || !apiKey) {
-    debug.warn('[gk-map] Hillshade requires maptiler provider with an api-key');
+  if (provider !== 'maptiler') {
     return null;
   }
+  const apiKey = ctx.getAttribute('api-key');
+  if (!apiKey) {
+    return null;
+  }
+  const sourceUrl = `https://api.maptiler.com/tiles/hand-drawn-hillshade/tiles.json?key=${apiKey}`;
 
   const hillshadeApiKey = apiKey;
   const opacityAttr = ctx.getAttribute('hillshade-opacity');
@@ -515,11 +543,11 @@ export function setupHillshade(ctx: MapTerrainContext): (() => void) | null {
       const hasSource = !!map.getSource?.(HILLSHADE_SOURCE_ID);
       const hasLayer = !!map.getLayer?.(HILLSHADE_LAYER_ID);
 
-      debug.log('[gk-map] hillshade update', { enabled, hasSource, hasLayer, sourceUrl, opacity });
+      debug.log('hillshade update', { enabled, hasSource, hasLayer, sourceUrl, opacity });
 
       if (enabled && !hasSource) {
         map.addSource(HILLSHADE_SOURCE_ID, buildHillshadeRasterSource(hillshadeApiKey, sourceUrl));
-        debug.log('[gk-map] hillshade: source added');
+        debug.log('hillshade: source added');
       }
 
       if (enabled && !hasLayer) {
@@ -543,10 +571,10 @@ export function setupHillshade(ctx: MapTerrainContext): (() => void) | null {
 
         if (beforeLayerId) {
           map.addLayer(layerSpec, beforeLayerId);
-          debug.log('[gk-map] hillshade: layer added before', beforeLayerId);
+          debug.log('hillshade: layer added before', beforeLayerId);
         } else {
           map.addLayer(layerSpec);
-          debug.log('[gk-map] hillshade: layer added (top)');
+          debug.log('hillshade: layer added (top)');
         }
       } else if (!enabled && hasLayer) {
         map.removeLayer(HILLSHADE_LAYER_ID);
@@ -556,7 +584,7 @@ export function setupHillshade(ctx: MapTerrainContext): (() => void) | null {
         map.removeSource(HILLSHADE_SOURCE_ID);
       }
     } catch (err) {
-      debug.warn('[gk-map] Hillshade update failed', err);
+      debug.warn('Hillshade update failed', err);
     }
   };
 

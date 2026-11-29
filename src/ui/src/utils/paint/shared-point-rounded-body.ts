@@ -30,7 +30,9 @@ import {
   sharedPointFloatingBadgeSelectionFillExpression,
   sharedPointFloatingBadgeTranslateExpression,
   sharedPointFloatingBadgeNormalizeViewportTranslate,
+  hideAllFloatingBadgeSelectionLayers,
   hideFloatingBadgeCircleSelectionLayers,
+  hideFloatingBadgeRoundedSelectionLayers,
   sharedPointSelectionSourceHasFeature,
   sharedPointSelectionSourcePrimaryProperties,
   SHARED_POINT_FLOATING_BADGE_FALLBACK_COLOR,
@@ -295,33 +297,39 @@ export function applySharedPointRoundedRectChromePaint(
 
   if (selectionActive && sourceId && paint.selectionGroundBadge) {
     const properties = sharedPointSelectionSourcePrimaryProperties(map, sourceId);
-    const accent = resolveFloatingBadgeSelectionAccentColor(properties, fallback);
-    const tokens = resolveSharedPointFloatingBadgeTokens();
-    hideFloatingBadgeCircleSelectionLayers(map, pointLayerId);
-    applySharedPointRoundedRectSelectionChrome(map, pointLayerId, {
-      accentColor: accent,
-      outerAccentColor: accent,
-      white: SHARED_POINT_FLOATING_BADGE_FILL,
-      selectedRadius,
-      ringWidth: paint.strokeWidthExpression ?? tokens.coloredRingWidth,
-      outerStrokeWidth: tokens.selectedOuterStrokeWidth,
-      iconTranslate: paint.selectedTranslate ?? tokens.selectedTranslate,
-    });
-    for (const layerId of [
-      sharedPointSelectionRoundedOuterLayerId(pointLayerId),
-      sharedPointSelectionRoundedRingLayerId(pointLayerId),
-      sharedPointSelectionRoundedBodyLayerId(pointLayerId),
-      sharedPointSelectionBadgeIconLayerId(pointLayerId),
-    ]) {
-      if (!map.getLayer?.(layerId) || !map.setPaintProperty) continue;
-      try {
-        map.setPaintProperty(layerId, 'icon-opacity', 1);
-      } catch {
-        /* style swap */
+    const shape = markerBodyShapeFromProperties(properties);
+    if (shape === 'rounded-rect') {
+      hideAllFloatingBadgeSelectionLayers(map, pointLayerId);
+      const accent = resolveFloatingBadgeSelectionAccentColor(properties, fallback);
+      const tokens = resolveSharedPointFloatingBadgeTokens();
+      applySharedPointRoundedRectSelectionChrome(map, pointLayerId, {
+        accentColor: accent,
+        outerAccentColor: accent,
+        white: SHARED_POINT_FLOATING_BADGE_FILL,
+        selectedRadius,
+        ringWidth: paint.strokeWidthExpression ?? tokens.coloredRingWidth,
+        outerStrokeWidth: tokens.selectedOuterStrokeWidth,
+        iconTranslate: paint.selectedTranslate ?? tokens.selectedTranslate,
+      });
+      for (const layerId of [
+        sharedPointSelectionRoundedOuterLayerId(pointLayerId),
+        sharedPointSelectionRoundedRingLayerId(pointLayerId),
+        sharedPointSelectionRoundedBodyLayerId(pointLayerId),
+        sharedPointSelectionBadgeIconLayerId(pointLayerId),
+      ]) {
+        if (!map.getLayer?.(layerId) || !map.setPaintProperty) continue;
+        try {
+          map.setPaintProperty(layerId, 'icon-opacity', 1);
+        } catch {
+          /* style swap */
+        }
       }
+    } else {
+      // Place/circle selection — resting stack paint must not hide circle selection chrome.
+      hideFloatingBadgeRoundedSelectionLayers(map, pointLayerId);
     }
   } else {
-    hideFloatingBadgeCircleSelectionLayers(map, pointLayerId);
+    hideAllFloatingBadgeSelectionLayers(map, pointLayerId);
   }
 }
 
