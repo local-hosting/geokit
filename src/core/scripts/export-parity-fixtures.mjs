@@ -1,5 +1,21 @@
 #!/usr/bin/env node
-import { latLngToCell, cellToParent, cellToChildren, gridDisk, areNeighborCells, getHexagonEdgeLengthAvg, getHexagonAreaAvg } from 'h3-js';
+import { writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { resolveGeokitSwiftParityFixturePath } from '../../../scripts/parity-swift-fixture-path.mjs';
+
+const geokitRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const requireFromGeokit = createRequire(path.join(geokitRoot, 'package.json'));
+const {
+  latLngToCell,
+  cellToParent,
+  cellToChildren,
+  gridDisk,
+  areNeighborCells,
+  getHexagonEdgeLengthAvg,
+  getHexagonAreaAvg,
+} = requireFromGeokit('h3-js');
 import { calculateCenterAndZoom } from '../dist/esm/utils/bounds/calculate-zoom.js';
 import { bearing } from '../dist/esm/utils/bearing/initial.js';
 import { midpoint, destinationMeters } from '../dist/esm/utils/bearing/index.js';
@@ -484,4 +500,11 @@ const fixtures = {
   },
 };
 
-process.stdout.write(JSON.stringify(fixtures, null, 2) + '\n');
+const json = JSON.stringify(fixtures, null, 2) + '\n';
+if (process.argv.includes('--write-swift')) {
+  const out = resolveGeokitSwiftParityFixturePath();
+  writeFileSync(out, json);
+  console.error(`[export-parity-fixtures] wrote ${out}`);
+} else {
+  process.stdout.write(json);
+}
