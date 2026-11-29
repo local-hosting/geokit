@@ -2,6 +2,24 @@
 
 Prefer **[npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/)** (OIDC from GitHub Actions). Do not add long-lived **`NPM_TOKEN`** write secrets unless you have no other option.
 
+## Bootstrap (package not on npm yet)
+
+npm **Trusted publishing** is configured under **existing** package settings. For a **new** name (`@local-hosting/geokit` still 404):
+
+1. On your machine, after `yarn prepare:publish` and `git checkout package.json`:
+   ```bash
+   npm stage publish --access public \
+     --registry=https://registry.npmjs.org \
+     --@local-hosting:registry=https://registry.npmjs.org
+   ```
+   (`npm stage publish` does **not** prompt 2FA; it can **create** the package.)
+2. Approve with 2FA (proof-of-presence):
+   ```bash
+   npm stage approve @local-hosting/geokit@0.4.8
+   ```
+3. On npmjs.com, open **`@local-hosting/geokit` → Settings → Trusted publishing** and add GitHub **`publish-npmjs.yml`** (see below).
+4. Later releases use **Actions → Publish npmjs.com** (OIDC `npm publish`) — no long-lived token.
+
 ## One-time: Trusted Publisher on npmjs.com
 
 Requires npm CLI **11.5.1+** and Node **22.14+** in CI (this repo uses Node **26**).
