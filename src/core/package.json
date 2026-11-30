@@ -322,7 +322,8 @@
     "access": "public"
   },
   "devDependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@turf/buffer": "^7.3.0",
+    "@types/geojson": "^7946.0.16",
     "@types/jsdom": "^27.0.0",
     "@types/node": "^24.10.1",
     "@types/react": "^19.0.0",
@@ -364,12 +365,9 @@
     "@turf/bbox": "^7.3.0",
     "@turf/bbox-polygon": "^7.3.0",
     "@turf/bearing": "^7.3.0",
-    "@turf/boolean-contains": "^7.3.0",
     "@turf/boolean-point-in-polygon": "^7.3.0",
-    "@turf/buffer": "^7.3.0",
     "@turf/center": "^7.3.0",
     "@turf/centroid": "^7.3.0",
-    "@turf/convex": "^7.3.0",
     "@turf/destination": "^7.3.0",
     "@turf/difference": "^7.3.1",
     "@turf/helpers": "^7.3.0",
@@ -380,7 +378,6 @@
     "@turf/point-to-line-distance": "^7.3.0",
     "@turf/simplify": "^7.3.0",
     "@turf/union": "^7.3.1",
-    "@types/geojson": "^7946.0.16",
     "latlon-geohash": "^2.0.0",
     "lru-cache": "^11.2.4",
     "topojson-client": "^3.1.0",
@@ -389,10 +386,14 @@
   },
   "peerDependencies": {
     "@local-hosting/geokit-service": ">=0.1.0",
-    "@local-hosting/logger": "^0.1.10"
+    "@local-hosting/logger": "^0.1.10",
+    "@turf/buffer": "^7.3.0"
   },
   "peerDependenciesMeta": {
     "@local-hosting/geokit-service": {
+      "optional": true
+    },
+    "@turf/buffer": {
       "optional": true
     }
   },
