@@ -1,6 +1,6 @@
 /**
  * Turf choke point — one file per `@turf/*` (or small group) so Vite does not load the full graph.
- * Forbidden in browsers: @turf/buffer (jsts), @turf/convex (concaveman) — use buffer-point / convex-hull instead.
+ * Forbidden in browsers: @turf/buffer (jsts) — use buffer-point / convex-hull instead.
  */
 
 export * from './helpers';
