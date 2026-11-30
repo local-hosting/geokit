@@ -24,6 +24,14 @@ export function pickDistRuntime(conditions) {
   return conditions.import ?? conditions.default ?? conditions.require ?? null;
 }
 
+export function distTypesPathFromRuntime(runtimePath) {
+  if (typeof runtimePath !== 'string' || !isPublishDistPath(runtimePath)) return null;
+  if (runtimePath.endsWith('.js')) return runtimePath.replace(/\.js$/, '.d.ts');
+  if (runtimePath.endsWith('.mjs')) return runtimePath.replace(/\.mjs$/, '.d.ts');
+  if (runtimePath.endsWith('.cjs')) return runtimePath.replace(/\.cjs$/, '.d.ts');
+  return null;
+}
+
 export function fixMisplacedRequirePath(relPath) {
   if (typeof relPath !== 'string' || !relPath.includes('/dist/esm/') || !relPath.endsWith('.cjs')) {
     return relPath;
@@ -90,6 +98,13 @@ export function stripPublishExports(exportsMap, repoRoot) {
           changed += 1;
         }
       }
+    }
+
+    const typesFromRuntime = runtime ? distTypesPathFromRuntime(runtime) : null;
+    if (typesFromRuntime) {
+      const had = value.types;
+      value.types = typesFromRuntime;
+      if (had !== typesFromRuntime) changed += 1;
     }
   }
 
