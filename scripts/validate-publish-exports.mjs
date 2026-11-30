@@ -36,6 +36,13 @@ for (const [subpath, conditions] of Object.entries(pkg.exports ?? {})) {
   if (!runtime) {
     failures.push(`${subpath}: no import/default/require runtime`);
   }
+  const isCssAsset = typeof runtime === 'string' && runtime.endsWith('.css');
+  if (
+    !isCssAsset &&
+    (typeof conditions.types !== 'string' || !conditions.types.startsWith('./'))
+  ) {
+    failures.push(`${subpath}: missing "types" pointing at publish dist .d.ts`);
+  }
 }
 
 if (failures.length > 0) {

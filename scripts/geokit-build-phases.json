@@ -36,7 +36,7 @@
     "build:crosswalk",
     "generate:tsconfig-paths",
     "build:foursquare",
-    "build:ui:bundle",
+    "build:ui",
     "build:postprocess-dist"
   ],
   "full": [

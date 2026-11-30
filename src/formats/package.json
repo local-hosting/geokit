@@ -1,7 +1,7 @@
 {
   "name": "@local-hosting/geokit-formats",
   "version": "0.1.0",
-  "description": "Convert shapefiles, CSV, and ZIP archives to GeoJSON",
+  "description": "Convert CSV and ZIP archives to GeoJSON (shapefile support via injected readers)",
   "license": "MPL-2.0",
   "type": "module",
   "sideEffects": false,
@@ -27,7 +27,6 @@
     }
   },
   "dependencies": {
-    "shapefile": "^0.6.6",
     "yauzl": "^3.2.0"
   },
   "devDependencies": {
