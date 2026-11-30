@@ -61,7 +61,12 @@ function main() {
 
   for (const { path: filePath } of files) {
     const normalized = filePath.replace(/^package\//, '');
-    if (normalized === 'package.json' || normalized === 'README.md' || normalized === 'LICENSE') {
+    if (
+      normalized === 'package.json' ||
+      normalized === 'README.md' ||
+      normalized === 'CHANGELOG.md' ||
+      normalized === 'LICENSE'
+    ) {
       continue;
     }
     if (ALLOWED_REPO_DOCS.has(normalized)) {
