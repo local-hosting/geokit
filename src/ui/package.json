@@ -449,21 +449,30 @@
     "access": "public"
   },
   "dependencies": {
-    "@maptiler/sdk": "5.0.0",
-    "@protomaps/basemaps": "^5.7.2",
-    "mapbox-gl": "^3.17.0",
-    "maplibre-gl": "~6.11.2",
+    "maplibre-gl": "~6.20.0",
     "pmtiles": "^4.5.0"
   },
   "peerDependencies": {
     "@local-hosting/geokit-service": ">=0.1.0",
+    "@maptiler/sdk": "^5.0.0",
+    "@protomaps/basemaps": "^5.7.2",
     "h3-js": "^4.3.0",
+    "mapbox-gl": "^3.17.0",
     "react": ">=18.0.0",
     "svelte": ">=4.0.0",
     "vue": ">=3.3.0"
   },
   "peerDependenciesMeta": {
     "@local-hosting/geokit-service": {
+      "optional": true
+    },
+    "@maptiler/sdk": {
+      "optional": true
+    },
+    "@protomaps/basemaps": {
+      "optional": true
+    },
+    "mapbox-gl": {
       "optional": true
     },
     "react": {
@@ -477,12 +486,15 @@
     }
   },
   "devDependencies": {
+    "@maptiler/sdk": "5.0.0",
+    "@protomaps/basemaps": "^5.7.2",
     "@types/node": "^24.10.1",
     "@types/react": "^19.0.0",
     "@typescript-eslint/eslint-plugin": "^8.47.0",
     "@typescript-eslint/parser": "^8.47.0",
     "eslint": "^10.16.0",
     "happy-dom": "^21.0.4",
+    "mapbox-gl": "^3.17.0",
     "prettier": "^3.6.2",
     "react": "^19.0.0",
     "tsup": "^8.5.0",

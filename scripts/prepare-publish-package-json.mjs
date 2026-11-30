@@ -21,6 +21,20 @@ for (const section of ['dependencies', 'optionalDependencies', 'peerDependencies
   }
 }
 
+for (const section of ['dependencies', 'optionalDependencies']) {
+  const block = pkg[section];
+  if (!block || typeof block !== 'object') continue;
+  for (const [name, spec] of Object.entries(block)) {
+    if (!name.startsWith('@types/')) continue;
+    pkg.devDependencies ??= {};
+    if (pkg.devDependencies[name] === undefined) {
+      pkg.devDependencies[name] = spec;
+    }
+    delete block[name];
+    console.log(`[prepare-publish-package-json] moved ${name} to devDependencies for publish`);
+  }
+}
+
 if (!pkg.dependencies?.['h3-js']) {
   throw new Error('prepare-publish-package-json: h3-js must be in dependencies');
 }
