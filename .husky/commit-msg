@@ -1,0 +1,14 @@
+#!/usr/bin/env sh
+# Strip Cursor agent attribution (injected by IDE/CLI before hooks run).
+msg_file="$1"
+if [ ! -f "$msg_file" ]; then
+  exit 0
+fi
+tmp="${msg_file}.cursor-strip"
+grep -viE '^(co-authored-by: cursor|co-authored-by:.*cursoragent@cursor\.com|made-with: cursor)' "$msg_file" >"$tmp" || true
+if [ -s "$tmp" ]; then
+  mv "$tmp" "$msg_file"
+else
+  rm -f "$tmp"
+fi
+exit 0
