@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.16
+
+Republication of **0.4.15** dependency graph (npm did not list `0.4.15` on the registry after CI publish).
+
 ## 0.4.15
 
 Supply-chain and install surface (Socket / npm dependency graph):
