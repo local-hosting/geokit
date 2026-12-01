@@ -40,7 +40,7 @@ jobs:
           corepack enable
           corepack prepare yarn@${{ env.TOOLCHAIN_YARN }} --activate
 
-      - uses: westlane/foothold/.github/actions/install@1d4297b388fc556964d1bf9ff769209907ee38e6
+      - uses: westlane/foothold/.github/actions/install@5f9da13641ba055777077c6bf31327b4e04e424b
         with:
           immutable: 'true'
 

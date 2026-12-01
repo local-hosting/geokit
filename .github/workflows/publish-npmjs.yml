@@ -41,7 +41,7 @@ jobs:
       - name: Upgrade npm for Trusted Publishing (OIDC needs npm 11.5.1+)
         run: npm install -g npm@latest
 
-      - uses: westlane/foothold/.github/actions/install@1d4297b388fc556964d1bf9ff769209907ee38e6
+      - uses: westlane/foothold/.github/actions/install@5f9da13641ba055777077c6bf31327b4e04e424b
         with:
           immutable: 'true'
 
