@@ -33,6 +33,8 @@ jobs:
       - uses: westlane/foothold/.github/actions/install@cdfa251e699fac91f11d1454f66bec4ddbd556b8
         with:
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN || github.token }}
+      - name: Restore registry files after foothold write
+        run: git checkout -- .yarnrc.yml
       - run: yarn build
       - run: yarn check:parity-fixtures
       - run: yarn check
