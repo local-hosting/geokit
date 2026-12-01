@@ -30,7 +30,7 @@ jobs:
           parent="$(dirname "${GITHUB_WORKSPACE}")"
           git clone --depth 1 https://github.com/local-hosting/geokit-swift.git "${parent}/geokit-swift"
 
-      - uses: westlane/foothold/.github/actions/install@ed01997abb10b60234504cb8c31937bd27fa1cbc
+      - uses: westlane/foothold/.github/actions/install@f813c394e98a5c0fcc3e8ae68ad9651af33de8f9
       - run: yarn build
       - run: yarn check:parity-fixtures
       - run: yarn check
