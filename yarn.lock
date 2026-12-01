@@ -609,7 +609,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@local-hosting/geokit@workspace:."
   dependencies:
-    "@local-hosting/logger": "npm:^0.1.10"
+    "@local-hosting/logger": "npm:0.1.10"
     "@maptiler/sdk": "npm:5.0.0"
     "@protomaps/basemaps": "npm:^5.7.2"
     "@turf/along": "npm:^7.3.0"
@@ -690,7 +690,7 @@ __metadata:
 
 "@local-hosting/logger@npm:^0.1.10":
   version: 0.1.10
-  resolution: "@local-hosting/logger@npm:0.1.10"
+  resolution: "@local-hosting/logger@npm:0.1.10::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40local-hosting%2Flogger%2F0.1.10%2F0b504326c9996864db91823c320ce3dee66cb949"
   dependencies:
     js-yaml: "npm:^5.4.3"
     pino: "npm:^9.14.0"
@@ -698,14 +698,7 @@ __metadata:
     react: ">=18"
     svelte: ">=4"
     vue: ">=3.3"
-  peerDependenciesMeta:
-    react:
-      optional: true
-    svelte:
-      optional: true
-    vue:
-      optional: true
-  checksum: 10c0/e8ba1642bc004694178a2bb65ec245e9e7533d373f3b8e5922c39b4a641f35544b92388298b95815b016f6fe3e32ba94b67ae62e6f206e5578c062a8ed5f6bf2
+  checksum: 10c0/75ef13e27836007977cadf916f40a95fdfee8e20adbd079573e615d7c85c871446a8fb9c067f65cafc13944cf9a78b6c811af5f41960c1b63e830d2e4f2b3359
   languageName: node
   linkType: hard
 
