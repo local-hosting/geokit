@@ -609,7 +609,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@local-hosting/geokit@workspace:."
   dependencies:
-    "@local-hosting/logger": "npm:0.1.10"
+    "@local-hosting/logger": "npm:^0.1.10"
     "@maptiler/sdk": "npm:5.0.0"
     "@protomaps/basemaps": "npm:^5.7.2"
     "@turf/along": "npm:^7.3.0"
