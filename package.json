@@ -16,7 +16,7 @@
     "node": ">=26.0.0"
   },
   "resolutions": {
-    "@local-hosting/logger": "npm:^0.1.10",
+    "@local-hosting/logger": "^0.1.10",
     "@hono/node-server": "^2.1.6",
     "body-parser": "^2.4.0",
     "brace-expansion": "^5.1.0",
@@ -90,7 +90,8 @@
     "build:core:types:pre-ui": "cd src/core && NODE_OPTIONS='--max-old-space-size=4096' tsc -p config/tsconfig.build.pre-ui.json",
     "generate:pre-ui-tsconfig-paths": "node scripts/generate-pre-ui-tsconfig-paths.mjs",
     "build:crosswalk": "cd src/crosswalk && tsup --config config/tsup.config.js && NODE_OPTIONS='--max-old-space-size=4096' tsc -p config/tsconfig.build.json && node ../../scripts/copy-crosswalk-generated-declarations.mjs",
-    "generate:ui-tsconfig-paths": "node scripts/generate-ui-tsconfig-paths.mjs"
+    "generate:ui-tsconfig-paths": "node scripts/generate-ui-tsconfig-paths.mjs",
+    "postinstall": "foothold consumer-install"
   },
   "exports": {
     "./core": {
@@ -1085,7 +1086,8 @@
     "vitest": "^5.1.1",
     "vue": "^3.5.13",
     "yauzl": "^3.2.0",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "foothold": ">=0.0.4"
   },
   "packageManager": "yarn@4.18.1",
   "files": [

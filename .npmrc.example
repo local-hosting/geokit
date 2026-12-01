@@ -1,3 +1,0 @@
-# @local-hosting/logger — public npmjs.com (no token).
-# Other @local-hosting/* dev deps — GitHub Packages when using portal siblings.
-# export NODE_AUTH_TOKEN=<github pat with read:packages>

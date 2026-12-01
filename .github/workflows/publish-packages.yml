@@ -40,8 +40,9 @@ jobs:
           corepack enable
           corepack prepare yarn@${{ env.TOOLCHAIN_YARN }} --activate
 
-      - name: Install dependencies
-        run: yarn install --immutable
+      - uses: westlane/foothold/.github/actions/install@0174854
+        with:
+          immutable: 'true'
 
       - name: Publish packages
         run: bash scripts/publish-registries.sh

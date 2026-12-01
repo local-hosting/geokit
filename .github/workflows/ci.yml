@@ -29,10 +29,7 @@ jobs:
           parent="$(dirname "${GITHUB_WORKSPACE}")"
           git clone --depth 1 https://github.com/local-hosting/geokit-swift.git "${parent}/geokit-swift"
 
-      - run: yarn install --immutable
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          YARN_NPM_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: westlane/foothold/.github/actions/install@0174854
       - run: yarn build
       - run: yarn check:parity-fixtures
       - run: yarn check

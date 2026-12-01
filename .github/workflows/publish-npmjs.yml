@@ -41,11 +41,9 @@ jobs:
       - name: Upgrade npm for Trusted Publishing (OIDC needs npm 11.5.1+)
         run: npm install -g npm@latest
 
-      - name: Install dependencies
-        run: yarn install --immutable
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          YARN_NPM_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: westlane/foothold/.github/actions/install@0174854
+        with:
+          immutable: 'true'
 
       - name: Prepare publish tarball
         run: yarn prepare:publish
