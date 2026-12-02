@@ -6,5 +6,8 @@
   "src/h3/dist",
   "src/service/dist",
   "src/ui/dist",
-  "src/providers/foursquare/dist"
+  "src/providers/foursquare/dist",
+  "src/providers/maptiler/dist",
+  "src/providers/mapbox/dist",
+  "src/providers/google/dist"
 ]

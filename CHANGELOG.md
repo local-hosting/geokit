@@ -1,12 +1,14 @@
 # Changelog
 
+## 0.4.17
+
+- **Publish maptiler / mapbox / google provider dists** (same pattern as foursquare) and include them in the npm pack.
+- Root exports `./maptiler`, `./mapbox`, `./google` point at built `dist/` (with `source` for local development).
+- `plugin-loaders` dynamic-imports those package exports; post-build rewrite turns them into relatives under `providers/*/dist`, so consumer Rollup resolves real files.
+
 ## 0.4.16
 
-- **Fix:** `service` plugin loaders no longer dynamic-import unpublished relative paths
-  (`../../providers/maptiler/src/…`). Consumer Vite/Rollup builds (e.g. fieldwise-canvas)
-  failed with `Could not resolve …/maptiler/src/index.ts`. Loaders now use
-  `@local-hosting/geokit/{maptiler,mapbox,foursquare,google}` with `@vite-ignore`;
-  optional plugins still fail soft at runtime when those exports are stripped from the npm pack.
+Interim publish: package-export plugin loaders with `@vite-ignore` (insufficient for consumer Rollup when provider exports were still stripped). Superseded by **0.4.17**.
 
 ## 0.4.15
 

@@ -36,6 +36,9 @@
     "build:crosswalk",
     "generate:tsconfig-paths",
     "build:foursquare",
+    "build:maptiler",
+    "build:mapbox",
+    "build:google",
     "generate:ui-tsconfig-paths",
     "build:ui",
     "build:postprocess-dist"
@@ -58,6 +61,9 @@
     "build:ui",
     "generate:tsconfig-paths",
     "build:foursquare",
+    "build:maptiler",
+    "build:mapbox",
+    "build:google",
     "generate:tsconfig-paths",
     "build:postprocess-dist"
   ]

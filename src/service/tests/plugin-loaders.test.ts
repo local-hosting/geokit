@@ -13,22 +13,22 @@ const pluginLoadersDistEsm = resolve(
 );
 
 describe('plugin-loaders', () => {
-  it('dynamic-imports providers via package exports (not unpublished relative sources)', () => {
+  it('imports providers via package exports (not unpublished source relatives)', () => {
     expect(pluginLoadersSource).toContain("@local-hosting/geokit/maptiler");
     expect(pluginLoadersSource).toContain("@local-hosting/geokit/mapbox");
     expect(pluginLoadersSource).toContain("@local-hosting/geokit/foursquare");
     expect(pluginLoadersSource).toContain("@local-hosting/geokit/google");
-    expect(pluginLoadersSource).toContain('@vite-ignore');
     expect(pluginLoadersSource).not.toContain('../../providers/');
   });
 
-  it('built dist keeps package exports for optional providers (npm pack omits their source)', () => {
+  it('built dist rewrites to publishable provider dist paths', () => {
     expect(existsSync(pluginLoadersDistEsm)).toBe(true);
     const dist = readFileSync(pluginLoadersDistEsm, 'utf8');
-    expect(dist).toContain('@local-hosting/geokit/maptiler');
-    expect(dist).toContain('@vite-ignore');
-    expect(dist).not.toContain('../../providers/maptiler');
-    expect(dist).not.toContain('../../providers/mapbox');
-    expect(dist).not.toContain('../../providers/google');
+    expect(dist).toMatch(/providers\/maptiler\/dist\//);
+    expect(dist).toMatch(/providers\/mapbox\/dist\//);
+    expect(dist).toMatch(/providers\/foursquare\/dist\//);
+    expect(dist).toMatch(/providers\/google\/dist\//);
+    expect(dist).not.toContain('../../providers/maptiler/src/');
+    expect(dist).not.toContain('@local-hosting/geokit/maptiler');
   });
 });

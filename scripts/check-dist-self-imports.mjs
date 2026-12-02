@@ -20,28 +20,20 @@ function walkDist(dir, files = []) {
   return files;
 }
 
-/** Optional provider loaders keep bare package imports (exports stripped from npm pack). */
-function isAllowedSelfImport(file, text) {
-  if (!file.endsWith('/plugin-loaders.js') && !file.endsWith('/plugin-loaders.cjs')) {
-    return false;
-  }
-  return text.includes('@vite-ignore') && !text.includes('../../providers/');
-}
-
 const failures = [];
 for (const distRel of DIST_ROOTS) {
   const distDir = join(repoRoot, distRel);
   for (const file of walkDist(distDir)) {
     const text = readFileSync(file, 'utf8');
-    if (!text.includes(SCOPE)) continue;
-    const rel = join(distRel, file.slice(distDir.length + 1)).replace(/\\/g, '/');
-    if (isAllowedSelfImport(rel, text)) continue;
-    failures.push(rel);
+    if (text.includes(SCOPE)) failures.push(join(distRel, file.slice(distDir.length + 1)));
   }
 }
 
 if (failures.length > 0) {
-  console.error('[check-dist-self-imports] bare package imports remain:\n' + failures.map((f) => `  - ${f}`).join('\n'));
+  console.error(
+    '[check-dist-self-imports] bare package imports remain:\n' +
+      failures.map((f) => `  - ${f}`).join('\n'),
+  );
   process.exit(1);
 }
 
