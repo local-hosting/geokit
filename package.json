@@ -1,6 +1,6 @@
 {
   "name": "@local-hosting/geokit",
-  "version": "0.4.16",
+  "version": "0.4.18",
   "description": "Geospatial SDK for map hosts and place search",
   "license": "MPL-2.0",
   "type": "module",
@@ -81,7 +81,7 @@
     "build:foursquare": "cd src/providers/foursquare && tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json",
     "normalize:exports": "node scripts/normalize-package-exports.mjs",
     "validate:exports": "node scripts/validate-package-exports.mjs && node scripts/tests/consumer-export-surface.smoke.mjs && node scripts/tests/parity-swift-fixture-path.smoke.mjs",
-    "validate:exports:publish": "node scripts/validate-package-exports.mjs && node scripts/tests/consumer-export-surface.smoke.mjs && node scripts/tests/strip-publish-exports.smoke.mjs",
+    "validate:exports:publish": "node scripts/validate-package-exports.mjs && node scripts/tests/consumer-export-surface.smoke.mjs && node scripts/tests/strip-publish-exports.smoke.mjs && node scripts/tests/cjs-import-meta-stub.smoke.mjs",
     "prepublishOnly": "yarn prepare:publish",
     "generate:tsconfig-paths": "node scripts/generate-geokit-tsconfig-paths.mjs",
     "generate:dev-config": "node scripts/generate-dev-config.mjs",
@@ -90,7 +90,10 @@
     "build:core:types:pre-ui": "cd src/core && NODE_OPTIONS='--max-old-space-size=4096' tsc -p config/tsconfig.build.pre-ui.json",
     "generate:pre-ui-tsconfig-paths": "node scripts/generate-pre-ui-tsconfig-paths.mjs",
     "build:crosswalk": "cd src/crosswalk && tsup --config config/tsup.config.js && NODE_OPTIONS='--max-old-space-size=4096' tsc -p config/tsconfig.build.json && node ../../scripts/copy-crosswalk-generated-declarations.mjs",
-    "generate:ui-tsconfig-paths": "node scripts/generate-ui-tsconfig-paths.mjs"
+    "generate:ui-tsconfig-paths": "node scripts/generate-ui-tsconfig-paths.mjs",
+    "build:maptiler": "cd src/providers/maptiler && tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json",
+    "build:mapbox": "cd src/providers/mapbox && tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json",
+    "build:google": "cd src/providers/google && tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json"
   },
   "exports": {
     "./core": {
@@ -483,19 +486,22 @@
       "default": "./src/providers/foursquare/dist/esm/foursquare-places.js"
     },
     "./mapbox": {
-      "types": "./src/providers/mapbox/src/index.ts",
-      "import": "./src/providers/mapbox/src/index.ts",
-      "default": "./src/providers/mapbox/src/index.ts"
+      "source": "./src/providers/mapbox/src/index.ts",
+      "types": "./src/providers/mapbox/dist/esm/index.d.ts",
+      "import": "./src/providers/mapbox/dist/esm/index.js",
+      "default": "./src/providers/mapbox/dist/esm/index.js"
     },
     "./maptiler": {
-      "types": "./src/providers/maptiler/src/index.ts",
-      "import": "./src/providers/maptiler/src/index.ts",
-      "default": "./src/providers/maptiler/src/index.ts"
+      "source": "./src/providers/maptiler/src/index.ts",
+      "types": "./src/providers/maptiler/dist/esm/index.d.ts",
+      "import": "./src/providers/maptiler/dist/esm/index.js",
+      "default": "./src/providers/maptiler/dist/esm/index.js"
     },
     "./google": {
-      "types": "./src/providers/google/src/index.ts",
-      "import": "./src/providers/google/src/index.ts",
-      "default": "./src/providers/google/src/index.ts"
+      "source": "./src/providers/google/src/index.ts",
+      "types": "./src/providers/google/dist/esm/index.d.ts",
+      "import": "./src/providers/google/dist/esm/index.js",
+      "default": "./src/providers/google/dist/esm/index.js"
     },
     "./service": {
       "source": "./src/service/src/index.ts",
@@ -1098,6 +1104,9 @@
     "src/h3/dist",
     "src/service/dist",
     "src/ui/dist",
-    "src/providers/foursquare/dist"
+    "src/providers/foursquare/dist",
+    "src/providers/maptiler/dist",
+    "src/providers/mapbox/dist",
+    "src/providers/google/dist"
   ]
 }

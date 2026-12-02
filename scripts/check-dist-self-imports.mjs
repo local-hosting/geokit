@@ -30,7 +30,10 @@ for (const distRel of DIST_ROOTS) {
 }
 
 if (failures.length > 0) {
-  console.error('[check-dist-self-imports] bare package imports remain:\n' + failures.map((f) => `  - ${f}`).join('\n'));
+  console.error(
+    '[check-dist-self-imports] bare package imports remain:\n' +
+      failures.map((f) => `  - ${f}`).join('\n'),
+  );
   process.exit(1);
 }
 

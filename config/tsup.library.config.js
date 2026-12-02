@@ -116,6 +116,13 @@ export function createLibraryTsupConfig(packageRoot) {
       clean: false,
       platform: 'node',
       tsconfig,
+      // CJS has no import.meta; stub so Vite-oriented readers (e.g. env primitives) do not warn.
+      esbuildOptions(options) {
+        options.define = {
+          ...(options.define ?? {}),
+          'import.meta': '{"env":{}}',
+        };
+      },
       onSuccess: async () => {
         await fixCjsRequires(join(packageRoot, 'dist/cjs'));
       },

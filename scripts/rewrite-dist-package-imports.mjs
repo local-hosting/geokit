@@ -57,6 +57,9 @@ function rewriteContent(content, fileAbs) {
   const patterns = [
     /from\s+["']@local-hosting\/geokit\/([^"']+)["']/g,
     /export\s+\*\s+from\s+["']@local-hosting\/geokit\/([^"']+)["']/g,
+    // Skip `import(/* @vite-ignore */ '…')` — optional providers that are not in the
+    // publish tarball must stay as package exports so consumer Rollup does not follow
+    // missing relative paths like ../../providers/maptiler/src/index.ts.
     /import\s*\(\s*["']@local-hosting\/geokit\/([^"']+)["']\s*\)/g,
     /require\(["']@local-hosting\/geokit\/([^"']+)["']\)/g,
   ];
@@ -64,6 +67,11 @@ function rewriteContent(content, fileAbs) {
     out = out.replace(re, (match, subpath) => {
       const target = resolveExportTarget(subpath);
       if (!target) return match;
+      // Only rewrite to relatives that land in a publishable dist tree.
+      const relFromRoot = relative(repoRoot, target).replace(/\\/g, '/');
+      if (!/^src\/(?:core|crosswalk|env|formats|h3|service|ui|providers\/[^/]+)\/dist\//.test(relFromRoot)) {
+        return match;
+      }
       let resolved = target;
       if (format === 'cjs' && target.endsWith('.js')) {
         const cjsCandidate = target.replace(/\.js$/, '.cjs');

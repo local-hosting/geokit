@@ -1,8 +1,14 @@
 # Changelog
 
+## 0.4.17
+
+- **Publish maptiler / mapbox / google provider dists** (same pattern as foursquare) and include them in the npm pack.
+- Root exports `./maptiler`, `./mapbox`, `./google` point at built `dist/` (with `source` for local development).
+- `plugin-loaders` dynamic-imports those package exports; post-build rewrite turns them into relatives under `providers/*/dist`, so consumer Rollup resolves real files.
+
 ## 0.4.16
 
-Republication of **0.4.15** dependency graph (npm did not list `0.4.15` on the registry after CI publish).
+Interim publish: package-export plugin loaders with `@vite-ignore` (insufficient for consumer Rollup when provider exports were still stripped). Superseded by **0.4.17**.
 
 ## 0.4.15
 

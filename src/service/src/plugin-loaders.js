@@ -1,5 +1,5 @@
-/** Dynamic provider entrypoints (relative paths — same layout as 0.4.16 publish). */
-export const loadMapTilerPlugin = () => import('../../providers/maptiler/src/index.ts');
-export const loadMapboxPlugin = () => import('../../providers/mapbox/src/index.ts');
-export const loadFoursquarePlugin = () => import('../../providers/foursquare/dist/esm/index.js');
-export const loadGooglePlacesPlugin = () => import('../../providers/google/src/index.ts');
+/** Dynamic provider entrypoints — package exports; post-build rewrite → publish dist relatives. */
+export const loadMapTilerPlugin = () => import('@local-hosting/geokit/maptiler');
+export const loadMapboxPlugin = () => import('@local-hosting/geokit/mapbox');
+export const loadFoursquarePlugin = () => import('@local-hosting/geokit/foursquare');
+export const loadGooglePlacesPlugin = () => import('@local-hosting/geokit/google');
