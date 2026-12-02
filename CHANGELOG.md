@@ -2,7 +2,11 @@
 
 ## 0.4.16
 
-Republication of **0.4.15** dependency graph (npm did not list `0.4.15` on the registry after CI publish).
+- **Fix:** `service` plugin loaders no longer dynamic-import unpublished relative paths
+  (`../../providers/maptiler/src/…`). Consumer Vite/Rollup builds (e.g. fieldwise-canvas)
+  failed with `Could not resolve …/maptiler/src/index.ts`. Loaders now use
+  `@local-hosting/geokit/{maptiler,mapbox,foursquare,google}` with `@vite-ignore`;
+  optional plugins still fail soft at runtime when those exports are stripped from the npm pack.
 
 ## 0.4.15
 
