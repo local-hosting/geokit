@@ -6,16 +6,16 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   test: {
-    name: '@local-hosting/geokit/env',
+    name: '@local-hosting/waystone/env',
     environment: 'node',
     include: ['tests/**/*.test.ts'],
   },
   resolve: {
     alias: {
-      '@local-hosting/geokit/env': path.join(root, 'src/index.ts'),
-      '@local-hosting/geokit/env/service-keys': path.join(root, 'src/service-keys.ts'),
-      '@local-hosting/geokit/env/map-credentials': path.join(root, 'src/map-credentials.ts'),
-      '@local-hosting/geokit/env/primitives': path.join(root, 'src/primitives.ts'),
+      '@local-hosting/waystone/env': path.join(root, 'src/index.ts'),
+      '@local-hosting/waystone/env/service-keys': path.join(root, 'src/service-keys.ts'),
+      '@local-hosting/waystone/env/map-credentials': path.join(root, 'src/map-credentials.ts'),
+      '@local-hosting/waystone/env/primitives': path.join(root, 'src/primitives.ts'),
     },
   },
 });

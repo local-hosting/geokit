@@ -14,7 +14,7 @@ import {
   intensifyHex,
   lightenHexTowardWhite,
   mixHexColors,
-} from '@local-hosting/geokit/core';
+} from '@local-hosting/waystone/core';
 import type { MapInstance } from '../../providers/types';
 import {
   sharedPointCircleBodyFilter,
@@ -2270,5 +2270,5 @@ export {
   darkenHexTowardBlack,
   lightenHexTowardWhite,
   mixHexColors,
-} from '@local-hosting/geokit/core';
+} from '@local-hosting/waystone/core';
 export { SHARED_POINT_BADGE_ICON_PROPERTY } from './shared-point-badge-constants';

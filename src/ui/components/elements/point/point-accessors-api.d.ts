@@ -33,7 +33,7 @@ export interface PointOptions {
     pointName?: string;
 }
 import { PointSelectRuntime } from './point-select-runtime';
-import type { DMA } from '@local-hosting/geokit/core';
+import type { DMA } from '@local-hosting/waystone/core';
 export declare class PointAccessorsApi extends PointSelectRuntime {
     /**
      * Return this point as a GeoJSON Feature for parent gk-point-layer to aggregate.

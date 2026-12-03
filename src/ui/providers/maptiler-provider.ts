@@ -7,7 +7,7 @@
  * the script must set window.maptilersdk.
  */
 
-import { buildMaptilerStyleUrl } from '@local-hosting/geokit/ui/config/tile-cdn';
+import { buildMaptilerStyleUrl } from '@local-hosting/waystone/ui/config/tile-cdn';
 import {
   inlineMapTilerTileJsonSources,
   rewriteMapTilerStyleResourceUrls,

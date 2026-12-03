@@ -1,7 +1,7 @@
 /**
  * Popup content builders (Single Responsibility: build DOM for popup body)
  */
-import type { PointPopupProperties, PopupContentOptions, PopupTag } from '@local-hosting/geokit/core/types';
+import type { PointPopupProperties, PopupContentOptions, PopupTag } from '@local-hosting/waystone/core/types';
 /**
  * Build popup content DOM with title and ID tags (native DOM only, safe from Vue reactivity).
  */

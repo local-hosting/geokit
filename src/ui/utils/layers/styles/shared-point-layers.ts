@@ -6,8 +6,8 @@
  */
 
 import type { MapInstance } from '../../../providers/types';
-import type { Feature } from '@local-hosting/geokit/core/types';
-import { getFeatureId } from '@local-hosting/geokit/core/geojson';
+import type { Feature } from '@local-hosting/waystone/core/types';
+import { getFeatureId } from '@local-hosting/waystone/core/geojson';
 import { type HoverStateHandlers } from '../../map-surface/feature-state-hover';
 import {
   buildSharedPointFeatureStateHoverPaint,

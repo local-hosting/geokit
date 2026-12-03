@@ -1,4 +1,4 @@
-import type { MapCameraFrame, MapLocalPersistScope } from '@local-hosting/geokit/core/contract/offline';
+import type { MapCameraFrame, MapLocalPersistScope } from '@local-hosting/waystone/core/contract/offline';
 type MapMoveendLike = {
     on?: (event: string, handler: () => void) => void;
     off?: (event: string, handler: () => void) => void;

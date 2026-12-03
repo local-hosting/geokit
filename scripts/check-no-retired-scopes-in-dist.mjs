@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(fileURLToPath(new URL('.', import.meta.url)), '..');
-const CANONICAL_SCOPE = '@local-hosting/geokit';
+const CANONICAL_SCOPE = '@local-hosting/waystone';
 const FOREIGN_GEOKIT_SCOPE = /@[\w-]+\/geokit/g;
 const EXT = new Set(['.js', '.cjs', '.mjs', '.d.ts']);
 

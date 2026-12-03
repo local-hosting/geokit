@@ -4,7 +4,7 @@ Maps and places for apps that need more than a single vendor SDK.
 
 Geokit exists so product teams can host maps, search for places, and run routing/isochrone-style workflows without locking the whole stack to one provider. Core geometry stays separate from UI; UI stays separate from provider plugins. Swap MapTiler, Mapbox, Google, Foursquare, and friends through the same service surface.
 
-Published as **`@local-hosting/geokit`** (subpath exports). Install notes: [docs/architecture.md](docs/architecture.md#install).
+Published as **`@local-hosting/waystone`** (subpath exports). Install notes: [docs/architecture.md](docs/architecture.md#install).
 
 ## Slices
 

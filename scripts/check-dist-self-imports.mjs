@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * Fail when built runtime chunks still import @local-hosting/geokit/* (should be relative after rewrite).
+ * Fail when built runtime chunks still import @local-hosting/waystone/* (should be relative after rewrite).
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const SCOPE = '@local-hosting/geokit/';
+const SCOPE = '@local-hosting/waystone/';
 const DIST_ROOTS = ['src/core/dist', 'src/ui/dist', 'src/service/dist', 'src/h3/dist'];
 
 function walkDist(dir, files = []) {

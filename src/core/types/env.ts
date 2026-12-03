@@ -1,9 +1,9 @@
-/** @deprecated Import from `@local-hosting/geokit/env` instead. */
-export type { GeokitEnv, EnvAliasGroup } from '@local-hosting/geokit/env';
+/** @deprecated Import from `@local-hosting/waystone/env` instead. */
+export type { WaystoneEnv, EnvAliasGroup } from '@local-hosting/waystone/env';
 export {
   FOURSQUARE_KEY_KEYS,
   GOOGLE_PLACES_KEY_KEYS,
-  GEOKIT_ENV_ALIAS_GROUPS,
+  WAYSTONE_ENV_ALIAS_GROUPS,
   MAPBOX_KEY_KEYS,
   MAP_GENERIC_API_KEY_KEYS,
   MAP_HOST_URL_KEYS,
@@ -16,4 +16,4 @@ export {
   ROUTING_TOKEN_KEYS,
   TILE_API_URL_KEYS,
   TILE_CDN_URL_KEYS,
-} from '@local-hosting/geokit/env';
+} from '@local-hosting/waystone/env';

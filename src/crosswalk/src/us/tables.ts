@@ -1,8 +1,8 @@
-import { pointInGeometry } from '@local-hosting/geokit/core';
-import type { DMA } from '@local-hosting/geokit/core';
+import { pointInGeometry } from '@local-hosting/waystone/core';
+import type { DMA } from '@local-hosting/waystone/core';
 import type { UsCrosswalkTables } from '../types';
-import { compactH3CellId } from '@local-hosting/geokit/h3/lite';
-import { asDmaSlugOrUndefined } from '@local-hosting/geokit/core';
+import { compactH3CellId } from '@local-hosting/waystone/h3/lite';
+import { asDmaSlugOrUndefined } from '@local-hosting/waystone/core';
 import { toDMA } from '../lookup/dma';
 import {
   getCountyBoundaryFeatures,

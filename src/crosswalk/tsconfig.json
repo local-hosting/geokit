@@ -1,7 +1,7 @@
 {
   "extends": [
     "../../config/tsconfig.base.json",
-    "../../config/tsconfig.geokit-imports.json"
+    "../../config/tsconfig.waystone-imports.json"
   ],
   "include": [
     "src/**/*.ts",

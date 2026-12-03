@@ -1,6 +1,6 @@
 /**
- * @local-hosting/geokit/service — registry, composite routing, plugin hooks, shared HTTP utils.
- * Vendor service classes live in @local-hosting/geokit/* service packages packages.
+ * @local-hosting/waystone/service — registry, composite routing, plugin hooks, shared HTTP utils.
+ * Vendor service classes live in @local-hosting/waystone/* service packages packages.
  */
 
 // Re-export API providers (types, registry, implementations)

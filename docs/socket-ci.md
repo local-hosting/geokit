@@ -63,8 +63,8 @@ Use only on a repo **without** the app installed:
 
 ## Local / Composer
 
-- **MCP:** `https://mcp.socket.dev/` (OAuth) — `depscore` for `npm/@local-hosting/geokit@<version>`.
-- **CLI:** `socket login` then `socket package score npm @local-hosting/geokit@<version> --markdown`.
+- **MCP:** `https://mcp.socket.dev/` (OAuth) — `depscore` for `npm/@local-hosting/waystone@<version>`.
+- **CLI:** `socket login` then `socket package score npm @local-hosting/waystone@<version> --markdown`.
 
 ## Related
 

@@ -57,7 +57,7 @@ for (const key of Object.keys(rootPkg.dependencies ?? {})) {
 
 failures.push(...checkManifest('geokit root', join(root, 'package.json')));
 failures.push(
-  ...checkManifest('@local-hosting/geokit-ui', join(root, 'src/ui/package.json')),
+  ...checkManifest('@local-hosting/waystone-ui', join(root, 'src/ui/package.json')),
 );
 
 if (failures.length > 0) {

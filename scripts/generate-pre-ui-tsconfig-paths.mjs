@@ -4,11 +4,11 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const importsPath = join(repoRoot, 'config/tsconfig.geokit-imports.json');
+const importsPath = join(repoRoot, 'config/tsconfig.waystone-imports.json');
 const imports = JSON.parse(readFileSync(importsPath, 'utf8'));
 
 const stubPaths = {
-  '@local-hosting/geokit/service/types/api-composite': [
+  '@local-hosting/waystone/service/types/api-composite': [
     'src/core/config/build-stubs/service/types/api-composite.d.ts',
   ],
 };

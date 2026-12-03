@@ -7,4 +7,4 @@ Web map surface only. Geo math belongs in **`../core/`**.
 | **`src/`** | Custom elements, facades, `elements-lite`, bootstrap | `GeoKitUI/`, `GeoKitUIMapbox/` |
 | **`config/`** | tsup / vitest / tsconfig for this package slice | — |
 
-Prefer imports: `@local-hosting/geokit/ui/…`.
+Prefer imports: `@local-hosting/waystone/ui/…`.

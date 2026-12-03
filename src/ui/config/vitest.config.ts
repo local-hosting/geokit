@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitest/config';
 import path from 'path';
 import {
-  loadGeokitVitestAliases,
+  loadWaystoneVitestAliases,
   vitestAliasEntries,
 } from '../../../config/vitest.aliases.js';
 
@@ -9,7 +9,7 @@ const uiRoot = path.resolve(__dirname, '..');
 const geokitRoot = path.resolve(__dirname, '../../..');
 const coreDist = path.join(geokitRoot, 'src/core/dist/esm');
 
-const generated = vitestAliasEntries(loadGeokitVitestAliases(geokitRoot));
+const generated = vitestAliasEntries(loadWaystoneVitestAliases(geokitRoot));
 
 export default defineConfig({
   server: {
@@ -26,7 +26,7 @@ export default defineConfig({
   },
   test: {
     root: uiRoot,
-    name: '@local-hosting/geokit/ui',
+    name: '@local-hosting/waystone/ui',
     globals: true,
     environment: 'happy-dom',
     setupFiles: ['../core/tests/setup/happy-dom-polyfills.ts'],

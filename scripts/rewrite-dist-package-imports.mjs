@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Rewrite bare `@local-hosting/geokit/*` imports in built .js/.cjs to relative paths
+ * Rewrite bare `@local-hosting/waystone/*` imports in built .js/.cjs to relative paths
  * so portal/yarn consumers and Vite do not depend on self-referential package resolution.
  */
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(readFileSync(join(repoRoot, 'package.json'), 'utf8'));
-const SCOPE = '@local-hosting/geokit/';
+const SCOPE = '@local-hosting/waystone/';
 const DIST_ROOTS = ['src/core/dist', 'src/ui/dist', 'src/service/dist', 'src/h3/dist'];
 
 function pickRuntimePath(conditions) {

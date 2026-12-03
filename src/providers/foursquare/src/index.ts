@@ -1,6 +1,6 @@
-import { createKeyedPluginRegistrar, type GeokitServicePlugin } from '@local-hosting/geokit/service/plugin';
-import { resolveFoursquareApiKey } from '@local-hosting/geokit/env/service-keys';
-import type { CapabilityRouterEnvOverrides } from '@local-hosting/geokit/service/types/api-composite';
+import { createKeyedPluginRegistrar, type GeokitServicePlugin } from '@local-hosting/waystone/service/plugin';
+import { resolveFoursquareApiKey } from '@local-hosting/waystone/env/service-keys';
+import type { CapabilityRouterEnvOverrides } from '@local-hosting/waystone/service/types/api-composite';
 import { FoursquareService } from './foursquare-service';
 
 export const foursquarePlugin: GeokitServicePlugin = {

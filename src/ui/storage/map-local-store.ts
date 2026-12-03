@@ -7,8 +7,8 @@ import type {
   MapCameraFrame,
   MapLocalPersistScope,
   MapLocalState,
-} from '@local-hosting/geokit/core/contract/offline';
-import { MapOfflineDefaults } from '@local-hosting/geokit/core/contract/offline';
+} from '@local-hosting/waystone/core/contract/offline';
+import { MapOfflineDefaults } from '@local-hosting/waystone/core/contract/offline';
 import {
   SNAPSHOT_STORE,
   STATE_STORE,

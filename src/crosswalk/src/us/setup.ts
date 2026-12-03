@@ -12,7 +12,7 @@ import {
   isCountyBoundariesLoaded,
   registerCountyBoundaries,
 } from './county-boundaries';
-import { asDmaSlugOrUndefined } from '@local-hosting/geokit/core';
+import { asDmaSlugOrUndefined } from '@local-hosting/waystone/core';
 
 export type CountyBoundaryLoader = () => Promise<GeoJSON.FeatureCollection | null>;
 

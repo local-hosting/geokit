@@ -532,7 +532,7 @@ export {
   createGeokitLogger,
   geokitNotify,
   geokitTag,
-  formatGeokitMessage,
+  formatWaystoneMessage,
 } from './utils/logger';
-export { GEOKIT_LOG_THEME } from './utils/geokit-log-theme';
-export { geokitDebug } from './utils/geokit-debug';
+export { WAYSTONE_LOG_THEME } from './utils/waystone-log-theme';
+export { waystoneDebug } from './utils/waystone-debug';

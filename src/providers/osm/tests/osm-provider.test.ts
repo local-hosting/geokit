@@ -6,7 +6,7 @@ import {
   parseOsmTag,
 } from '../src/osm-service';
 
-describe('@local-hosting/geokit/osm', () => {
+describe('@local-hosting/waystone/osm', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });

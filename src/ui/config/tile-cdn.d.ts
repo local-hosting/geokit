@@ -2,8 +2,8 @@
  * Basemap tile/style CDN — point MapLibre style and tile URLs at your own host.
  */
 import { type MapTilerTransformRequest } from './maptiler-dev-proxy';
-import type { GeokitEnv } from '@local-hosting/geokit/env';
-export type TileCdnEnv = GeokitEnv;
+import type { WaystoneEnv } from '@local-hosting/waystone/env';
+export type TileCdnEnv = WaystoneEnv;
 /** Full MapLibre style.json URL (overrides built-in MapTiler style names). */
 export declare function resolveMapStyleUrlFromEnv(env?: TileCdnEnv): string | undefined;
 /** Replace `https://api.maptiler.com/` (style + static API + TileJSON). */

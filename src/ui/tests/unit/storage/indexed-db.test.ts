@@ -8,7 +8,7 @@ import {
   idbGetAll,
   idbPut,
   resetGeoKitOfflineDBForTesting,
-} from '@local-hosting/geokit/ui/storage/indexed-db';
+} from '@local-hosting/waystone/ui/storage/indexed-db';
 
 type StoreData = Map<IDBValidKey, unknown>;
 

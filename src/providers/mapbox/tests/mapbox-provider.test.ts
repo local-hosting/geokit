@@ -7,7 +7,7 @@ import {
   registerService,
   initService,
   getServiceForCapability,
-} from '@local-hosting/geokit/service/registry';
+} from '@local-hosting/waystone/service/registry';
 import { MapboxService } from '../src/mapbox-service';
 import { useCleanAPIRegistry } from './setup/registries.ts';
 import { isochroneFeatureCollection } from '../../../core/tests/fixtures/geojson';

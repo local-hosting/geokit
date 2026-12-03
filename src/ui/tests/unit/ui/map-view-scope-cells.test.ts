@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { h3GetResolution } from '@local-hosting/geokit/h3';
+import { h3GetResolution } from '@local-hosting/waystone/h3';
 import {
   MAP_SCOPE_HOVER_OUTER_DELTA_FROM_INNER,
   resolveMapScopeHoverH3Cells,
   resolveMapScopeHoverOuterFromInner,
-} from '@local-hosting/geokit/h3/map-scope-hover-h3-cells';
+} from '@local-hosting/waystone/h3/map-scope-hover-h3-cells';
 
 import { viewScopeCells } from '../../../map-view-scope/resolve-map-view-scope-cells';
 

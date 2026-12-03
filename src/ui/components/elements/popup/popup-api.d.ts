@@ -1,7 +1,7 @@
 /**
  * Popup static API (Single Responsibility: create, show, close popups on a map)
  */
-import type { StyledPopupOptions, PointPopupProperties, PopupContentOptions } from '@local-hosting/geokit/core/types';
+import type { StyledPopupOptions, PointPopupProperties, PopupContentOptions } from '@local-hosting/waystone/core/types';
 import { type PopupCloseReason } from '../../../utils/popup-close-reason';
 export declare function createPopupWithProvider(provider: any, options?: StyledPopupOptions): any;
 export declare function createPopup(options?: StyledPopupOptions): any;

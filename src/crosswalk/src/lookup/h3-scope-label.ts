@@ -1,5 +1,5 @@
-import { GeoCache, GKH3 } from '@local-hosting/geokit/core';
-import { compactH3CellId, expandH3CellId } from '@local-hosting/geokit/h3/lite';
+import { GeoCache, GKH3 } from '@local-hosting/waystone/core';
+import { compactH3CellId, expandH3CellId } from '@local-hosting/waystone/h3/lite';
 import { getResolution } from 'h3-js';
 
 import { crosswalk } from './crosswalk';

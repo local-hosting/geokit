@@ -1,6 +1,6 @@
 # Offline maps
 
-Shared contract in `@local-hosting/geokit/core/contract`. Web storage in `@local-hosting/geokit/ui/storage`. Swift mirror: [`geokit-swift/docs/offline.md`](../../geokit-swift/docs/offline.md).
+Shared contract in `@local-hosting/waystone/core/contract`. Web storage in `@local-hosting/waystone/ui/storage`. Swift mirror: [`geokit-swift/docs/offline.md`](../../geokit-swift/docs/offline.md).
 
 Geokit stores **map runtime state** (camera, tile cache, snapshots) keyed by `mapId`. Domain data (venues, markers, sync) stays in the host app.
 
@@ -16,8 +16,8 @@ Geokit stores **map runtime state** (camera, tile cache, snapshots) keyed by `ma
 ## Web imports
 
 ```typescript
-import { MapOfflineDefaults, validateOfflinePrefetchRequest } from '@local-hosting/geokit/core/contract';
-import { MapLocalStore, MapOfflineTileCache, MapOfflineContextLoader } from '@local-hosting/geokit/ui/storage';
+import { MapOfflineDefaults, validateOfflinePrefetchRequest } from '@local-hosting/waystone/core/contract';
+import { MapLocalStore, MapOfflineTileCache, MapOfflineContextLoader } from '@local-hosting/waystone/ui/storage';
 ```
 
 ## Defaults (`MapOfflineDefaults`)

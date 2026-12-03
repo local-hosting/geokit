@@ -14,10 +14,10 @@ const pluginLoadersDistEsm = resolve(
 
 describe('plugin-loaders', () => {
   it('imports providers via package exports (not unpublished source relatives)', () => {
-    expect(pluginLoadersSource).toContain("@local-hosting/geokit/maptiler");
-    expect(pluginLoadersSource).toContain("@local-hosting/geokit/mapbox");
-    expect(pluginLoadersSource).toContain("@local-hosting/geokit/foursquare");
-    expect(pluginLoadersSource).toContain("@local-hosting/geokit/google");
+    expect(pluginLoadersSource).toContain("@local-hosting/waystone/maptiler");
+    expect(pluginLoadersSource).toContain("@local-hosting/waystone/mapbox");
+    expect(pluginLoadersSource).toContain("@local-hosting/waystone/foursquare");
+    expect(pluginLoadersSource).toContain("@local-hosting/waystone/google");
     expect(pluginLoadersSource).not.toContain('../../providers/');
   });
 
@@ -29,6 +29,6 @@ describe('plugin-loaders', () => {
     expect(dist).toMatch(/providers\/foursquare\/dist\//);
     expect(dist).toMatch(/providers\/google\/dist\//);
     expect(dist).not.toContain('../../providers/maptiler/src/');
-    expect(dist).not.toContain('@local-hosting/geokit/maptiler');
+    expect(dist).not.toContain('@local-hosting/waystone/maptiler');
   });
 });

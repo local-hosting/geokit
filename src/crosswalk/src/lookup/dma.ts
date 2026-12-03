@@ -4,9 +4,9 @@ import {
   asMacroRegion,
   asMacroRegionOrUndefined,
   type DMA,
-} from '@local-hosting/geokit/core';
+} from '@local-hosting/waystone/core';
 
-export { asDmaSlugOrUndefined as canonicalDmaSlug } from '@local-hosting/geokit/core';
+export { asDmaSlugOrUndefined as canonicalDmaSlug } from '@local-hosting/waystone/core';
 
 export function toDMA(
   slug: string | undefined,

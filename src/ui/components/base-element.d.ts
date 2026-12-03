@@ -5,7 +5,7 @@
  * Handles provider integration, lifecycle management, and common utilities
  */
 import type { BaseUIProvider, MapInstance } from '../providers/types';
-import type { ServiceCapability } from '@local-hosting/geokit/service/types';
+import type { ServiceCapability } from '@local-hosting/waystone/service/types';
 /**
  * Base class for all map UI components
  * Provides common functionality and lifecycle management

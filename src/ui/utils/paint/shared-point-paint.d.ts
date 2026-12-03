@@ -594,5 +594,5 @@ export declare function applySharedPointLayerPaint(map: MapInstance, options: Ap
  */
 export declare function attachSharedPointHoverGlowRadiusSync(map: MapInstance, glowLayerId: string): () => void;
 export * from './shared-point/layer-ids';
-export { darkenHexTowardBlack, lightenHexTowardWhite, mixHexColors, } from '@local-hosting/geokit/core';
+export { darkenHexTowardBlack, lightenHexTowardWhite, mixHexColors, } from '@local-hosting/waystone/core';
 export { SHARED_POINT_BADGE_ICON_PROPERTY } from './shared-point-badge-constants';

@@ -8,7 +8,7 @@ import {
   initService,
   getServiceForCapability,
   _resetRegistries,
-} from '@local-hosting/geokit/service/registry';
+} from '@local-hosting/waystone/service/registry';
 import { FoursquareService } from '../src/foursquare-service';
 
 describe('FoursquareService', () => {

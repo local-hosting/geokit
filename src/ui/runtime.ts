@@ -3,8 +3,8 @@ import type {
   MapProviderAdapter,
   MapRuntime,
   MapViewAdapter,
-} from '@local-hosting/geokit/core/map-runtime';
-import { readViewportBounds } from '@local-hosting/geokit/core/viewport';
+} from '@local-hosting/waystone/core/map-runtime';
+import { readViewportBounds } from '@local-hosting/waystone/core/viewport';
 import type {
   BaseUIProvider,
   MapInstance,

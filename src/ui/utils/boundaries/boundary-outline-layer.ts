@@ -8,7 +8,7 @@
 import {
   capPolygonCollectionForMapLibre,
   polygonsToBoundaryLines,
-} from '@local-hosting/geokit/core/geojson';
+} from '@local-hosting/waystone/core/geojson';
 import {
   COUNTY_BOUNDARY_GEOJSON_SOURCE_OPTIONS,
   STATE_BOUNDARY_GEOJSON_SOURCE_OPTIONS,
