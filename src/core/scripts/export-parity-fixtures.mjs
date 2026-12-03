@@ -103,7 +103,7 @@ try {
 
 const fixtures = {
   version: 5,
-  description: 'Shared parity fixtures — generated from waystone',
+  description: 'Shared parity fixtures — generated from geokit',
   coordinates: { nyc, la, nearNyc },
   bounds: {
     nycPair: {
