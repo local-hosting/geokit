@@ -11,30 +11,30 @@ const layerStylesMock = vi.hoisted(() => ({
 
 const { createSharedPointLayers } = layerStylesMock;
 
-vi.mock('../../../src/utils/map-utils', () => ({
+vi.mock('../../../utils/map-utils', () => ({
   updateSourceData: vi.fn(() => true),
 }));
 
-vi.mock('../../../src/utils/shared-point-heal.js', () => ({
+vi.mock('../../../utils/shared-point-heal.js', () => ({
   ensureSharedPointLayerSetHealed: vi.fn(async () => true),
   isSharedPointLayerSetFullyComplete: vi.fn(() => true),
 }));
 
-vi.mock('../../../src/utils/layers/styles/index.js', () => layerStylesMock);
-vi.mock('../../../src/utils/layer-styles', () => layerStylesMock);
-vi.mock('../../../src/utils/layer-styles.js', () => layerStylesMock);
+vi.mock('../../../utils/layers/styles/index.js', () => layerStylesMock);
+vi.mock('../../../utils/layer-styles', () => layerStylesMock);
+vi.mock('../../../utils/layer-styles.js', () => layerStylesMock);
 
 import {
   buildSharedPointFeatureStateHoverPaint,
   applySharedPointLayerPaint,
-} from '../../../src/utils/shared-point-paint';
+} from '../../../utils/shared-point-paint';
 import {
   createSharedPointLayersFromPaint,
   preloadSharedPointLayerStyles,
   syncExistingSharedPointLayers,
   isSharedPointLayerSetComplete,
-} from '../../../src/utils/shared-point-sync';
-import type { ApplySharedPointPaintOptions } from '../../../src/utils/shared-point-paint';
+} from '../../../utils/shared-point-sync';
+import type { ApplySharedPointPaintOptions } from '../../../utils/shared-point-paint';
 
 describe('preloadSharedPointLayerStyles', () => {
   it('is safe to call multiple times', () => {
@@ -186,7 +186,7 @@ describe('applySharedPointLayerPaint', () => {
 describe('createSharedPointLayersFromPaint', () => {
   it('pushes forceFallbackKey-annotated GeoJSON after mount so unhovered pins match the key hue', async () => {
     const { sharedPointFloatingBadgeRestingColor } = await import(
-      '../../../src/utils/paint/shared-point-paint'
+      '../../../utils/paint/shared-point-paint'
     );
     const setData = vi.fn();
     const map = {
@@ -374,7 +374,7 @@ describe('syncExistingSharedPointLayers', () => {
 
   it('forceFallbackKey annotates every feature before setData so pins share one key hue', async () => {
     const { sharedPointFloatingBadgeRestingColor } = await import(
-      '../../../src/utils/paint/shared-point-paint'
+      '../../../utils/paint/shared-point-paint'
     );
     const setData = vi.fn();
     const map = {

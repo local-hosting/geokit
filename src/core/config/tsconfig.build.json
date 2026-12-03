@@ -7,8 +7,26 @@
     "noEmit": false,
     "emitDeclarationOnly": true,
     "outDir": "../dist/esm",
-    "rootDir": "../src",
+    "rootDir": "..",
     "declaration": true,
     "declarationMap": false
-  }
+  },
+  "include": [
+    "../*.ts",
+    "../config/geo-proxy.ts",
+    "../config/index.ts",
+    "../config/env/**/*.ts",
+    "../contract/**/*.ts",
+    "../core/**/*.ts",
+    "../static-map/**/*.ts",
+    "../types/**/*.ts",
+    "../utils/**/*.ts"
+  ],
+  "exclude": [
+    "../node_modules",
+    "../dist",
+    "../tests",
+    "../scripts",
+    "../patches"
+  ]
 }

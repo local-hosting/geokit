@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { randomPointInCircle, randomPointInCircleKm } from '../../../src/utils/bearing/random-point-in-circle';
-import { haversineMeters } from '../../../src/utils/distance';
+import { randomPointInCircle, randomPointInCircleKm } from '../../../utils/bearing/random-point-in-circle';
+import { haversineMeters } from '../../../utils/distance';
 
 describe('randomPointInCircle', () => {
   const center: [number, number] = [40.7128, -74.006];

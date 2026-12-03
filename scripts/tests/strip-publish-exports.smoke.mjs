@@ -7,14 +7,14 @@ const repoRoot = new URL('../..', import.meta.url).pathname;
 const { exports } = stripPublishExports(
   {
     './ui': {
-      source: './src/ui/src/index.ts',
-      development: './src/ui/src/index.ts',
+      source: './src/ui/index.ts',
+      development: './src/ui/index.ts',
       types: './src/ui/dist/esm/index.d.ts',
       import: './src/ui/dist/esm/index.js',
       default: './src/ui/dist/esm/index.js',
     },
     './core/bounds': {
-      source: './src/core/src/utils/bounds/index.ts',
+      source: './src/core/utils/bounds/index.ts',
       types: './src/core/dist/esm/utils/bounds/index.d.ts',
       import: './src/core/dist/esm/utils/bounds/index.js',
       default: './src/core/dist/esm/utils/bounds/index.js',

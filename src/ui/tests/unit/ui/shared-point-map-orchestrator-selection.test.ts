@@ -16,19 +16,19 @@ const mocks = vi.hoisted(() => ({
   DEFAULT_SHARED_POINT_ID_PROPERTIES: ['venueId', 'slug', 'id'],
 }));
 
-vi.mock('../../../src/utils/layers/styles/shared-point-layers.js', () => ({
+vi.mock('../../../utils/layers/styles/shared-point-layers.js', () => ({
   updateSharedPointSelection: mocks.updateSharedPointSelection,
   setSharedPointSelection: mocks.setSharedPointSelection,
   ensureSharedPointSelectionRingLayer: mocks.ensureSharedPointSelectionRingLayer,
   DEFAULT_SHARED_POINT_ID_PROPERTIES: mocks.DEFAULT_SHARED_POINT_ID_PROPERTIES,
 }));
 
-vi.mock('../../../src/utils/map-surface/geodesic-circle.js', () => ({
+vi.mock('../../../utils/map-surface/geodesic-circle.js', () => ({
   ensureGeodesicRadiusRingLayers: mocks.ensureGeodesicRadiusRingLayers,
   updateGeodesicRadiusRingData: mocks.updateGeodesicRadiusRingData,
 }));
 
-vi.mock('../../../src/utils/shared-points/shared-point-sync.js', () => ({
+vi.mock('../../../utils/shared-points/shared-point-sync.js', () => ({
   attachSharedPointHoverGlowRadiusSync: mocks.attachSharedPointHoverGlowRadiusSync,
   createSharedPointLayersFromPaint: vi.fn(async () => {}),
   ensureSharedPointGeoJsonSource: vi.fn(),
@@ -40,12 +40,12 @@ vi.mock('../../../src/utils/shared-points/shared-point-sync.js', () => ({
   waitForSharedPointLayerSetComplete: mocks.waitForSharedPointLayerSetComplete,
 }));
 
-vi.mock('../../../src/utils/shared-points/shared-point-heal.js', () => ({
+vi.mock('../../../utils/shared-points/shared-point-heal.js', () => ({
   ensureSharedPointLayerSetHealed: mocks.ensureSharedPointLayerSetHealed,
   isSharedPointLayerSetFullyComplete: mocks.isSharedPointLayerSetFullyComplete,
 }));
 
-import { createSharedPointMapOrchestrator } from '../../../src/utils/shared-points/shared-point-map-orchestrator';
+import { createSharedPointMapOrchestrator } from '../../../utils/shared-points/shared-point-map-orchestrator';
 
 const EMPTY_FC: FeatureCollection = { type: 'FeatureCollection', features: [] };
 

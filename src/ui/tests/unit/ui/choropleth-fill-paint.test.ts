@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildChoroplethFillPaint } from '../../../src/utils/choropleth-fill-paint';
+import { buildChoroplethFillPaint } from '../../../utils/choropleth-fill-paint';
 
 describe('buildChoroplethFillPaint', () => {
   it('includes fill-antialias for flat product maps by default', () => {

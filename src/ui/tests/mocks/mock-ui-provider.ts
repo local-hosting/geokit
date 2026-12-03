@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import type { BaseUIProvider, UIProviderConfig } from '../../src/ui/providers/types';
+import type { BaseUIProvider, UIProviderConfig } from '../../ui/providers/types';
 
 /** Minimal UI provider stub for registry and component integration tests. */
 export class MockUIProvider implements BaseUIProvider {

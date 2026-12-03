@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createApp, defineComponent, ref, type Ref } from 'vue';
-import type { GkMapElement } from '../../../../src/adapters/shared/types';
-import { useGkMap } from '../../../../src/adapters/vue/useGkMap';
+import type { GkMapElement } from '../../../../adapters/shared/types';
+import { useGkMap } from '../../../../adapters/vue/useGkMap';
 
 function mountUseGkMap(elementRef: Ref<GkMapElement | null>) {
   let api!: ReturnType<typeof useGkMap>;

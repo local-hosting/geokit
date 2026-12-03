@@ -4,7 +4,7 @@ import {
   MAPLIBRE_RING_VERTEX_BUDGET,
   ringSelfIntersectionCount,
   STATE_OUTLINE_MAX_RING_POINTS,
-} from '../../../src/utils/geojson/vertex-budget';
+} from '../../../utils/geojson/vertex-budget';
 
 describe('vertex-budget', () => {
   it('caps dense rings under MapLibre budget without self-intersections', () => {

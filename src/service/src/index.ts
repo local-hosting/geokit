@@ -10,3 +10,5 @@ export * from './place-search-cache';
 export * from './setup-capability-routers';
 export * from './geocode-to-place-search';
 export * from './search-places-with-geocode-fallback';
+export * from './place-search-normalize';
+export * from './wayfinding';

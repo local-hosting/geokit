@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { mapHasLayer } from '../../../src/utils/map-surface/map-utils';
+import { mapHasLayer } from '../../../utils/map-surface/map-utils';
 
 describe('mapHasLayer', () => {
   it('returns false when getLayer throws (style not attached)', () => {

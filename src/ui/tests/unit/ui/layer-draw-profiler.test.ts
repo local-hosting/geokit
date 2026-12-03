@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { attachLayerDrawProfiler } from '../../../src/debug/layer-draw-profiler';
+import { attachLayerDrawProfiler } from '../../../debug/layer-draw-profiler';
 
 describe('attachLayerDrawProfiler', () => {
   it('no-ops when disabled', () => {

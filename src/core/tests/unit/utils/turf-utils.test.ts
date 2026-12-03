@@ -4,9 +4,9 @@ import {
   createLineString,
   extractLatLon,
   validatePolygon,
-} from '../../../src/utils/turf-utils';
-import { toLonLatArray } from '../../../src/utils/coordinates/conversion';
-import type { Feature, Point, Polygon } from '../../../src/utils/types';
+} from '../../../utils/turf-utils';
+import { toLonLatArray } from '../../../utils/coordinates/conversion';
+import type { Feature, Point, Polygon } from '../../../utils/types';
 
 describe('turf-utils', () => {
   describe('createPointFeature', () => {

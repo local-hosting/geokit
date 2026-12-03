@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   POINT_GEOJSON_SOURCE_OPTIONS,
   readFirstPointCoordinatesFromGeoJsonSource,
-} from '../../../src/utils/geojson-source-options';
+} from '../../../utils/geojson-source-options';
 
 describe('point selection coordinates', () => {
   it('uses zero tolerance for point geojson sources', () => {

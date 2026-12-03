@@ -4,13 +4,13 @@ import {
   getHoverGlowRadiusInterpolation,
   getPointRadiusInterpolation,
   getSelectionRingRadiusInterpolation,
-} from '../../../src/utils/layer-styles';
+} from '../../../utils/layer-styles';
 import {
   getGlowRadiusExpression,
   getHoverGlowRadiusExpression,
   getSelectionRingRadiusExpression,
   getZoomRadiusExpression,
-} from '../../../src/components/elements/point/point-style';
+} from '../../../components/elements/point/point-style';
 
 describe('selection ring radius', () => {
   it('shared ring radius bakes stroke offset into interpolate stops', () => {

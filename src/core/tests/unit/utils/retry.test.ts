@@ -3,7 +3,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { withRetry, delay } from '../../../src/utils/retry';
+import { withRetry, delay } from '../../../utils/retry';
 
 describe('retry', () => {
   beforeEach(() => {

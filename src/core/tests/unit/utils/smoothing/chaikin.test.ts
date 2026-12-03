@@ -6,7 +6,7 @@ import {
   smoothMultiPolygon,
   smoothPolygon,
   smoothRing,
-} from '../../../../src/utils/smoothing/chaikin';
+} from '../../../../utils/smoothing/chaikin';
 
 const squareRing: [number, number][] = [
   [0, 0],

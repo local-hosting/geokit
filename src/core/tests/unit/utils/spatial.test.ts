@@ -11,7 +11,7 @@ import {
   asGeohashArea,
   asH3Point,
   asH3Area,
-} from '../../../src/utils/spatial';
+} from '../../../utils/spatial';
 import {
   geohashPointToH3Point,
   geohashAreaToH3Area,
@@ -21,15 +21,15 @@ import {
   decodeAreaToCoordinates,
   getBoundsFromPoint,
   getBoundsFromArea,
-} from '../../../src/utils/spatial/decode';
-import { encodeGeohashPoint, encodeGeohashArea } from '../../../src/utils/geohash';
+} from '../../../utils/spatial/decode';
+import { encodeGeohashPoint, encodeGeohashArea } from '../../../utils/geohash';
 import { coordinatesToH3Point, coordinatesToH3Area } from '@local-hosting/geokit/h3';
 import {
   serializeCoordinates,
   deserializeCoordinates,
   normalizeCoordinateInput,
   createPoint,
-} from '../../../src/utils/coordinates';
+} from '../../../utils/coordinates';
 
 describe('spatial', () => {
   const nyc: [number, number] = [40.7128, -74.006];

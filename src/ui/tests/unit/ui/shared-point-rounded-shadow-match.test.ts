@@ -3,17 +3,17 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   ensureSharedPointRoundedRectChromeLayers,
   ensureSharedPointSelectionRoundedRectChromeLayers,
-} from '../../../src/utils/paint/shared-point-rounded-body';
-import { GK_ROUNDED_RECT_SHADOW_IMAGE_ID } from '../../../src/utils/paint/shared-point-rounded-shadow';
+} from '../../../utils/paint/shared-point-rounded-body';
+import { GK_ROUNDED_RECT_SHADOW_IMAGE_ID } from '../../../utils/paint/shared-point-rounded-shadow';
 import {
   sharedPointCircleBodyFilter,
   sharedPointCombineLayerFilters,
-} from '../../../src/utils/markers/marker-shape';
+} from '../../../utils/markers/marker-shape';
 import {
   sharedPointExcludeFeatureIdFilter,
   sharedPointFloatingBadgePaintExpressions,
   syncSharedPointSelectedLayerFilter,
-} from '../../../src/utils/shared-point-paint';
+} from '../../../utils/shared-point-paint';
 
 type LayerSpec = { id: string; paint: Record<string, unknown>; layout: Record<string, unknown> };
 

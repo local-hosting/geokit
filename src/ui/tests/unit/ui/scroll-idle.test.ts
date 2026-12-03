@@ -2,7 +2,7 @@
  * createScrollIdle — start/stop, getIsIdle, onStateChange, ref-counting
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { createScrollIdle } from '../../../src/utils/scroll-idle';
+import { createScrollIdle } from '../../../utils/scroll-idle';
 
 describe('createScrollIdle', () => {
   beforeEach(() => {

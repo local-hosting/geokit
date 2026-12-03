@@ -2,7 +2,7 @@
  * @vitest-environment happy-dom
  */
 import { describe, expect, it, vi } from 'vitest';
-import { createTerrainToggleControl } from '../../../src/components/controls/create-terrain-toggle-control';
+import { createTerrainToggleControl } from '../../../components/controls/create-terrain-toggle-control';
 
 describe('createTerrainToggleControl', () => {
   it('uses MapLibre terrain button chrome inside a ctrl-group', () => {

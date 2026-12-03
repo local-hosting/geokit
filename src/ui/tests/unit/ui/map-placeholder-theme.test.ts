@@ -6,9 +6,9 @@ import { describe, expect, it } from 'vitest'
 import {
   createPlaceholderContent,
   MAP_PLACEHOLDER_STYLE,
-} from '../../../src/components/elements/map/style/map-placeholder'
+} from '../../../components/elements/map/style/map-placeholder'
 
-const uiSrc = join(dirname(fileURLToPath(import.meta.url)), '../../../src')
+const uiSrc = join(dirname(fileURLToPath(import.meta.url)), '../../../')
 const connectedInit = readFileSync(
   join(uiSrc, 'components/elements/map/map-connected-init.ts'),
   'utf8',

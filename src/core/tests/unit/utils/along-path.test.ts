@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { interpolateAlongPath } from '../../../src/utils/interpolation/along-path';
+import { interpolateAlongPath } from '../../../utils/interpolation/along-path';
 
 describe('interpolateAlongPath', () => {
   const path: [number, number][] = [

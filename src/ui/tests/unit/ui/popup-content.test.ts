@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import {
   buildPopupContent,
   buildPopupContentGeneric,
-} from '../../../src/components/elements/popup/popup-content';
+} from '../../../components/elements/popup/popup-content';
 
 describe('Popup content builders', () => {
   it('decodes HTML entities for display text (e.g. &amp;)', () => {

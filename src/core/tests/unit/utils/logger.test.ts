@@ -25,7 +25,7 @@ vi.mock('@local-hosting/logger/browser', () => ({
   })),
 }));
 
-import { createLogger, createGeokitLogger, geokitNotify, geokitTag } from '../../../src/utils/logger';
+import { createLogger, createGeokitLogger, geokitNotify, geokitTag } from '../../../utils/logger';
 
 const FLAG = '__TEST_LOGGER_DEBUG__';
 

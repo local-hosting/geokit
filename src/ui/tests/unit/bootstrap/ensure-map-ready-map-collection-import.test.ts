@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 const source = readFileSync(
-  join(dirname(fileURLToPath(import.meta.url)), '../../../src/bootstrap/ensure-map-ready.ts'),
+  join(dirname(fileURLToPath(import.meta.url)), '../../../bootstrap/ensure-map-ready.ts'),
   'utf8'
 );
 

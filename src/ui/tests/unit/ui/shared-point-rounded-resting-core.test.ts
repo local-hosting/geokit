@@ -6,12 +6,12 @@ import {
   sharedPointFloatingBadgePaintExpressions,
   sharedPointFloatingBadgeRestingColor,
   sharedPointZoomedOutStep,
-} from '../../../src/utils/paint/shared-point-paint';
+} from '../../../utils/paint/shared-point-paint';
 import {
   applySharedPointRoundedRectChromePaint,
   sharedPointRoundedBodyLayerId,
-} from '../../../src/utils/paint/shared-point-rounded-body';
-import { ROUNDED_RECT_CORNER_RATIO_OF_WIDTH } from '../../../src/utils/paint/rounded-rect-raster';
+} from '../../../utils/paint/shared-point-rounded-body';
+import { ROUNDED_RECT_CORNER_RATIO_OF_WIDTH } from '../../../utils/paint/rounded-rect-raster';
 
 describe('rounded-rect resource badge chrome', () => {
   it('paints the rounded body with a key-colored core (white glyph sits on it)', () => {

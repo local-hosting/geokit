@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { patchMapLibreSetStyleToPreserveOverlays } from '../../../src/utils/map-surface/patch-maplibre-set-style-preserve-overlays';
+import { patchMapLibreSetStyleToPreserveOverlays } from '../../../utils/map-surface/patch-maplibre-set-style-preserve-overlays';
 
 describe('patchMapLibreSetStyleToPreserveOverlays', () => {
   it('wraps map.setStyle so object theme swaps keep venue overlays', () => {

@@ -24,12 +24,14 @@
     ]
   },
   "include": [
-    "../src/**/*"
+    "../**/*.ts"
   ],
   "exclude": [
     "../node_modules",
     "../dist",
-    "../tests"
+    "../tests",
+    "../config",
+    "../scripts"
   ],
   "extends": "../../../config/tsconfig.geokit-imports.json"
 }

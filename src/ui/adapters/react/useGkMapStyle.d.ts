@@ -1,0 +1,3 @@
+import type { GkMapElement } from '../shared/types';
+/** Keep gk-map map-style attribute in sync with a style id/url. */
+export declare function useGkMapStyle(mapElement: GkMapElement | null, mapStyle: string): void;

@@ -9,7 +9,7 @@ import {
   normalizeLongitude,
   normalizeLatitude,
   normalizeCoordinates,
-} from '../../../src/utils/conversions';
+} from '../../../utils/conversions';
 
 describe('conversions', () => {
   describe('DMS conversions', () => {

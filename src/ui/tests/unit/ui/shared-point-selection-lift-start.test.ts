@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { setSharedPointSelection } from '../../../src/utils/layers/styles/shared-point-layers';
+import { setSharedPointSelection } from '../../../utils/layers/styles/shared-point-layers';
 import {
   SHARED_POINT_FLOATING_BADGE_FLOAT_TRANSLATE,
   SHARED_POINT_FLOATING_BADGE_SELECTED_TRANSLATE,
-} from '../../../src/utils/shared-point-paint';
+} from '../../../utils/shared-point-paint';
 
 const sourceId = 'canvas-venues';
 const pointLayerId = 'canvas-venues-point';

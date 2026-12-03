@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { geo, createQuery, validateCoordinate } from '../../../src/utils/type-helpers';
+import { geo, createQuery, validateCoordinate } from '../../../utils/type-helpers';
 
 const nyc: [number, number] = [40.7128, -74.006];
 const nearby: [number, number] = [40.72, -74.0];

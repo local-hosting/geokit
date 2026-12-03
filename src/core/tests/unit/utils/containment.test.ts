@@ -7,7 +7,7 @@ import {
   boundsContains,
   boundsContainsBounds,
   boundsIntersects,
-} from '../../../src/utils/containment';
+} from '../../../utils/containment';
 
 describe('containment', () => {
   describe('pointInPolygon', () => {

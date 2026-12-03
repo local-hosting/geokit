@@ -15,8 +15,8 @@ import {
   removeDuplicateCoordinatesFromGeometry,
   geojsonPolygonToLatLon,
   countPointsInGeometry,
-} from '../../../src/utils/coordinates';
-import type { Point, LineString, Polygon, MultiPolygon } from '../../../src/utils/types';
+} from '../../../utils/coordinates';
+import type { Point, LineString, Polygon, MultiPolygon } from '../../../utils/types';
 
 describe('coordinates', () => {
   describe('toLatLon', () => {
@@ -1308,7 +1308,7 @@ describe('coordinates', () => {
 
 describe('extractPointLngLat', () => {
   it('returns lng/lat from GeoJSON Point geometry', async () => {
-    const { extractPointLngLat } = await import('../../../src/utils/coordinates/extraction');
+    const { extractPointLngLat } = await import('../../../utils/coordinates/extraction');
     expect(extractPointLngLat({ type: 'Point', coordinates: [-74.006, 40.7128] })).toEqual({
       lng: -74.006,
       lat: 40.7128,
@@ -1316,7 +1316,7 @@ describe('extractPointLngLat', () => {
   });
 
   it('returns null for non-point geometry', async () => {
-    const { extractPointLngLat } = await import('../../../src/utils/coordinates/extraction');
+    const { extractPointLngLat } = await import('../../../utils/coordinates/extraction');
     expect(
       extractPointLngLat({
         type: 'LineString',

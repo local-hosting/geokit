@@ -4,10 +4,10 @@ import {
   sharedPointCombineLayerFilters,
   sharedPointCircleBodyFilter,
   sharedPointRoundedRectBodyFilter,
-} from '../../../src/utils/markers/marker-shape';
+} from '../../../utils/markers/marker-shape';
 import {
   reapplyFloatingBadgeSelectionChromeIfActive,
-} from '../../../src/utils/markers/marker-selection-chrome';
+} from '../../../utils/markers/marker-selection-chrome';
 import {
   sharedPointRoundedBodyIconSizeExpression,
   sharedPointRoundedBodyLayerId,
@@ -15,13 +15,13 @@ import {
   sharedPointRoundedOuterLayerId,
   sharedPointSelectionRoundedBodyLayerId,
   sharedPointSelectionRoundedOuterLayerId,
-} from '../../../src/utils/paint/shared-point-rounded-body';
+} from '../../../utils/paint/shared-point-rounded-body';
 import {
   SHARED_POINT_FLOATING_BADGE_RADIUS_EXPRESSION,
   sampleZoomInterpolateValue,
   sharedPointSelectionBadgeLayerId,
   syncSharedPointSelectedLayerFilter,
-} from '../../../src/utils/paint/shared-point-paint';
+} from '../../../utils/paint/shared-point-paint';
 
 describe('rounded-rect map chrome', () => {
   it('does not apply circle-only filters to selection-badge layers', () => {

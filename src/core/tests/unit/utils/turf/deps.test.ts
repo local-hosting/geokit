@@ -2,9 +2,9 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { TURF_BROWSER_FORBIDDEN } from '../../../../src/utils/turf/deps/browser-forbidden';
+import { TURF_BROWSER_FORBIDDEN } from '../../../../utils/turf/deps/browser-forbidden';
 
-const depsDir = resolve(import.meta.dirname, '../../../../src/utils/turf/deps');
+const depsDir = resolve(import.meta.dirname, '../../../../utils/turf/deps');
 
 describe('turf/deps choke point', () => {
   const moduleSources = readdirSync(depsDir)

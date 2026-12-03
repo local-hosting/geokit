@@ -1,0 +1,6 @@
+/** Layout helpers for pool-managed card previews (gk-map often sizes after ancestor flex). */
+export declare function measureMapHostLayout(host: HTMLElement): {
+    width: number;
+    height: number;
+};
+export declare function applyMapHostLayoutFromAncestors(host: HTMLElement): void;

@@ -7,8 +7,8 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const imports = JSON.parse(readFileSync(join(repoRoot, 'config/tsconfig.geokit-imports.json'), 'utf8'));
 
 const uiSelfPaths = {
-  '@local-hosting/geokit/ui': ['src/ui/src/index.ts'],
-  '@local-hosting/geokit/ui/*': ['src/ui/src/*'],
+  '@local-hosting/geokit/ui': ['src/ui/index.ts'],
+  '@local-hosting/geokit/ui/*': ['src/ui/*'],
 };
 
 const importPaths = { ...(imports.compilerOptions?.paths ?? {}) };

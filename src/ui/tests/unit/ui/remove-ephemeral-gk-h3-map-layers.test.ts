@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 
-import { removeEphemeralGkH3LayersFromMap } from '../../../src/utils/map-surface/remove-ephemeral-gk-h3-map-layers'
+import { removeEphemeralGkH3LayersFromMap } from '../../../utils/map-surface/remove-ephemeral-gk-h3-map-layers'
 
 describe('removeEphemeralGkH3LayersFromMap', () => {
   it('removes orphaned gk-h3 fill/line layers and geojson sources', () => {

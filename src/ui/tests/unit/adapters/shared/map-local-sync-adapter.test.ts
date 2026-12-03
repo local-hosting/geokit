@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { MapLocalStore } from '../../../../src/storage/map-local-store';
+import { MapLocalStore } from '../../../../storage/map-local-store';
 import {
   applyCameraFrameToMap,
   bindMapMoveendLocalSync,
   readCameraFrameFromMap,
   restoreLocalCameraToMap,
-} from '../../../../src/components/elements/map/map-local-sync';
+} from '../../../../components/elements/map/map-local-sync';
 
 function createMapStub() {
   return {

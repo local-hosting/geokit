@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { applyMapCameraAttribute } from '../../../src/components/elements/map/map-camera-attribute';
-import type { MapInstance } from '../../../src/providers/types';
+import { applyMapCameraAttribute } from '../../../components/elements/map/map-camera-attribute';
+import type { MapInstance } from '../../../providers/types';
 
 function cameraMap() {
   const map = {
