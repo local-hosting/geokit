@@ -55,13 +55,13 @@ function rewriteContent(content, fileAbs) {
   const format = fileAbs.endsWith('.cjs') ? 'cjs' : 'esm';
   let out = content;
   const patterns = [
-    /from\s+["']@local-hosting\/geokit\/([^"']+)["']/g,
-    /export\s+\*\s+from\s+["']@local-hosting\/geokit\/([^"']+)["']/g,
+    /from\s+["']@local-hosting\/waystone\/([^"']+)["']/g,
+    /export\s+\*\s+from\s+["']@local-hosting\/waystone\/([^"']+)["']/g,
     // Skip `import(/* @vite-ignore */ '…')` — optional providers that are not in the
     // publish tarball must stay as package exports so consumer Rollup does not follow
     // missing relative paths like ../../providers/maptiler/src/index.ts.
-    /import\s*\(\s*["']@local-hosting\/geokit\/([^"']+)["']\s*\)/g,
-    /require\(["']@local-hosting\/geokit\/([^"']+)["']\)/g,
+    /import\s*\(\s*["']@local-hosting\/waystone\/([^"']+)["']\s*\)/g,
+    /require\(["']@local-hosting\/waystone\/([^"']+)["']\)/g,
   ];
   for (const re of patterns) {
     out = out.replace(re, (match, subpath) => {

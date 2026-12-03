@@ -28,7 +28,7 @@ jobs:
         run: |
           set -euo pipefail
           parent="$(dirname "${GITHUB_WORKSPACE}")"
-          git clone --depth 1 https://github.com/local-hosting/waystone-swift.git "${parent}/geokit-swift"
+          git clone --depth 1 https://github.com/local-hosting/geokit-swift.git "${parent}/geokit-swift"
 
       - run: yarn install --immutable
         env:
