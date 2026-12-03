@@ -4,7 +4,7 @@ import {
   ROUNDED_RECT_SDF_INSET_RATIO,
   roundedRectSdfRaster,
   roundedRectShadowRaster,
-} from '../../../src/utils/paint/rounded-rect-raster';
+} from '../../../utils/paint/rounded-rect-raster';
 
 const SIZE = 128;
 const MID = SIZE / 2;

@@ -7,7 +7,7 @@ import {
   destinationMeters,
   destinationKm,
   destinationMiles,
-} from '../../../src/utils/bearing';
+} from '../../../utils/bearing';
 
 describe('bearing', () => {
   const nyc: [number, number] = [40.7128, -74.006];
@@ -384,7 +384,7 @@ describe('bearing', () => {
   });
   describe('fallback paths', () => {
     it('uses spherical fallback when turf midpoint fails', async () => {
-      const turfUtils = await import('../../../src/utils/turf-utils');
+      const turfUtils = await import('../../../utils/turf-utils');
       vi.spyOn(turfUtils, 'createPointFeature').mockImplementation(() => {
         throw new Error('turf unavailable');
       });
@@ -394,7 +394,7 @@ describe('bearing', () => {
     });
 
     it('uses spherical fallback when turf destination fails', async () => {
-      const turfUtils = await import('../../../src/utils/turf-utils');
+      const turfUtils = await import('../../../utils/turf-utils');
       vi.spyOn(turfUtils, 'createPointFeature').mockImplementation(() => {
         throw new Error('turf unavailable');
       });

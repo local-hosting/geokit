@@ -7,7 +7,7 @@ import {
   type Delivery,
   type Geofence,
   type Vehicle,
-} from '../../../src/utils/logistics';
+} from '../../../utils/logistics';
 
 const depot: [number, number] = [40.7128, -74.006];
 const nearby: [number, number] = [40.72, -74.0];

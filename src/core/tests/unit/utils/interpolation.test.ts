@@ -7,7 +7,7 @@ import {
   pointToLineDistanceMeters,
   pointToPolylineDistanceMeters,
   resample,
-} from '../../../src/utils/interpolation';
+} from '../../../utils/interpolation';
 
 describe('interpolation', () => {
   const nyc: [number, number] = [40.7128, -74.006];

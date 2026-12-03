@@ -5,7 +5,7 @@ import {
   mapStyleSwapOptions,
   preserveCustomStyleOverlays,
   styleWithPreservedOverlays,
-} from '../../../src/components/elements/map/style/preserve-custom-style-overlays'
+} from '../../../components/elements/map/style/preserve-custom-style-overlays'
 
 describe('preserveCustomStyleOverlays', () => {
   it('keeps venue sources and layers when swapping basemap themes', () => {

@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   buildFloatingBadgeStack,
   setFloatingBadgeSelectionLift,
-} from '../../../src/utils/markers/marker-stack';
+} from '../../../utils/markers/marker-stack';
 
 const ids = {
   sourceId: 'canvas-places',

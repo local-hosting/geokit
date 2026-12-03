@@ -4,7 +4,7 @@ import {
   gkH3ScopeOuterStrokeColor,
   liveScopeInnerGkH3PaintForTheme,
   liveScopeOuterGkH3PaintForTheme,
-} from '../../../src/utils/gk-h3-scope-paint';
+} from '../../../utils/gk-h3-scope-paint';
 
 describe('live scope gk-h3 paint', () => {
   it('uses locker accent (not orange) for live pointer scope', () => {

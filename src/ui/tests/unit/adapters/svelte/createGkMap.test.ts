@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createGkMap } from '../../../../src/adapters/svelte/createGkMap';
-import type { GkMapElement } from '../../../../src/adapters/shared/types';
+import { createGkMap } from '../../../../adapters/svelte/createGkMap';
+import type { GkMapElement } from '../../../../adapters/shared/types';
 
 describe('createGkMap', () => {
   it('tracks ready state via subscribe', () => {

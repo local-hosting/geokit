@@ -1,6 +1,6 @@
 import { readFileSync, existsSync } from 'fs';
 import { describe, expect, it } from 'vitest';
-import { capPolygonCollectionForMapLibre } from '../../../src/utils/geojson/boundary-lines';
+import { capPolygonCollectionForMapLibre } from '../../../utils/geojson/boundary-lines';
 
 const statesPath = process.env.GEOKIT_TEST_STATES_JSON?.trim();
 

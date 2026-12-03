@@ -21,10 +21,17 @@ function childDirs(dir, filter = () => true) {
 const failures = [];
 
 const geokitRequired = [
-  'src/core/src/utils',
-  'src/core/src/contract',
+  'src/core/utils',
+  'src/core/utils/camera',
+  'src/core/utils/viewport',
+  'src/core/utils/map-runtime',
+  'src/core/utils/selection',
+  'src/core/utils/isochrone',
+  'src/core/utils/timeline',
+  'src/core/utils/csv',
+  'src/core/contract',
   'src/h3/src',
-  'src/ui/src',
+  'src/ui',
   'src/service',
   'src/providers',
 ];
@@ -35,7 +42,7 @@ for (const rel of geokitRequired) {
   }
 }
 
-const tsUtils = childDirs(join(geokitRoot, 'src/core/src/utils'));
+const tsUtils = childDirs(join(geokitRoot, 'src/core/utils'));
 const parityUtils = new Set([
   'bounds',
   'bearing',
@@ -55,7 +62,7 @@ const parityUtils = new Set([
 
 for (const name of parityUtils) {
   if (!tsUtils.includes(name)) {
-    failures.push(`geokit: src/core/src/utils/${name} missing (parity Utils domain)`);
+    failures.push(`geokit: src/core/utils/${name} missing (parity Utils domain)`);
   }
 }
 

@@ -4,7 +4,7 @@ import {
   hexToHsl,
   hexToRgb,
   hslToHex,
-} from '../../../src/utils/color';
+} from '../../../utils/color';
 
 describe('color utilities', () => {
   it('converts hsl to hex', () => {

@@ -18,8 +18,8 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { MapTilerUIProvider } from '../../src/providers/maptiler-provider';
-import { MapboxUIProvider } from '../../src/providers/mapbox-provider';
+import { MapTilerUIProvider } from '../../providers/maptiler-provider';
+import { MapboxUIProvider } from '../../providers/mapbox-provider';
 import { MapboxService } from '@local-hosting/geokit/mapbox';
 import type { IsochroneOptions } from '@local-hosting/geokit/service/types';
 

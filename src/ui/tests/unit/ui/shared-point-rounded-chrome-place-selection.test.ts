@@ -3,9 +3,9 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   applySharedPointRoundedRectChromePaint,
   sharedPointRoundedBodyLayerId,
-} from '../../../src/utils/paint/shared-point-rounded-body';
-import { sharedPointFloatingBadgePaintExpressions } from '../../../src/utils/paint/shared-point-paint';
-import { sharedPointSelectionBadgeLayerId } from '../../../src/utils/paint/shared-point/layer-ids';
+} from '../../../utils/paint/shared-point-rounded-body';
+import { sharedPointFloatingBadgePaintExpressions } from '../../../utils/paint/shared-point-paint';
+import { sharedPointSelectionBadgeLayerId } from '../../../utils/paint/shared-point/layer-ids';
 
 describe('applySharedPointRoundedRectChromePaint with place selection', () => {
   it('does not hide circle selection badges when selection source is a place', () => {

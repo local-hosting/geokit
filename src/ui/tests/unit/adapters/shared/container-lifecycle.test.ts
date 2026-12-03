@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { bindGkMapContainerLifecycle } from '../../../../src/adapters/shared/container-lifecycle';
-import type { GkMapElement } from '../../../../src/adapters/shared/types';
+import { bindGkMapContainerLifecycle } from '../../../../adapters/shared/container-lifecycle';
+import type { GkMapElement } from '../../../../adapters/shared/types';
 
 describe('bindGkMapContainerLifecycle', () => {
   it('forwards ready/unload/unfreeze only for maps inside the container', async () => {

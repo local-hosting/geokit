@@ -3,7 +3,7 @@ import {
   normalizeLayerDatasetId,
   parseLayerDatasetSlugs,
   resolveLayerDatasetId,
-} from '../../../src/components/elements/layer/layer-datasets';
+} from '../../../components/elements/layer/layer-datasets';
 
 describe('layer-datasets', () => {
   it('normalizeLayerDatasetId accepts any non-empty id', () => {

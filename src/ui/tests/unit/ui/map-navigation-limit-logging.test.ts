@@ -10,7 +10,7 @@ import {
   readMapNavigationZoom,
   wheelGestureIsPrimarilyZoom,
   zoomOutWasBlocked,
-} from '../../../src/utils/map-navigation-limit-logging';
+} from '../../../utils/map-navigation-limit-logging';
 
 describe('readMapNavigationZoom', () => {
   it('reads zoom through the map receiver (not an unbound method ref)', () => {

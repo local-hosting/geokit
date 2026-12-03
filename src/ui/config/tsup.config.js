@@ -38,6 +38,9 @@ function srcEntries(ignore = new Set()) {
       const full = join(dir, name);
       const rel = relative(geokitRoot, full).replace(/\\/g, '/');
       if (ignore.has(rel)) continue;
+      if (
+        ['vitest.config.ts', 'eslint.config.mjs', 'tsup.config.js'].includes(name)
+      ) continue;
       if (statSync(full).isDirectory()) {
         entries.push(...walk(full));
       } else if (name.endsWith('.ts') && !name.endsWith('.d.ts')) {
@@ -46,13 +49,40 @@ function srcEntries(ignore = new Set()) {
     }
     return entries;
   }
-  return walk(join(geokitRoot, 'src'));
+  const entries = [];
+  for (const name of [
+    'elements-lite.ts',
+    'index.ts',
+    'lazy-popup.ts',
+    'lifecycle.ts',
+    'map-facet-filters.ts',
+    'runtime.ts',
+    'shared-points.ts',
+    'adapters',
+    'bootstrap',
+    'components',
+    'config',
+    'debug',
+    'dev-proxy',
+    'elements-lite',
+    'geojson-loader',
+    'map-view-scope',
+    'providers',
+    'storage',
+    'utils',
+  ]) {
+    const full = join(geokitRoot, name);
+    if (existsSync(full)) {
+      entries.push(...(statSync(full).isDirectory() ? walk(full) : [name]));
+    }
+  }
+  return entries;
 }
 
 const cjsIgnore = new Set(['src/utils/performance/worker-pool.ts']);
 
 async function copyThemeCss() {
-  const src = join(geokitRoot, 'src/theme.css');
+  const src = join(geokitRoot, 'theme.css');
   for (const dest of [
     join(geokitRoot, 'dist/ui/theme.css'),
     join(geokitRoot, 'dist/esm/ui/theme.css'),

@@ -6,7 +6,7 @@ import {
   clearGkMapChildInteractiveAttribute,
   syncGkH3PaintAttributes,
   syncGkMapChildAttributes,
-} from '../../../src/utils/sync-gk-map-child-attributes';
+} from '../../../utils/sync-gk-map-child-attributes';
 
 describe('syncGkMapChildAttributes', () => {
   it('sets string attributes on a map child CE', () => {

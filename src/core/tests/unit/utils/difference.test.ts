@@ -3,8 +3,8 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { differencePolygons, subtract, differenceFeatures } from '../../../src/utils/difference';
-import type { Polygon, MultiPolygon, Feature } from '../../../src/types';
+import { differencePolygons, subtract, differenceFeatures } from '../../../utils/difference';
+import type { Polygon, MultiPolygon, Feature } from '../../../types';
 
 describe('difference', () => {
   const basePolygon: Polygon = {

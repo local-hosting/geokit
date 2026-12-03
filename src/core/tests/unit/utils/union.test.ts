@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { unionPolygons, unionAll, unionFeatures } from '../../../src/utils/union';
-import { createFeature } from '../../../src/utils/geojson';
-import type { Polygon, MultiPolygon, Feature } from '../../../src/utils/types';
+import { unionPolygons, unionAll, unionFeatures } from '../../../utils/union';
+import { createFeature } from '../../../utils/geojson';
+import type { Polygon, MultiPolygon, Feature } from '../../../utils/types';
 
 describe('union', () => {
   const polygon1: Polygon = {

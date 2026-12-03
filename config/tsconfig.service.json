@@ -4,7 +4,7 @@
     "baseUrl": ".",
     "paths": {
       "geokit/*": [
-        "../../src/core/src/*"
+        "../../src/core/*"
       ],
       "@local-hosting/geokit/service": [
         "../../src/service/src/index.ts"

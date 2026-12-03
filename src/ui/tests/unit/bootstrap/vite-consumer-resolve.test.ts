@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-import { geokitConsumerViteResolveAliases } from '../../../src/bootstrap/vite-consumer-resolve';
+import { geokitConsumerViteResolveAliases } from '../../../bootstrap/vite-consumer-resolve';
 
 const geokitRoot = join(dirname(fileURLToPath(import.meta.url)), '../../../../..');
 

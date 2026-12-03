@@ -6,7 +6,7 @@ import {
   GEO_MAPTILER_CDN_PROXY,
   absolutizeSameOriginGeoProxyPath,
   isSameOriginGeoProxyPath,
-} from '../../../src/config/geo-proxy';
+} from '../../../config/geo-proxy';
 
 describe('geo-proxy paths', () => {
   it('exposes unified /__geo prefixes', () => {

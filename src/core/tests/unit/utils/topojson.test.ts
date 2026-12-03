@@ -4,7 +4,7 @@ import {
   simplifyFeatureCollectionTopology,
   topoGeometriesByProperty,
   topoMerge,
-} from '../../../src/utils/topojson';
+} from '../../../utils/topojson';
 
 describe('topojson shared borders', () => {
   it('topoMerge keeps identical vertices on adjacent dissolved regions', () => {

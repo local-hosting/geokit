@@ -10,9 +10,9 @@ const h3Root = path.join(repoRoot, 'src/h3');
 const aliases = {
   ...loadGeokitVitestAliases(),
   ...pluginVitestAliases(repoRoot),
-  '@local-hosting/geokit/core/containment': path.join(coreRoot, 'src/utils/containment/index.ts'),
+  '@local-hosting/geokit/core/containment': path.join(coreRoot, 'utils/containment/index.ts'),
   '@local-hosting/geokit/core/h3': path.join(h3Root, 'src/index.ts'),
-  '@local-hosting/geokit/core': path.join(coreRoot, 'src/index.ts'),
+  '@local-hosting/geokit/core': path.join(coreRoot, 'index.ts'),
   '@local-hosting/geokit/h3/cell-to-region-index': path.join(h3Root, 'src/cell/cell-to-region-index.ts'),
   '@local-hosting/geokit/h3/lite': path.join(h3Root, 'src/lite.ts'),
   '@local-hosting/geokit/h3': path.join(h3Root, 'src/index.ts'),

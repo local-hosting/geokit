@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resolveMapboxGlRuntime } from '../../../src/providers/mapbox-gl-runtime';
+import { resolveMapboxGlRuntime } from '../../../providers/mapbox-gl-runtime';
 
 describe('resolveMapboxGlRuntime', () => {
   const FakeMap = class Map {};

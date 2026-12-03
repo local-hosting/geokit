@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   booleanAttributeChanged,
   parseBooleanAttribute,
-} from '../../../src/components/boolean-attr';
+} from '../../../components/boolean-attr';
 
 describe('parseBooleanAttribute', () => {
   it('uses defaultWhenAbsent when attribute is missing', () => {

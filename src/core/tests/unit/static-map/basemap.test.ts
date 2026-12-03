@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   resolveMapboxStaticStyle,
   resolveMaptilerStaticMapsBase,
-} from '../../../src/static-map/basemap';
+} from '../../../static-map/basemap';
 
 describe('static-map basemap', () => {
   it('converts a Mapbox style URI to a static style id', () => {

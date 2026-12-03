@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   MAPBOX_VENUE_OVERLAY_SLOT,
   moveSharedPointLayer,
-} from '../../../src/utils/paint/shared-point/layer-ids';
+} from '../../../utils/paint/shared-point/layer-ids';
 
 describe('moveSharedPointLayer (Mapbox Standard slots)', () => {
   it('uses moveLayer without top slot when terrain is off and beforeId is omitted', () => {

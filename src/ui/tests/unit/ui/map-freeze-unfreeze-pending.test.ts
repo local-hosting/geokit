@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 const source = readFileSync(
-  join(dirname(fileURLToPath(import.meta.url)), '../../../src/components/elements/map/map-freeze-runtime.ts'),
+  join(dirname(fileURLToPath(import.meta.url)), '../../../components/elements/map/map-freeze-runtime.ts'),
   'utf8',
 );
 

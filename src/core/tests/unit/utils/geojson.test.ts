@@ -26,7 +26,7 @@ import {
   cleanGeometry,
   stripDegenerateInteriorRings,
   stripAcuteOuterRingSpikes,
-} from '../../../src/utils/geojson';
+} from '../../../utils/geojson';
 import type {
   Feature,
   Point,
@@ -38,7 +38,7 @@ import type {
   GeometryCollection,
   FeatureCollection,
   Position,
-} from '../../../src/utils/types';
+} from '../../../utils/types';
 
 describe('geojson', () => {
   const pointGeometry: Point = {

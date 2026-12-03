@@ -27,7 +27,7 @@ const ALLOWED_DIST = /^src\/(?:core|crosswalk|env|formats|h3|service|ui|provider
 const ALLOWED_REPO_DOCS = new Set([
   'src/README.md',
   'src/ui/README.md',
-  'src/core/src/utils/README.md',
+  'src/core/utils/README.md',
 ]);
 
 function main() {

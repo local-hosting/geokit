@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resolveTurfDefault } from '../../../src/utils/turf-default-import';
+import { resolveTurfDefault } from '../../../utils/turf-default-import';
 
 describe('resolveTurfDefault', () => {
   it('returns a direct function export', () => {

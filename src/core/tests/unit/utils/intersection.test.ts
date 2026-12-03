@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { lineIntersection, linesIntersect } from '../../../src/utils/intersection';
-import type { LineSegment } from '../../../src/utils/intersection';
+import { lineIntersection, linesIntersect } from '../../../utils/intersection';
+import type { LineSegment } from '../../../utils/intersection';
 
 describe('intersection', () => {
   describe('lineIntersection', () => {

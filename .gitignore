@@ -19,3 +19,4 @@ package-lock.json
 .vercel
 .vercel-fetch/
 *.tgz
+docs/canvas-mapping-migration-plan.md

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const esbuildAliases = [
-  `--alias:@local-hosting/geokit/core/distance=${join(repoRoot, 'src/core/src/utils/distance/index.ts')}`,
+  `--alias:@local-hosting/geokit/core/distance=${join(repoRoot, 'src/core/utils/distance/index.ts')}`,
   `--alias:@local-hosting/geokit/h3=${join(repoRoot, 'src/h3/src/index.ts')}`,
   `--alias:@local-hosting/geokit/h3/lite=${join(repoRoot, 'src/h3/src/lite.ts')}`,
   `--alias:h3-js=${join(repoRoot, 'node_modules/h3-js/dist/h3-js.es.js')}`,

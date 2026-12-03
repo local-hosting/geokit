@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { FLAT_CHOROPLETH_FILL_ANTIALIAS_OPTIONS } from '../../../src/utils/paint/choropleth-fill-paint';
-import { fillAntialiasForMap } from '../../../src/utils/fill-antialias';
+import { FLAT_CHOROPLETH_FILL_ANTIALIAS_OPTIONS } from '../../../utils/paint/choropleth-fill-paint';
+import { fillAntialiasForMap } from '../../../utils/fill-antialias';
 
 describe('fillAntialiasForMap', () => {
   it('prefers antialiased fills in flat-map mode', () => {

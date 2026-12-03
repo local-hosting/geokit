@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { generateGeodesicCirclePolygon } from '../../../src/utils/geodesic-circle';
+import { generateGeodesicCirclePolygon } from '../../../utils/geodesic-circle';
 import {
   CachedPointFeatureBuilder,
   normalizePointCoordinates,
-} from '../../../src/utils/shared-point-features';
+} from '../../../utils/shared-point-features';
 import {
   annotatePointFeaturesStrokeFromFill,
   literalNumberFromPaintExpression,
@@ -13,7 +13,7 @@ import {
   sharedPointRadiusPlusStrokeWidth,
   sharedPointStrokeFromFillColorExpression,
   sharedPointStrokeFromFillWidthExpression,
-} from '../../../src/utils/shared-point-paint';
+} from '../../../utils/shared-point-paint';
 
 /** Stand-in for host identity `blendHexWithBlack(hex, 0.45)`. */
 function darkenTowardBlack(hex: string, blackWeight = 0.45): string {

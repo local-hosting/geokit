@@ -1,6 +1,6 @@
 /** @vitest-environment happy-dom */
 import { describe, expect, it, vi } from 'vitest';
-import { setupSharedPointOuterStrokeLayer } from '../../../src/utils/layers/styles/shared-point-layers';
+import { setupSharedPointOuterStrokeLayer } from '../../../utils/layers/styles/shared-point-layers';
 import {
   SHARED_POINT_DEFAULT_GLOW_BLUR,
   SHARED_POINT_DEFAULT_GLOW_OPACITY,
@@ -11,7 +11,7 @@ import {
   sharedPointFloatingBadgeOuterStrokeWidthExpression,
   sharedPointRadiusPlusStrokeWidth,
   sharedPointRestingOuterStrokeWidth,
-} from '../../../src/utils/shared-point-paint';
+} from '../../../utils/shared-point-paint';
 
 describe('sharedPointGlassPaint', () => {
   it('is the shining-dot glow (key color, 2.5× dot) zoomed out, frosted glass zoomed in', () => {

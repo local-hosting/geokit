@@ -8,11 +8,11 @@ Layer overview (detail: cheat sheet below and [`geokit-swift/docs/module-map.md`
 
 | Layer | TypeScript | Swift |
 |-------|------------|-------|
-| Core utils | `src/core/src/utils/*` | `GeoKitCore` |
+| Core utils | `src/core/utils/*` | `GeoKitCore` |
 | H3 | `src/h3/src/` | `GeoKitCore` H3 subset |
-| Turf | `src/core/src/utils/turf/` | `GeoKitCore/Utils/*` |
-| Contract | `src/core/src/contract/` | `GeoKitContract` |
-| UI | `src/ui/src/` | `GeoKitUI`, `GeoKitUIMapbox` |
+| Turf | `src/core/utils/turf/` | `GeoKitCore/Utils/*` |
+| Contract | `src/core/contract/` | `GeoKitContract` |
+| UI | `src/ui/` | `GeoKitUI`, `GeoKitUIMapbox` |
 | Env | `src/env/src/` | — |
 | Services | `src/service/`, `src/providers/*/` | — |
 

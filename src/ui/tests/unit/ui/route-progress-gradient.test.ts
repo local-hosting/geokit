@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildRouteProgressGradient } from '../../../src/utils/route-progress-gradient';
+import { buildRouteProgressGradient } from '../../../utils/route-progress-gradient';
 
 describe('buildRouteProgressGradient', () => {
   it('builds a stepped line-progress expression', () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resolveMapTilerHelperPointColor } from '../../../src/utils/layers/styles/types';
+import { resolveMapTilerHelperPointColor } from '../../../utils/layers/styles/types';
 
 describe('resolveMapTilerHelperPointColor', () => {
   it('uses a plain string color', () => {

@@ -4,7 +4,7 @@ import {
   inlineMapTilerTileJsonSources,
   rewriteMapTilerStyleResourceUrls,
   rewriteMapTilerUrl,
-} from '../../../src/dev-proxy/maptiler-dev-proxy';
+} from '../../../dev-proxy/maptiler-dev-proxy';
 
 describe('rewriteMapTilerUrl', () => {
   it('rewrites api and cdn URLs when enabled', () => {

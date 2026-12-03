@@ -5,7 +5,7 @@ import {
   listLayerIdsByPrefix,
   stackGkOutlineLayersAboveDatasetFill,
   stackLayersAboveAnchor,
-} from '../../../src/utils/layer-stack';
+} from '../../../utils/layer-stack';
 
 describe('layer-stack', () => {
   it('listLayerIdsByPrefix returns matching layer ids', () => {

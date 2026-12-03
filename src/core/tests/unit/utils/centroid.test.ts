@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { polygonCentroid, pointsCentroid } from '../../../src/utils/centroid';
-import type { Polygon } from '../../../src/utils/types';
+import { polygonCentroid, pointsCentroid } from '../../../utils/centroid';
+import type { Polygon } from '../../../utils/types';
 
 describe('centroid', () => {
   describe('polygonCentroid', () => {

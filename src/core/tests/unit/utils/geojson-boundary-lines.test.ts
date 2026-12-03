@@ -4,7 +4,7 @@ import {
   MAPLIBRE_BOUNDARY_LINE_VERTEX_CHUNK,
   polygonsToBoundaryLines,
   ringToBoundaryLineChunks,
-} from '../../../src/utils/geojson/boundary-lines';
+} from '../../../utils/geojson/boundary-lines';
 
 describe('polygonsToBoundaryLines', () => {
   it('emits one ring linestring per polygon', () => {
