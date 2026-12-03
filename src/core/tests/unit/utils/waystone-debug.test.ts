@@ -21,24 +21,24 @@ vi.mock('@local-hosting/logger/browser', () => ({
   })),
 }));
 
-import { geokitDebug } from '../../../utils/geokit-debug';
+import { waystoneDebug } from '../../../utils/waystone-debug';
 
-const FLAG = '__GEOKIT_DEBUG_TEST__';
+const FLAG = '__WAYSTONE_DEBUG_TEST__';
 
-describe('geokitDebug', () => {
+describe('waystoneDebug', () => {
   beforeEach(() => {
     pbSpy.debug.mockClear();
     (globalThis as Record<string, boolean | undefined>)[FLAG] = true;
   });
 
   it('returns the same debug surface for repeated scope lookups', () => {
-    const a = geokitDebug('map', FLAG);
-    const b = geokitDebug('map', FLAG);
+    const a = waystoneDebug('map', FLAG);
+    const b = waystoneDebug('map', FLAG);
     expect(a).toBe(b);
   });
 
   it('strips gk- prefix from scope when binding module', () => {
-    const debug = geokitDebug('gk-h3', FLAG);
+    const debug = waystoneDebug('gk-h3', FLAG);
     debug.log('cells', 2);
     expect(pbSpy.debug).toHaveBeenCalledWith('cells', { detail: 2 });
   });

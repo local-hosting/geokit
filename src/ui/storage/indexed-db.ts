@@ -1,8 +1,8 @@
 /**
- * Minimal IndexedDB helpers for geokit offline storage (browser only).
+ * Minimal IndexedDB helpers for waystone offline storage (browser only).
  */
 
-const DB_NAME = 'geokit-offline-v1';
+const DB_NAME = 'waystone-offline-v1';
 const DB_VERSION = 2;
 export const STATE_STORE = 'mapLocalState';
 export const SNAPSHOT_STORE = 'mapSnapshots';

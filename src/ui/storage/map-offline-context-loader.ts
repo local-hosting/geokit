@@ -6,11 +6,11 @@ import type {
   MapOfflineCoverage,
   MapOfflineHostContext,
   MapOfflinePrefetchRequest,
-} from '@local-hosting/geokit/core/contract/offline';
+} from '@local-hosting/waystone/core/contract/offline';
 import {
   defaultOfflineZoomRangeForMap,
   validateOfflinePrefetchRequest,
-} from '@local-hosting/geokit/core/contract/offline';
+} from '@local-hosting/waystone/core/contract/offline';
 import {
   MapOfflineTileCache,
   type MapOfflinePrefetchOptions,

@@ -8,4 +8,4 @@ export {
   geoProxyPathWithSlash,
   isSameOriginGeoProxyPath,
   absolutizeSameOriginGeoProxyPath,
-} from '@local-hosting/geokit/core/config/geo-proxy';
+} from '@local-hosting/waystone/core/config/geo-proxy';

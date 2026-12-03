@@ -12,12 +12,12 @@ permissions:
   id-token: write # npm Trusted Publishing (OIDC)
 
 concurrency:
-  group: geokit-publish-npmjs-${{ github.ref }}
+  group: waystone-publish-npmjs-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   publish:
-    name: publish @local-hosting/geokit to npmjs
+    name: publish @local-hosting/waystone to npmjs
     runs-on: ubuntu-latest
     env:
       NODE_OPTIONS: --max-old-space-size=4096

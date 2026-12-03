@@ -1,5 +1,5 @@
 /**
- * Geokit Point Component
+ * Waystone Point Component
  *
  * Creates simple geometric points/dots on the map for marking coordinates.
  * Optional glow: set glow or glow="true" for a halo behind the point (off by default). Use glow-color or leave unset to match the point color.
@@ -13,7 +13,7 @@
 import {
   normalizeCoordinatesArray,
   isValidCoordinate,
-} from '@local-hosting/geokit/core/coordinates';
+} from '@local-hosting/waystone/core/coordinates';
 import { pointEl } from './point-el';
 
 export interface PointOptions {
@@ -47,8 +47,8 @@ import {
   GKPoint,
   GeoKind,
   isUsCrosswalkLoaded,
-} from '@local-hosting/geokit/crosswalk';
-import type { DMA } from '@local-hosting/geokit/core';
+} from '@local-hosting/waystone/crosswalk';
+import type { DMA } from '@local-hosting/waystone/core';
 import {
   POINT_DMA_PROPERTY,
   POINT_DMA_REGION_PROPERTY,

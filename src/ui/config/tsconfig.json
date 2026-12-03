@@ -33,5 +33,5 @@
     "../config",
     "../scripts"
   ],
-  "extends": "../../../config/tsconfig.geokit-imports.json"
+  "extends": "../../../config/tsconfig.waystone-imports.json"
 }

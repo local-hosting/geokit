@@ -1,5 +1,5 @@
 /**
- * Geokit H3 Component
+ * Waystone H3 Component
  *
  * Displays H3 hexagon cells on the map
  *
@@ -14,7 +14,7 @@ import {
   coordinatesToH3,
   h3DiskToFeatureCollection,
   h3GetResolution,
-} from '@local-hosting/geokit/h3/map-ui';
+} from '@local-hosting/waystone/h3/map-ui';
 import { getCSSVariable } from '../../utils/theme';
 
 /** Light fill when hovering a cell whose base opacity is 0 (outline-only grids). */

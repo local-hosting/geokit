@@ -10,10 +10,10 @@ import type {
   MacroRegion,
   StateCode,
   ZipCode,
-} from '@local-hosting/geokit/core';
+} from '@local-hosting/waystone/core';
 import type { UsCrosswalkTableName } from './us/table-names';
 
-export type { DMA, GeoRef, LatLon } from '@local-hosting/geokit/core';
+export type { DMA, GeoRef, LatLon } from '@local-hosting/waystone/core';
 
 /** @deprecated Use {@link GeoRef}. */
 export type CrosswalkInput = GeoRef;

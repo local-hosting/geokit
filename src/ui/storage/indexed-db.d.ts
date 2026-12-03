@@ -1,5 +1,5 @@
 /**
- * Minimal IndexedDB helpers for geokit offline storage (browser only).
+ * Minimal IndexedDB helpers for waystone offline storage (browser only).
  */
 export declare const STATE_STORE = "mapLocalState";
 export declare const SNAPSHOT_STORE = "mapSnapshots";

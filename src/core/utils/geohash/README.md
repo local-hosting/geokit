@@ -2,6 +2,6 @@
 
 Parity Tier 1 with geokit-swift `GeoKitCore/Utils/geohash/`.
 
-Export: `geokit/geohash` or `geokit/core`.
+Export: `waystone/geohash` or `waystone/core`.
 
 See `docs/parity.md`.

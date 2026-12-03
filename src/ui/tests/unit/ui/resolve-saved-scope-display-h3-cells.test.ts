@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   resolveMapScopeHoverH3Cells,
   resolveMapScopeHoverOuterFromInner,
-} from '@local-hosting/geokit/h3/map-scope-hover-h3-cells';
+} from '@local-hosting/waystone/h3/map-scope-hover-h3-cells';
 import { resolveSavedScopeDisplayH3Cells } from '../../../map-view-scope/resolve-saved-scope-display-h3-cells';
 
 describe('resolveSavedScopeDisplayH3Cells', () => {

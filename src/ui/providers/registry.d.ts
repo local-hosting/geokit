@@ -2,7 +2,7 @@
  * UI provider registry (map backends)
  *
  * MapTiler SDK, Mapbox GL JS, etc. — rendering only.
- * HTTP geocoding/isochrones use @local-hosting/geokit/service/registry (API providers), not this registry.
+ * HTTP geocoding/isochrones use @local-hosting/waystone/service/registry (API providers), not this registry.
  */
 import type { BaseUIProvider, UIProviderConfig } from './types';
 /**
@@ -11,7 +11,7 @@ import type { BaseUIProvider, UIProviderConfig } from './types';
  *
  * @example
  * ```typescript
- * import { configure } from '@local-hosting/geokit/ui';
+ * import { configure } from '@local-hosting/waystone/ui';
  *
  * configure({
  *   maptiler: { apiKey: 'YOUR_API_KEY' },

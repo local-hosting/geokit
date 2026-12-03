@@ -15,7 +15,7 @@ if (clean.status !== 0) {
   process.exit(clean.status ?? 1);
 }
 
-const build = spawnSync('node', ['scripts/run-geokit-build.mjs', 'publish'], {
+const build = spawnSync('node', ['scripts/run-waystone-build.mjs', 'publish'], {
   cwd: root,
   stdio: 'inherit',
   env: process.env,

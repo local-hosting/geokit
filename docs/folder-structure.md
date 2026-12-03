@@ -2,7 +2,7 @@
 
 Canonical cross-platform layout. Swift mirror: [`geokit-swift/docs/folder-structure.md`](../../geokit-swift/docs/folder-structure.md).
 
-## Top level (`geokit/src/`)
+## Top level (`waystone/src/`)
 
 | Folder | Role | Swift analogue |
 |--------|------|----------------|
@@ -14,12 +14,12 @@ Canonical cross-platform layout. Swift mirror: [`geokit-swift/docs/folder-struct
 
 ```text
 src/
-├── core/           ← UTILS + contract (npm @local-hosting/geokit/core)
+├── core/           ← UTILS + contract (npm @local-hosting/waystone/core)
 │   └── src/
 │       ├── utils/    parity domains (bounds, bearing, …)
 │       └── contract/ offline + lifecycle ids
-├── h3/             ← @local-hosting/geokit/h3
-├── env/            ← @local-hosting/geokit/env
+├── h3/             ← @local-hosting/waystone/h3
+├── env/            ← @local-hosting/waystone/env
 ├── crosswalk/
 ├── formats/
 ├── ui/             ← UI (web map surface)
@@ -34,30 +34,30 @@ src/
 
 | Path | npm subpath | Swift |
 |------|-------------|--------|
-| **`utils/<domain>/`** | `@local-hosting/geokit/core/<domain>` | `GeoKitCore/Utils/<domain>/` |
-| **`contract/`** | `@local-hosting/geokit/core/contract` | `GeoKitContract/` |
+| **`utils/<domain>/`** | `@local-hosting/waystone/core/<domain>` | `GeoKitCore/Utils/<domain>/` |
+| **`contract/`** | `@local-hosting/waystone/core/contract` | `GeoKitContract/` |
 
 Mapping domains are framework-neutral and exported through stable subpaths:
 
 | Path | npm subpath | Role |
 |------|-------------|------|
-| `src/core/utils/camera/` | `@local-hosting/geokit/core/camera` | Read, compare, animate, and encode map cameras |
-| `src/core/utils/viewport/` | `@local-hosting/geokit/core/viewport` | Normalize viewport bounds and filter viewport features |
-| `src/core/utils/map-runtime/` | `@local-hosting/geokit/core/map-runtime` | Provider-neutral map document, commands, events, and headless runtime |
-| `src/core/utils/selection/` | `@local-hosting/geokit/core/selection` | Generic hover/selection state machine |
-| `src/core/utils/isochrone/` | `@local-hosting/geokit/core/isochrone` | Provider-neutral isochrone parameters and validation |
-| `src/core/utils/timeline/` | `@local-hosting/geokit/core/timeline` | Generic timeline playback primitives |
-| `src/core/utils/csv/` | `@local-hosting/geokit/core/csv` | Provider-neutral CSV serialization and browser save |
-| `src/ui/runtime.ts` | `@local-hosting/geokit/ui/runtime` | DOM/UI mounting and provider swapping around the shared runtime |
+| `src/core/utils/camera/` | `@local-hosting/waystone/core/camera` | Read, compare, animate, and encode map cameras |
+| `src/core/utils/viewport/` | `@local-hosting/waystone/core/viewport` | Normalize viewport bounds and filter viewport features |
+| `src/core/utils/map-runtime/` | `@local-hosting/waystone/core/map-runtime` | Provider-neutral map document, commands, events, and headless runtime |
+| `src/core/utils/selection/` | `@local-hosting/waystone/core/selection` | Generic hover/selection state machine |
+| `src/core/utils/isochrone/` | `@local-hosting/waystone/core/isochrone` | Provider-neutral isochrone parameters and validation |
+| `src/core/utils/timeline/` | `@local-hosting/waystone/core/timeline` | Generic timeline playback primitives |
+| `src/core/utils/csv/` | `@local-hosting/waystone/core/csv` | Provider-neutral CSV serialization and browser save |
+| `src/ui/runtime.ts` | `@local-hosting/waystone/ui/runtime` | DOM/UI mounting and provider swapping around the shared runtime |
 
 ### Other utils packages
 
 | Folder | Import |
 |--------|--------|
-| `src/h3/src/` | `@local-hosting/geokit/h3` |
-| `src/env/src/` | `@local-hosting/geokit/env` |
-| `src/crosswalk/src/` | `@local-hosting/geokit/crosswalk` |
-| `src/formats/src/` | `@local-hosting/geokit/formats` |
+| `src/h3/src/` | `@local-hosting/waystone/h3` |
+| `src/env/src/` | `@local-hosting/waystone/env` |
+| `src/crosswalk/src/` | `@local-hosting/waystone/crosswalk` |
+| `src/formats/src/` | `@local-hosting/waystone/formats` |
 
 ## UI — TypeScript (`src/ui/`)
 

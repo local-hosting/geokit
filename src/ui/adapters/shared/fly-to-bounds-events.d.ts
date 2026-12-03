@@ -1,4 +1,4 @@
-import type { Bounds } from '@local-hosting/geokit/core/types';
+import type { Bounds } from '@local-hosting/waystone/core/types';
 export declare const GK_FLY_TO_BOUNDS_EVENT = "gk-fly-to-bounds";
 export type GkFlyToBoundsDetail = {
     /** Target map/card id (e.g. market slug). Omit to broadcast. */

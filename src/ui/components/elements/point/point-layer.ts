@@ -1,5 +1,5 @@
 /**
- * Geokit Point Layer Component
+ * Waystone Point Layer Component
  *
  * Shared point layer with optional glow behind. One source, one point layer, one optional glow layer.
  * Use with explicit setData(geojson) or with child gk-point elements (call syncFromChildren() to build data from them).
@@ -12,7 +12,7 @@
 
 import { MapChildElement } from '../../map-child-element';
 import { debug } from '../../../utils/logger';
-import { convert, GKPoint, GeoKind, isUsCrosswalkLoaded } from '@local-hosting/geokit/crosswalk';
+import { convert, GKPoint, GeoKind, isUsCrosswalkLoaded } from '@local-hosting/waystone/crosswalk';
 import { POINT_DMA_PROPERTY, POINT_DMA_REGION_PROPERTY } from '../../../utils/shared-points/point-dma';
 import type { MapEvent } from '../../../providers/types';
 import {

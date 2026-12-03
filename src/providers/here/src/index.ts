@@ -1,8 +1,8 @@
-import { createKeyedPluginRegistrar, type GeokitServicePlugin } from '@local-hosting/geokit/service/plugin';
-import { resolveHereApiKey } from '@local-hosting/geokit/env/service-keys';
+import { createKeyedPluginRegistrar, type WaystoneServicePlugin } from '@local-hosting/waystone/service/plugin';
+import { resolveHereApiKey } from '@local-hosting/waystone/env/service-keys';
 import { HerePlacesService } from './here-places-service';
 
-export const herePlacesPlugin: GeokitServicePlugin = {
+export const herePlacesPlugin: WaystoneServicePlugin = {
   name: 'here-places',
   capabilities: ['placeSearch'],
   createService: () => new HerePlacesService(),

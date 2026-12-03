@@ -1,2 +1,2 @@
-/** @deprecated Import from `@local-hosting/geokit/env/primitives` instead. */
-export * from '@local-hosting/geokit/env/primitives';
+/** @deprecated Import from `@local-hosting/waystone/env/primitives` instead. */
+export * from '@local-hosting/waystone/env/primitives';

@@ -1,9 +1,9 @@
-import type { MapCameraScopeViewport } from '@local-hosting/geokit/h3/map-camera-scope-cells';
-import type { MapViewportSizePx } from '@local-hosting/geokit/h3/map-viewport-h3';
+import type { MapCameraScopeViewport } from '@local-hosting/waystone/h3/map-camera-scope-cells';
+import type { MapViewportSizePx } from '@local-hosting/waystone/h3/map-viewport-h3';
 
 import { viewScopeCells } from './resolve-map-view-scope-cells';
 
-/** Outer `<gk-h3>` / pan-lock cell: saved camera zoom when present, else geokit geo-scope parent. */
+/** Outer `<gk-h3>` / pan-lock cell: saved camera zoom when present, else waystone geo-scope parent. */
 export function resolveMapViewScopeOuterCell(
   geoScopeCell: string | null | undefined,
   scopeViewport: MapCameraScopeViewport | null | undefined,

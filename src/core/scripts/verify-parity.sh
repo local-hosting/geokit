@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-GEOKIT_ROOT="$(cd "$ROOT/../.." && pwd)"
-SWIFT_ROOT="$(cd "$GEOKIT_ROOT/../geokit-swift" && pwd)"
+WAYSTONE_ROOT="$(cd "$ROOT/../.." && pwd)"
+SWIFT_ROOT="$(cd "$WAYSTONE_ROOT/../geokit-swift" && pwd)"
 
-cd "$GEOKIT_ROOT"
+cd "$WAYSTONE_ROOT"
 node scripts/link-self-for-dev.mjs
-export NODE_PATH="${GEOKIT_ROOT}/node_modules"
+export NODE_PATH="${WAYSTONE_ROOT}/node_modules"
 yarn build:h3
 yarn build:core:bundle
 

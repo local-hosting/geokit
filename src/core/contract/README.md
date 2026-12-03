@@ -1,4 +1,4 @@
-# GeoKit contract (`geokit/contract`)
+# GeoKit contract (`waystone/contract`)
 
 Map lifecycle, static provider ids, and bootstrap. Mirrors **geokit-swift `GeoKitContract`**.
 

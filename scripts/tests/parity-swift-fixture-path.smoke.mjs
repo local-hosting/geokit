@@ -2,11 +2,11 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import {
-  assertGeokitSwiftParityFixturePath,
-  resolveGeokitSwiftParityFixturePath,
+  assertWaystoneSwiftParityFixturePath,
+  resolveWaystoneSwiftParityFixturePath,
 } from '../parity-swift-fixture-path.mjs';
 
-const path = resolveGeokitSwiftParityFixturePath();
+const path = resolveWaystoneSwiftParityFixturePath();
 assert.match(path, /geokit-swift\/Tests\/GeoKitCoreTests\/Fixtures\/parity-fixtures\.json$/);
-assert.ok(existsSync(assertGeokitSwiftParityFixturePath()));
+assert.ok(existsSync(assertWaystoneSwiftParityFixturePath()));
 console.log('parity-swift-fixture-path: ok');

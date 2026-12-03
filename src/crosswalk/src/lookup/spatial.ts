@@ -1,10 +1,10 @@
 import type { MultiPolygon, Polygon } from 'geojson';
-import { pointInGeometry } from '@local-hosting/geokit/core';
+import { pointInGeometry } from '@local-hosting/waystone/core';
 import {
   joinCellMapToPolygon,
   type JoinCellMapToPolygonOptions,
-} from '@local-hosting/geokit/h3';
-import { GKH3, GKPoint } from '@local-hosting/geokit/core';
+} from '@local-hosting/waystone/h3';
+import { GKH3, GKPoint } from '@local-hosting/waystone/core';
 import { GeoKind } from '../geo-kind.js';
 import { getUsCrosswalkTables, requireUsCrosswalkLookups } from '../load/registry';
 import { crosswalk } from './crosswalk';

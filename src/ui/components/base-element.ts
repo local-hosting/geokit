@@ -5,12 +5,12 @@
  * Handles provider integration, lifecycle management, and common utilities
  */
 
-import { getBounds, boundsToObject } from '@local-hosting/geokit/core/bounds';
+import { getBounds, boundsToObject } from '@local-hosting/waystone/core/bounds';
 import { getUIProvider, getUIProviderByName } from '../providers/registry';
-import { getServiceForCapability } from '@local-hosting/geokit/service/registry';
+import { getServiceForCapability } from '@local-hosting/waystone/service/registry';
 import { debug } from '../utils/logger';
 import type { BaseUIProvider, MapInstance, MapEvent } from '../providers/types';
-import type { ServiceCapability } from '@local-hosting/geokit/service/types';
+import type { ServiceCapability } from '@local-hosting/waystone/service/types';
 import {
   addControlToMapInstance,
   mapSupportsAddControl,
@@ -795,7 +795,7 @@ export class BaseElement extends HTMLElement {
   }
 
   /**
-   * Utility: Calculate bounds from coordinates using geokit
+   * Utility: Calculate bounds from coordinates using waystone
    */
   protected calculateBounds(coordinates: number[][]): any {
     if (!coordinates || coordinates.length === 0) {

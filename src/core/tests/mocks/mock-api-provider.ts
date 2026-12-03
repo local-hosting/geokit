@@ -8,7 +8,7 @@ import type {
   PlaceSearchResult,
   ReverseGeocodeOptions,
   ReverseGeocodeResult,
-} from '@local-hosting/geokit/service/types';
+} from '@local-hosting/waystone/service/types';
 import { polygonAroundPoint } from '../fixtures/geojson';
 
 export type MockIsochroneOptions = {

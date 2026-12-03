@@ -2,8 +2,8 @@ import {
   resolveMapScopeHoverH3Cells,
   resolveMapScopeHoverOuterFromInner,
   type MapScopeHoverH3Cells,
-} from '@local-hosting/geokit/h3/map-scope-hover-h3-cells';
-import type { MapCameraScopeViewport } from '@local-hosting/geokit/h3/map-camera-scope-cells';
+} from '@local-hosting/waystone/h3/map-scope-hover-h3-cells';
+import type { MapCameraScopeViewport } from '@local-hosting/waystone/h3/map-camera-scope-cells';
 
 /** Committed map scope overlays — saved inner from locker + matching hover outer parent. */
 export function resolveSavedScopeDisplayH3Cells(

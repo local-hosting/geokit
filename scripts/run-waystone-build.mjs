@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Run ordered yarn build phases from geokit-build-phases.json (`full` | `publish`).
+ * Run ordered yarn build phases from waystone-build-phases.json (`full` | `publish`).
  */
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -9,7 +9,7 @@ import { join } from 'node:path';
 const root = process.cwd();
 const mode = (process.argv[2] ?? 'full').trim();
 const phases = JSON.parse(
-  readFileSync(join(root, 'scripts/geokit-build-phases.json'), 'utf8'),
+  readFileSync(join(root, 'scripts/waystone-build-phases.json'), 'utf8'),
 );
 const steps = phases[mode];
 if (!Array.isArray(steps)) {

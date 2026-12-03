@@ -3,7 +3,7 @@
  *
  * Types and base class for UI providers (map rendering)
  */
-import type { MapCapability } from '@local-hosting/geokit/core/map-runtime';
+import type { MapCapability } from '@local-hosting/waystone/core/map-runtime';
 
 /**
  * Base provider configuration

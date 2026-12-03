@@ -7,10 +7,10 @@
  * Heavy / interaction-only elements are excluded to keep the initial
  * bundle lean.  Import them from their dedicated entry points:
  *
- *   import '@local-hosting/geokit/ui/elements-lite/register';
- *   import { PopupElement }         from '@local-hosting/geokit/ui/elements/popup';
- *   import { MapCollectionElement } from '@local-hosting/geokit/ui/elements/map-collection';
- *   await import('@local-hosting/geokit/ui/elements/isochrone');
+ *   import '@local-hosting/waystone/ui/elements-lite/register';
+ *   import { PopupElement }         from '@local-hosting/waystone/ui/elements/popup';
+ *   import { MapCollectionElement } from '@local-hosting/waystone/ui/elements/map-collection';
+ *   await import('@local-hosting/waystone/ui/elements/isochrone');
  */
 export * from './providers/types';
 export * from './providers/registry';
@@ -26,4 +26,4 @@ export * from './utils/geojson-source-options';
 export * from './utils/fill-antialias';
 export * from './utils/theme';
 export * from './utils/logger';
-export { getFeatureId } from '@local-hosting/geokit/core/geojson';
+export { getFeatureId } from '@local-hosting/waystone/core/geojson';

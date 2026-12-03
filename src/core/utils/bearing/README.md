@@ -2,6 +2,6 @@
 
 Parity Tier 1 with geokit-swift `GeoKitCore/Utils/bearing/`.
 
-Export: `geokit/bearing` or `geokit/core`.
+Export: `waystone/bearing` or `waystone/core`.
 
 See `docs/parity.md`.

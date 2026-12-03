@@ -1,7 +1,7 @@
 {
-  "name": "@local-hosting/geokit-h3",
+  "name": "@local-hosting/waystone-h3",
   "version": "0.1.0",
-  "description": "H3 hex grid geometry utilities for Geokit",
+  "description": "H3 hex grid geometry utilities for Waystone",
   "license": "MPL-2.0",
   "type": "module",
   "sideEffects": false,
@@ -43,6 +43,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/local-hosting/geokit.git"
+    "url": "git+https://github.com/local-hosting/waystone.git"
   }
 }

@@ -1,7 +1,7 @@
 {
-  "name": "@local-hosting/geokit-maptiler",
+  "name": "@local-hosting/waystone-maptiler",
   "version": "0.1.0",
-  "description": "MapTiler geocoding plugin for geokit",
+  "description": "MapTiler geocoding plugin for waystone",
   "license": "MPL-2.0",
   "type": "module",
   "exports": {
@@ -17,7 +17,7 @@
     "build": "tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json"
   },
   "peerDependencies": {
-    "@local-hosting/geokit-core": ">=0.2.33",
-    "@local-hosting/geokit-service": ">=0.1.0"
+    "@local-hosting/waystone-core": ">=0.2.33",
+    "@local-hosting/waystone-service": ">=0.1.0"
   }
 }

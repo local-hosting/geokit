@@ -1,5 +1,5 @@
 import type { MapUiProviderId } from './types/map-provider';
-import type { GeokitEnv } from './types/env';
+import type { WaystoneEnv } from './types/env';
 import {
   MAPBOX_KEY_KEYS,
   MAP_GENERIC_API_KEY_KEYS,
@@ -10,7 +10,7 @@ import {
 } from './types/env';
 import { firstEnv, readRuntimeEnv } from './primitives';
 
-export type MapProviderEnv = GeokitEnv;
+export type MapProviderEnv = WaystoneEnv;
 
 const MAP_UI_PROVIDER_IDS: readonly MapUiProviderId[] = ['maptiler', 'mapbox', 'protomaps'];
 
@@ -24,26 +24,26 @@ function isMapUiProviderId(value: string): value is MapUiProviderId {
   return (MAP_UI_PROVIDER_IDS as readonly string[]).includes(value);
 }
 
-export function resolveMaptilerKeyFromEnv(env: GeokitEnv = readRuntimeEnv()): string | undefined {
+export function resolveMaptilerKeyFromEnv(env: WaystoneEnv = readRuntimeEnv()): string | undefined {
   return firstEnv(env, MAPTILER_KEY_KEYS);
 }
 
-export function resolveMapboxKeyFromEnv(env: GeokitEnv = readRuntimeEnv()): string | undefined {
+export function resolveMapboxKeyFromEnv(env: WaystoneEnv = readRuntimeEnv()): string | undefined {
   return firstEnv(env, MAPBOX_KEY_KEYS);
 }
 
-export function resolveProtomapsKeyFromEnv(env: GeokitEnv = readRuntimeEnv()): string | undefined {
+export function resolveProtomapsKeyFromEnv(env: WaystoneEnv = readRuntimeEnv()): string | undefined {
   return firstEnv(env, PROTOMAPS_KEY_KEYS);
 }
 
 export function resolveMapGenericApiKeyFromEnv(
-  env: GeokitEnv = readRuntimeEnv()
+  env: WaystoneEnv = readRuntimeEnv()
 ): string | undefined {
   return firstEnv(env, MAP_GENERIC_API_KEY_KEYS);
 }
 
 export function resolveMapProviderIdFromEnv(
-  env: GeokitEnv = readRuntimeEnv(),
+  env: WaystoneEnv = readRuntimeEnv(),
   options?: { providerHint?: string }
 ): MapUiProviderId {
   const hint = normalizeProviderHint(options?.providerHint);
@@ -51,7 +51,7 @@ export function resolveMapProviderIdFromEnv(
 
   if (raw) {
     if (isMapUiProviderId(raw)) return raw;
-    throw new Error(`Unknown map provider "${raw}". Set GEOKIT_MAP_PROVIDER to a supported value.`);
+    throw new Error(`Unknown map provider "${raw}". Set WAYSTONE_MAP_PROVIDER to a supported value.`);
   }
 
   const maptilerKey = resolveMaptilerKeyFromEnv(env);
@@ -71,7 +71,7 @@ export function resolveMapProviderIdFromEnv(
 }
 
 export function resolveMapApiKeyFromEnv(
-  env: GeokitEnv = readRuntimeEnv(),
+  env: WaystoneEnv = readRuntimeEnv(),
   providerId: MapUiProviderId
 ): string {
   const generic = resolveMapGenericApiKeyFromEnv(env);
@@ -91,7 +91,7 @@ export function resolveMapApiKeyFromEnv(
 }
 
 export function resolveMapRefererFromEnv(
-  env: GeokitEnv = readRuntimeEnv(),
+  env: WaystoneEnv = readRuntimeEnv(),
   mapHostBaseUrl?: string
 ): string | undefined {
   const explicit = firstEnv(env, MAP_REFERER_KEYS);
@@ -106,7 +106,7 @@ export function resolveMapRefererFromEnv(
   }
 }
 
-export function resolveDedicatedMapKeysFromEnv(env: GeokitEnv = readRuntimeEnv()): {
+export function resolveDedicatedMapKeysFromEnv(env: WaystoneEnv = readRuntimeEnv()): {
   maptilerKey?: string;
   mapboxKey?: string;
   protomapsKey?: string;

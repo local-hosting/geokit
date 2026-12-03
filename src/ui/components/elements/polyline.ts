@@ -1,5 +1,5 @@
 /**
- * Geokit Polyline Component
+ * Waystone Polyline Component
  *
  * Displays line/path shapes on the map with customizable styling
  *
@@ -8,11 +8,11 @@
  */
 
 import { MapChildElement } from '../map-child-element';
-import { normalizeCoordinatesArray } from '@local-hosting/geokit/core/coordinates';
-import { lineLengthMeters } from '@local-hosting/geokit/core';
-import { getBounds } from '@local-hosting/geokit/core/bounds';
+import { normalizeCoordinatesArray } from '@local-hosting/waystone/core/coordinates';
+import { lineLengthMeters } from '@local-hosting/waystone/core';
+import { getBounds } from '@local-hosting/waystone/core/bounds';
 import { getCSSVariable } from '../../utils/theme';
-import type { Bounds } from '@local-hosting/geokit/core/types';
+import type { Bounds } from '@local-hosting/waystone/core/types';
 import type { MapEvent } from '../../providers/types';
 
 export interface PolylineOptions {

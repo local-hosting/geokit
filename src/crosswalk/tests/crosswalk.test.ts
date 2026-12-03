@@ -4,7 +4,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadUsCrosswalkSync } from '../src/load/load';
 import { convert, geohashForZip, h3ForZip, crosswalk, zipsInDma, GKPoint, GKZip, GKDMA, GKH3, GKGeohash, GKPlace } from '../src/index.ts';
-import { GeoKind, type DMA } from '@local-hosting/geokit/core';
+import { GeoKind, type DMA } from '@local-hosting/waystone/core';
 import { ensureH3Projection } from '../src/h3/project';
 import { loadUsCrosswalk, resetCrosswalkForTest } from '../src/load/load';
 import {
@@ -16,7 +16,7 @@ import {
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 
-describe('@local-hosting/geokit/crosswalk', () => {
+describe('@local-hosting/waystone/crosswalk', () => {
   it('loads US tables and crosswalks Indianapolis', async () => {
     loadUsCrosswalkSync();
     await ensureH3Projection();
@@ -154,21 +154,21 @@ describe('@local-hosting/geokit/crosswalk', () => {
 });
 
 describe('crosswalk guard', () => {
-  it('only imports allowed @local-hosting/geokit/core subpaths in src', () => {
+  it('only imports allowed @local-hosting/waystone/core subpaths in src', () => {
     const srcDir = join(ROOT, '../src');
     const files = walk(srcDir);
-    const allowedCoreImports = /^@local-hosting\/geokit\/core(?:\/(?:containment|geohash))?$/;
+    const allowedCoreImports = /^@local-hosting\/waystone\/core(?:\/(?:containment|geohash))?$/;
     for (const file of files) {
       if (!file.endsWith('.ts')) continue;
       const text = readFileSync(file, 'utf8');
-      const imports = [...text.matchAll(/from ['"](@local-hosting\/geokit\/core(?:\/[^'"]+)?)['"]/g)].map((m) => m[1]);
+      const imports = [...text.matchAll(/from ['"](@local-hosting\/waystone\/core(?:\/[^'"]+)?)['"]/g)].map((m) => m[1]);
       for (const specifier of imports) {
         expect(specifier).toMatch(allowedCoreImports);
       }
     }
   });
 
-  it('package.json has only workspace geokit runtime dependencies', () => {
+  it('package.json has only workspace waystone runtime dependencies', () => {
     const pkg = JSON.parse(readFileSync(join(ROOT, '../package.json'), 'utf8'));
     expect(pkg.dependencies ?? {}).toEqual({});
   });

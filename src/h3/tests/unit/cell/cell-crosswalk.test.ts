@@ -4,7 +4,7 @@ import {
   invertCellMap,
   keyToParentCell,
   rollupCellMap,
-} from '@local-hosting/geokit/h3';
+} from '@local-hosting/waystone/h3';
 
 const RES = 5;
 

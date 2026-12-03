@@ -1,5 +1,5 @@
 /**
- * Geokit Popup Component
+ * Waystone Popup Component
  *
  * Creates styled popups for displaying information on maps.
  * Works with both MapTiler (MapLibre GL JS) and Mapbox GL JS providers.
@@ -18,7 +18,7 @@ import type {
   StyledPopupOptions,
   PointPopupProperties,
   PopupContentOptions,
-} from '@local-hosting/geokit/core/types';
+} from '@local-hosting/waystone/core/types';
 import { injectPopupStyles } from './popup-styles';
 import { buildPopupContent, buildPopupContentGeneric } from './popup-content';
 import {
@@ -43,7 +43,7 @@ export type {
   PopupTag,
   PopupAction,
   PopupContentOptions,
-} from '@local-hosting/geokit/core/types';
+} from '@local-hosting/waystone/core/types';
 
 export class PopupElement extends MapChildElement {
   static observedAttributes = ['lat', 'lng', 'content', 'anchor', 'offset', 'close-button'];

@@ -19,9 +19,9 @@
  */
 
 import type { MapInstance } from '../../providers/types';
-import type { Feature } from '@local-hosting/geokit/core/types';
-import type { IsochroneOptions } from '@local-hosting/geokit/service/types';
-import { getServiceForCapability } from '@local-hosting/geokit/service/registry';
+import type { Feature } from '@local-hosting/waystone/core/types';
+import type { IsochroneOptions } from '@local-hosting/waystone/service/types';
+import { getServiceForCapability } from '@local-hosting/waystone/service/registry';
 import {
   bindMapDocumentVisibilityGpu,
   resolveMapPixelRatio,

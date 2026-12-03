@@ -7,8 +7,8 @@ import type {
   MapCameraFrame,
   MapLocalPersistScope,
   MapLocalState,
-} from '@local-hosting/geokit/core/contract/offline';
-import { MapOfflineDefaults } from '@local-hosting/geokit/core/contract/offline';
+} from '@local-hosting/waystone/core/contract/offline';
+import { MapOfflineDefaults } from '@local-hosting/waystone/core/contract/offline';
 import {
   SNAPSHOT_STORE,
   STATE_STORE,
@@ -44,7 +44,7 @@ const memoryStates = new Map<string, MapLocalState>();
 const memorySnapshots = new Map<string, MapSnapshotRecord>();
 
 function sessionStateKey(mapId: string): string {
-  return `geokit.map.local.state.${mapId}`;
+  return `waystone.map.local.state.${mapId}`;
 }
 
 function snapshotKey(mapId: string, providerHint?: string): string {

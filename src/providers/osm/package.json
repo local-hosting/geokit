@@ -1,7 +1,7 @@
 {
-  "name": "@local-hosting/geokit-osm",
+  "name": "@local-hosting/waystone-osm",
   "version": "0.1.0",
-  "description": "OpenStreetMap place search plugin for geokit",
+  "description": "OpenStreetMap place search plugin for waystone",
   "license": "MPL-2.0",
   "type": "module",
   "exports": {
@@ -16,7 +16,7 @@
     "test": "yarn run -T vitest run --config ../../config/vitest.plugin.config.ts"
   },
   "peerDependencies": {
-    "@local-hosting/geokit-core": ">=0.2.33",
-    "@local-hosting/geokit-service": ">=0.1.0"
+    "@local-hosting/waystone-core": ">=0.2.33",
+    "@local-hosting/waystone-service": ">=0.1.0"
   }
 }

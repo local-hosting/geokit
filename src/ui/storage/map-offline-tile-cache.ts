@@ -6,14 +6,14 @@ import type {
   MapOfflineCoverage,
   MapOfflinePolicy,
   MapOfflinePrefetchRequest,
-} from '@local-hosting/geokit/core/contract/offline';
+} from '@local-hosting/waystone/core/contract/offline';
 import {
   buildOfflineTileUrl,
   enumerateOfflineTileCoordinates,
   resolveOfflineCoverage,
   validateOfflinePrefetchRequest,
-} from '@local-hosting/geokit/core/contract/offline';
-import { MapOfflineDefaults } from '@local-hosting/geokit/core/contract/offline';
+} from '@local-hosting/waystone/core/contract/offline';
+import { MapOfflineDefaults } from '@local-hosting/waystone/core/contract/offline';
 import {
   OFFLINE_REGIONS_STORE,
   idbDelete,
@@ -22,7 +22,7 @@ import {
   idbPut,
 } from './indexed-db';
 
-export const TILE_CACHE_NAME = 'geokit-tiles-v1';
+export const TILE_CACHE_NAME = 'waystone-tiles-v1';
 const DEFAULT_CONCURRENCY = 8;
 
 export interface OfflineRegionRecord {

@@ -15,7 +15,7 @@ Interim publish: package-export plugin loaders with `@vite-ignore` (insufficient
 Supply-chain and install surface (Socket / npm dependency graph):
 
 - **Optional peers** (install when you use the feature): `mapbox-gl`, `@maptiler/sdk`, `@protomaps/basemaps`, `@turf/buffer`.
-- Default runtime install keeps **MapLibre** + **pmtiles** and the slim **@turf/\*** set used by `@local-hosting/geokit/core/turf`.
+- Default runtime install keeps **MapLibre** + **pmtiles** and the slim **@turf/\*** set used by `@local-hosting/waystone/core/turf`.
 - Removed unused npm deps: **`shapefile`** (and transitive **`text-encoding`**), **`@turf/boolean-contains`**, **`@turf/convex`**.
 - **`@types/geojson`** is no longer a published runtime dependency.
 - CI: `check-turf-deps` and `check-map-provider-deps` keep manifests aligned with imports.

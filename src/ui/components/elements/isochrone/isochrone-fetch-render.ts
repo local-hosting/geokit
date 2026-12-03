@@ -1,5 +1,5 @@
 /**
- * Geokit Isochrone Component
+ * Waystone Isochrone Component
  *
  * Displays isochrone (travel time) polygons on the map
  * Supports both smooth polygon rendering and H3 hexagon rendering
@@ -10,7 +10,7 @@
  */
 
 import { MapChildElement } from '../../map-child-element';
-import { getServiceForCapability } from '@local-hosting/geokit/service/registry';
+import { getServiceForCapability } from '@local-hosting/waystone/service/registry';
 import { debug } from '../../../utils/logger';
 import { getCSSVariable, getCSSVariableNumber } from '../../../utils/theme';
 import { getIsochroneCacheKey } from './isochrone-fetch';

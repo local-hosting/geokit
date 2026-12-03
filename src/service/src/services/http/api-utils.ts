@@ -7,7 +7,7 @@
  * - 429 rate-limit retry with exponential backoff
  */
 
-import { delay } from '@local-hosting/geokit/core/utils/retry';
+import { delay } from '@local-hosting/waystone/core/utils/retry';
 
 // ---------------------------------------------------------------------------
 // API key validation
