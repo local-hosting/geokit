@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Turf packages in package.json must match imports under src/core/src/utils/turf/deps/
+ * Turf packages in package.json must match imports under src/core/utils/turf/deps/
  * and optional @turf/buffer from buffer-turf.ts (optional peer + dev — not a runtime dependency).
  */
 import { readFileSync, readdirSync } from 'node:fs';
@@ -8,8 +8,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const depsDir = join(root, 'src/core/src/utils/turf/deps');
-const bufferTurf = join(root, 'src/core/src/utils/buffer/buffer-turf.ts');
+const depsDir = join(root, 'src/core/utils/turf/deps');
+const bufferTurf = join(root, 'src/core/utils/buffer/buffer-turf.ts');
 const forbiddenPath = join(depsDir, 'browser-forbidden.ts');
 
 const OPTIONAL_RUNTIME_PEERS = new Set(['@turf/buffer']);

@@ -30,12 +30,25 @@ src/
 
 ## Utils — TypeScript detail
 
-### `src/core/src/`
+### `src/core/`
 
 | Path | npm subpath | Swift |
 |------|-------------|--------|
 | **`utils/<domain>/`** | `@local-hosting/geokit/core/<domain>` | `GeoKitCore/Utils/<domain>/` |
 | **`contract/`** | `@local-hosting/geokit/core/contract` | `GeoKitContract/` |
+
+Mapping domains are framework-neutral and exported through stable subpaths:
+
+| Path | npm subpath | Role |
+|------|-------------|------|
+| `src/core/utils/camera/` | `@local-hosting/geokit/core/camera` | Read, compare, animate, and encode map cameras |
+| `src/core/utils/viewport/` | `@local-hosting/geokit/core/viewport` | Normalize viewport bounds and filter viewport features |
+| `src/core/utils/map-runtime/` | `@local-hosting/geokit/core/map-runtime` | Provider-neutral map document, commands, events, and headless runtime |
+| `src/core/utils/selection/` | `@local-hosting/geokit/core/selection` | Generic hover/selection state machine |
+| `src/core/utils/isochrone/` | `@local-hosting/geokit/core/isochrone` | Provider-neutral isochrone parameters and validation |
+| `src/core/utils/timeline/` | `@local-hosting/geokit/core/timeline` | Generic timeline playback primitives |
+| `src/core/utils/csv/` | `@local-hosting/geokit/core/csv` | Provider-neutral CSV serialization and browser save |
+| `src/ui/runtime.ts` | `@local-hosting/geokit/ui/runtime` | DOM/UI mounting and provider swapping around the shared runtime |
 
 ### Other utils packages
 
@@ -50,7 +63,7 @@ src/
 
 | Path | Role | Swift |
 |------|------|--------|
-| **`src/ui/src/`** | `gk-*` sources, `elements-lite`, facades | `GeoKitUI/Components/`, `Bootstrap/`, `Utils/` |
+| **`src/ui/`** | `gk-*` sources, `elements-lite`, facades | `GeoKitUI/Components/`, `Bootstrap/`, `Utils/` |
 | **`config/`** | Build/test config for UI slice | — |
 
 **Rule:** Geo math and offline **policy numbers** live under **`core/`**. **Rendering and lifecycle** live under **`ui/`** or **`providers/*/ui`**.

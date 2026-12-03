@@ -3,8 +3,8 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   GK_ROUNDED_RECT_MARKER_IMAGE_ID,
   registerRoundedRectMarkerImage,
-} from '../../../src/utils/paint/shared-point-rounded-body';
-import { GK_ROUNDED_RECT_SHADOW_IMAGE_ID } from '../../../src/utils/paint/shared-point-rounded-shadow';
+} from '../../../utils/paint/shared-point-rounded-body';
+import { GK_ROUNDED_RECT_SHADOW_IMAGE_ID } from '../../../utils/paint/shared-point-rounded-shadow';
 
 describe('registerRoundedRectMarkerImage', () => {
   it('replaces an existing styleimagemissing placeholder instead of keeping the black 1×1', () => {

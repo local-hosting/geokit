@@ -7,7 +7,7 @@ import {
 } from '../../src/h3/src/viewport/viewport.ts';
 import { compactH3CellId } from '../../src/h3/src/cell/cell-id.ts';
 import { mapViewportBounds } from '../../src/h3/src/viewport/map-viewport.ts';
-import { buildOpacityWithHoverExpression } from '../../src/ui/src/utils/feature-state-hover.ts';
+import { buildOpacityWithHoverExpression } from '../../src/ui/utils/feature-state-hover.ts';
 
 const mapElement = document.getElementById('h3-viewport-map');
 const resolutionInput = document.getElementById('resolution');

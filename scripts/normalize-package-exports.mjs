@@ -10,8 +10,8 @@ import { fileURLToPath } from 'node:url';
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 const ROOT_DIST_ROOTS = [
-  { src: 'src/core/src/', dist: 'src/core/dist/esm/', cjs: 'src/core/dist/cjs/' },
-  { src: 'src/ui/src/', dist: 'src/ui/dist/esm/', cjs: 'src/ui/dist/cjs/' },
+  { src: 'src/core/', dist: 'src/core/dist/esm/', cjs: 'src/core/dist/cjs/' },
+  { src: 'src/ui/', dist: 'src/ui/dist/esm/', cjs: 'src/ui/dist/cjs/' },
   { src: 'src/env/src/', dist: 'src/env/dist/esm/', cjs: 'src/env/dist/cjs/' },
   { src: 'src/service/src/', dist: 'src/service/dist/esm/', cjs: 'src/service/dist/cjs/' },
   { src: 'src/h3/src/', dist: 'src/h3/dist/esm/', cjs: 'src/h3/dist/cjs/' },

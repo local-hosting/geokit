@@ -10,7 +10,7 @@ import {
   boundsArea,
   boundsAreaKm,
   boundsAreaMiles,
-} from '../../../src/utils/area';
+} from '../../../utils/area';
 
 describe('area', () => {
   describe('polygonArea', () => {

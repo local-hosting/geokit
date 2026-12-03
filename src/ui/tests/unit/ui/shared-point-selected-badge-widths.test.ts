@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { buildFloatingBadgeSelectedChromeSpec } from '../../../src/utils/markers/marker-selection-chrome';
+import { buildFloatingBadgeSelectedChromeSpec } from '../../../utils/markers/marker-selection-chrome';
 import {
   resolveSharedPointFloatingBadgeTokens,
   sharedPointFloatingBadgeOuterStrokeWidthExpression,
   sharedPointFloatingBadgeRingWidthExpression,
-} from '../../../src/utils/shared-point-paint';
+} from '../../../utils/shared-point-paint';
 
 function setVars(vars: Record<string, string>): void {
   for (const [name, value] of Object.entries(vars)) {

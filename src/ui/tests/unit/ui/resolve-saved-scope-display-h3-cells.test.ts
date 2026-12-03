@@ -4,7 +4,7 @@ import {
   resolveMapScopeHoverH3Cells,
   resolveMapScopeHoverOuterFromInner,
 } from '@local-hosting/geokit/h3/map-scope-hover-h3-cells';
-import { resolveSavedScopeDisplayH3Cells } from '../../../src/map-view-scope/resolve-saved-scope-display-h3-cells';
+import { resolveSavedScopeDisplayH3Cells } from '../../../map-view-scope/resolve-saved-scope-display-h3-cells';
 
 describe('resolveSavedScopeDisplayH3Cells', () => {
   const viewport = { center: [-84.9, 35.4] as const, zoom: 10 };

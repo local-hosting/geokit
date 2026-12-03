@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { SHARED_POINT_FLOATING_BADGE_FILL } from '../../../src/utils/paint/shared-point-paint';
-import { badgePreset, createBadgeMarker } from '../../../src/utils/markers/badge';
+import { SHARED_POINT_FLOATING_BADGE_FILL } from '../../../utils/paint/shared-point-paint';
+import { badgePreset, createBadgeMarker } from '../../../utils/markers/badge';
 
 describe('badge marker', () => {
   const ids = {

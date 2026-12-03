@@ -4,8 +4,8 @@ import {
   embedPointScaleFromHeight,
   resolveEmbedPointScale,
   scaleSharedPointPaintForEmbed,
-} from '../../../src/utils/embed-point-scale';
-import type { ApplySharedPointPaintOptions } from '../../../src/utils/shared-point-paint';
+} from '../../../utils/embed-point-scale';
+import type { ApplySharedPointPaintOptions } from '../../../utils/shared-point-paint';
 
 describe('embedPointScaleFromHeight', () => {
   it('returns 1 at or above reference height', () => {

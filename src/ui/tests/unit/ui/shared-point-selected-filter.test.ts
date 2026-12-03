@@ -2,11 +2,11 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   sharedPointCircleBodyFilter,
   sharedPointCombineLayerFilters,
-} from '../../../src/utils/markers/marker-shape';
+} from '../../../utils/markers/marker-shape';
 import {
   sharedPointExcludeFeatureIdFilter,
   syncSharedPointSelectedLayerFilter,
-} from '../../../src/utils/paint/shared-point-paint';
+} from '../../../utils/paint/shared-point-paint';
 
 describe('syncSharedPointSelectedLayerFilter', () => {
   it('filters the selected feature off resting badge bodies (selection source draws settle)', () => {

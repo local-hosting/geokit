@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-const uiSrc = resolve(import.meta.dirname, '../../../src');
+const uiSrc = resolve(import.meta.dirname, '../../../');
 
 function read(rel: string): string {
   return readFileSync(resolve(uiSrc, rel), 'utf8');

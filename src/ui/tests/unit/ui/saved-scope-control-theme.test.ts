@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
 const themeCss = readFileSync(
-  join(dirname(fileURLToPath(import.meta.url)), '../../../src/theme.css'),
+  join(dirname(fileURLToPath(import.meta.url)), '../../../theme.css'),
   'utf8',
 )
 

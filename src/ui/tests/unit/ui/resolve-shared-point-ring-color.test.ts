@@ -1,7 +1,7 @@
 /** @vitest-environment happy-dom */
 import { describe, expect, it } from 'vitest';
-import { resolveSharedPointRingColor } from '../../../src/utils/layers/styles/shared-point/selection';
-import { sharedPointFloatingBadgeRestingColor } from '../../../src/utils/paint/shared-point-paint';
+import { resolveSharedPointRingColor } from '../../../utils/layers/styles/shared-point/selection';
+import { sharedPointFloatingBadgeRestingColor } from '../../../utils/paint/shared-point-paint';
 
 describe('resolveSharedPointRingColor', () => {
   it('prefers the vivid key over a hover-washed _color', () => {

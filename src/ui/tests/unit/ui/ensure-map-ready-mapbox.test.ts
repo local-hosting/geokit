@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const source = readFileSync(
-  resolve(import.meta.dirname, '../../../src/bootstrap/ensure-map-ready.ts'),
+  resolve(import.meta.dirname, '../../../bootstrap/ensure-map-ready.ts'),
   'utf8'
 );
 

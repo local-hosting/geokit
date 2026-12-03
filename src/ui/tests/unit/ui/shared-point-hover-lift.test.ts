@@ -1,6 +1,6 @@
 /** @vitest-environment happy-dom */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ensureSharedPointHoverLayers } from '../../../src/utils/layers/styles/shared-point-layers';
+import { ensureSharedPointHoverLayers } from '../../../utils/layers/styles/shared-point-layers';
 
 describe('floating-badge per-feature hover', () => {
   beforeEach(() => {

@@ -8,9 +8,9 @@ import {
   perimeterMeters,
   perimeterKm,
   perimeterMiles,
-} from '../../../src/utils/length';
-import { haversine } from '../../../src/utils/distance';
-import type { Polygon } from '../../../src/utils/types';
+} from '../../../utils/length';
+import { haversine } from '../../../utils/distance';
+import type { Polygon } from '../../../utils/types';
 
 describe('length', () => {
   describe('lineLength', () => {

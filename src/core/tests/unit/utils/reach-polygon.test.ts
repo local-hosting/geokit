@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { reachPolygon } from '../../../src/utils/logistics/reach-polygon';
+import { reachPolygon } from '../../../utils/logistics/reach-polygon';
 
 describe('reachPolygon', () => {
   it('builds a radius buffer polygon', () => {

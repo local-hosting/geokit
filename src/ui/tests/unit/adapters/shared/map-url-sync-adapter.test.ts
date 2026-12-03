@@ -3,7 +3,7 @@ import {
   bindMapMoveendUrlSync,
   clampMapZoom,
   sanitizeMapHashFlatView,
-} from '../../../../src/components/elements/map/map-url-sync';
+} from '../../../../components/elements/map/map-url-sync';
 
 describe('map url sync helpers', () => {
   it('clampMapZoom respects min and max navigation limits', () => {

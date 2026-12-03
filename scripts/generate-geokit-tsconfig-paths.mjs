@@ -7,8 +7,8 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const packageJson = JSON.parse(readFileSync(join(repoRoot, 'package.json'), 'utf8'));
 
 const DIST_TO_SRC = [
-  { dist: 'src/core/dist/esm/', src: 'src/core/src/' },
-  { dist: 'src/ui/dist/esm/', src: 'src/ui/src/' },
+  { dist: 'src/core/dist/esm/', src: 'src/core/' },
+  { dist: 'src/ui/dist/esm/', src: 'src/ui/' },
   { dist: 'src/env/dist/esm/', src: 'src/env/src/' },
   { dist: 'src/service/dist/esm/', src: 'src/service/src/' },
   { dist: 'src/h3/dist/esm/', src: 'src/h3/src/' },

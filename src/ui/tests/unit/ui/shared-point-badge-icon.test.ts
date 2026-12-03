@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { styleImageLayoutPixels } from '../../../src/utils/map-surface/map-style-images';
-import { SHARED_POINT_FLOATING_BADGE_RADIUS_EXPRESSION } from '../../../src/utils/paint/shared-point-paint';
+import { styleImageLayoutPixels } from '../../../utils/map-surface/map-style-images';
+import { SHARED_POINT_FLOATING_BADGE_RADIUS_EXPRESSION } from '../../../utils/paint/shared-point-paint';
 import {
   SHARED_POINT_BADGE_ICON_DISK_FILL,
   SHARED_POINT_BADGE_ICON_PROPERTY,
@@ -10,7 +10,7 @@ import {
   registerBadgeIconImage,
   sharedPointPointBadgeIconLayerId,
   sharedPointSelectionBadgeIconLayerId,
-} from '../../../src/utils/paint/shared-point-badge-icon';
+} from '../../../utils/paint/shared-point-badge-icon';
 
 describe('shared point badge icon', () => {
   it('registers an image via removeImage then addImage when replacing', () => {

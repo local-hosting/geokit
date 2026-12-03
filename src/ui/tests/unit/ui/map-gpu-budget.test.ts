@@ -6,7 +6,7 @@ import {
   mapGpuCreateOptions,
   resolveMapPixelRatio,
   setMapGpuPaused,
-} from '../../../src/utils/map-surface/map-gpu-budget';
+} from '../../../utils/map-surface/map-gpu-budget';
 
 describe('map GPU / memory budget', () => {
   afterEach(() => {

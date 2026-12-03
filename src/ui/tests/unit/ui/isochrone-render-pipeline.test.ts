@@ -1,10 +1,10 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { isochroneFeatureCollection } from '../../fixtures/geojson';
-import { prepareIsochroneDisplayData } from '../../../src/components/elements/isochrone/isochrone-render-pipeline';
+import { prepareIsochroneDisplayData } from '../../../components/elements/isochrone/isochrone-render-pipeline';
 
 const convertMock = vi.fn();
 
-vi.mock('../../../src/components/elements/isochrone/isochrone-h3-load', () => ({
+vi.mock('../../../components/elements/isochrone/isochrone-h3-load', () => ({
   convertIsochroneToH3: (...args: unknown[]) => convertMock(...args),
 }));
 

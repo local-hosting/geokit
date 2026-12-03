@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { simplify, simplifyMeters } from '../../../src/utils/simplify';
-import { simplifyGeometry, simplifyGeometryMeters } from '../../../src/utils/simplify/geometry';
-import { simplifyPolygonRingToMaxPoints } from '../../../src/utils/simplify/polygon';
+import { simplify, simplifyMeters } from '../../../utils/simplify';
+import { simplifyGeometry, simplifyGeometryMeters } from '../../../utils/simplify/geometry';
+import { simplifyPolygonRingToMaxPoints } from '../../../utils/simplify/polygon';
 
 const samplePolygon = {
   type: 'Polygon' as const,

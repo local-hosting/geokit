@@ -1,6 +1,6 @@
 import maplibregl from 'maplibre-gl';
-import { BOUNDARY_LINE_GEOJSON_SOURCE_OPTIONS } from '../../src/ui/src/utils/geojson-source-options.ts';
-import { bboxToPolygonGeometry } from '../../src/core/src/utils/bounds/bbox-to-polygon.ts';
+import { BOUNDARY_LINE_GEOJSON_SOURCE_OPTIONS } from '../../src/ui/utils/geojson-source-options.ts';
+import { bboxToPolygonGeometry } from '../../src/core/utils/bounds/bbox-to-polygon.ts';
 
 /** @param {{ maptilerKey?: string, center?: [number, number], zoom?: number }} [options] */
 export function createMap(container, options = {}) {

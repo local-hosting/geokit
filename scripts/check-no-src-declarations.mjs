@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 const repoRoot = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 
 const SCAN_ROOTS = [
-  'src/core/src',
-  'src/ui/src',
+  'src/core',
+  'src/ui',
   'src/h3/src',
   'src/env/src',
   'src/service/src',

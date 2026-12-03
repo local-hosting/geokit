@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { easeInOutCubic, easeLinear } from '../../../src/utils/easing';
+import { easeInOutCubic, easeLinear } from '../../../utils/easing';
 
 describe('easing', () => {
   it('easeInOutCubic hits endpoints', () => {

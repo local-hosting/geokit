@@ -4,7 +4,7 @@ import {
   onGkMapsRestoredAfterViteHmr,
   restoreConnectedGkMapsAfterViteHmr,
   scheduleGkMapRestoreOnViteAfterUpdate,
-} from '../../../src/bootstrap/vite-gk-map-hmr';
+} from '../../../bootstrap/vite-gk-map-hmr';
 
 function makeRoot(maps: Array<{ connected: boolean; freeze?: () => Promise<void>; unfreeze?: () => Promise<boolean> }>) {
   const elements = maps.map((spec) => {

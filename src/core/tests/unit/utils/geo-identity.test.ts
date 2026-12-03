@@ -7,7 +7,7 @@ import {
   asMacroRegion,
   GKPoint,
   GKZip,
-} from '../../../src/utils/geo-identity';
+} from '../../../utils/geo-identity';
 
 describe('geo-identity', () => {
   it('normalizes DMA slugs', () => {

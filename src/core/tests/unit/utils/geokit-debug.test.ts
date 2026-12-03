@@ -21,7 +21,7 @@ vi.mock('@local-hosting/logger/browser', () => ({
   })),
 }));
 
-import { geokitDebug } from '../../../src/utils/geokit-debug';
+import { geokitDebug } from '../../../utils/geokit-debug';
 
 const FLAG = '__GEOKIT_DEBUG_TEST__';
 

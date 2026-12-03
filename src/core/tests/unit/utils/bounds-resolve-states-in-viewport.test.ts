@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resolveStatesInMapView } from '../../../src/utils/bounds/resolve-states-in-viewport';
+import { resolveStatesInMapView } from '../../../utils/bounds/resolve-states-in-viewport';
 
 describe('resolveStatesInMapView', () => {
   it('returns unique lowercase state codes from viewport samples', () => {

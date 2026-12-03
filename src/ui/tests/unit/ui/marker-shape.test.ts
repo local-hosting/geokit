@@ -7,7 +7,7 @@ import {
   sharedPointCircleBodyLayerIds,
   sharedPointCircleStackLayerIds,
   sharedPointRoundedRectBodyFilter,
-} from '../../../src/utils/markers/marker-shape';
+} from '../../../utils/markers/marker-shape';
 
 describe('markerBodyShapeFromProperties', () => {
   it('defaults to circle', () => {

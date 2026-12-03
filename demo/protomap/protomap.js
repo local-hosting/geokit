@@ -1,4 +1,4 @@
-import { configure } from '../../src/ui/src/providers/registry.ts';
+import { configure } from '../../src/ui/providers/registry.ts';
 import { setupMapsDemo } from '../shared/bootstrap-maps.js';
 import { cellToBoundary, cellToLatLng, gridDisk, latLngToCell } from 'h3-js';
 import { registerMapTilerPlugin } from '../../src/providers/maptiler/src/index.ts';

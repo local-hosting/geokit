@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   estimateTravelRadiusMeters,
   estimateTravelRadiusMiles,
-} from '../../../src/utils/logistics/travel-radius';
+} from '../../../utils/logistics/travel-radius';
 
 describe('travel-radius', () => {
   it('estimates driving radius in meters and miles', () => {

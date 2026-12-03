@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { bufferPoint } from '../../../src/utils/buffer/buffer-point';
-import { buffer, bufferLine, bufferPolygon } from '../../../src/utils/buffer/buffer-turf';
-import type { Polygon } from '../../../src/utils/types';
+import { bufferPoint } from '../../../utils/buffer/buffer-point';
+import { buffer, bufferLine, bufferPolygon } from '../../../utils/buffer/buffer-turf';
+import type { Polygon } from '../../../utils/types';
 
 describe('buffer', () => {
   describe('bufferPoint', () => {

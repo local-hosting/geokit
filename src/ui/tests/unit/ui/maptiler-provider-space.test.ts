@@ -1,7 +1,7 @@
 /** @vitest-environment happy-dom */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { MapTilerUIProvider } from '../../../src/providers/maptiler-provider';
+import { MapTilerUIProvider } from '../../../providers/maptiler-provider';
 
 describe('MapTilerUIProvider createMap space/halo', () => {
   beforeEach(() => {
