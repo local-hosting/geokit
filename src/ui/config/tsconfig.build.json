@@ -10,5 +10,28 @@
     "rootDir": "..",
     "declaration": true,
     "declarationMap": false
-  }
+  },
+  "include": [
+    "../*.ts",
+    "../adapters/**/*.ts",
+    "../bootstrap/**/*.ts",
+    "../components/**/*.ts",
+    "../config/geo-proxy.ts",
+    "../config/map-style.ts",
+    "../config/maptiler-dev-proxy.ts",
+    "../config/tile-cdn.ts",
+    "../debug/**/*.ts",
+    "../dev-proxy/**/*.ts",
+    "../elements-lite/**/*.ts",
+    "../geojson-loader/**/*.ts",
+    "../map-view-scope/**/*.ts",
+    "../providers/**/*.ts",
+    "../storage/**/*.ts",
+    "../utils/**/*.ts"
+  ],
+  "exclude": [
+    "../node_modules",
+    "../dist",
+    "../tests"
+  ]
 }
