@@ -60,6 +60,7 @@ describe('classifyMapInitFailure', () => {
 
 describe('mapUnavailableLogDetail', () => {
   it('keeps tech names in the log channel, not the UI channel', () => {
+    expect(mapUnavailableLogDetail('style-timeout')).toMatch(/15s/i)
     expect(mapUnavailableLogDetail('style-timeout')).toMatch(/MapTiler|WebGL/i)
     expect(mapUnavailableLogDetail('missing-provider')).toMatch(/MAPTILER_KEY|api-key/i)
     expect(mapUnavailableLogDetail('webgl')).toMatch(/WebGL/i)

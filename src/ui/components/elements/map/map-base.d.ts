@@ -62,8 +62,8 @@ export declare class MapBase extends BaseElement {
     protected _registeredForWebGLBudget: boolean;
     /** True after map has fired 'idle' (tiles painted). Used by map-collection for status. */
     hasPainted: boolean;
-    /** Polls isStyleLoaded when the MapLibre `load` event is slow; cleared on teardown/freeze. */
-    protected _styleLoadPollInterval: number | null;
+    /** Bounded fallback timeout for provider style-load events; cleared on teardown/freeze/load. */
+    protected _styleLoadFallbackTimeout: number | null;
     protected clearStyleLoadPoll(): void;
     constructor();
 }

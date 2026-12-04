@@ -45,6 +45,7 @@ import {
   delayForWebGLRelease,
   registerLiveMap,
   waitUntilCanCreateMap,
+  waitForMapStyleReady,
 } from './lifecycle/map-freeze';
 
 
@@ -672,46 +673,31 @@ export class MapConnectedInit extends MapBase {
         dispatchMapReady();
       } else {
         if (this.map) {
-          this.map.once('load', () => {
-            this.clearStyleLoadPoll();
-            dispatchMapReady();
-          });
-          // Fallback: if 'load' never fires but style has loaded (e.g. pool/managed timing), unblock placeholder
-          const fallbackMs = 500;
-          const fallbackMax = 10; // 5s total (style load or plain unavailable placeholder)
-          let fallbackCount = 0;
-          this.clearStyleLoadPoll();
-          this._styleLoadPollInterval = window.setInterval(() => {
-            if (shouldSilenceStyleLoadPoll({ hasMap: Boolean(this.map), isFrozen: this._isFrozen })) {
-              this.clearStyleLoadPoll();
-              return;
-            }
-            fallbackCount += 1;
-            const map = this.map as { isStyleLoaded?: () => boolean } | undefined;
-            if (typeof map?.isStyleLoaded === 'function' && map.isStyleLoaded()) {
+          void waitForMapStyleReady(this.map, 15000).then((ready) => {
+            if (ready) {
               this.clearStyleLoadPoll();
               dispatchMapReady();
               return;
             }
-            if (fallbackCount >= fallbackMax) {
+            if (shouldSilenceStyleLoadPoll({ hasMap: Boolean(this.map), isFrozen: this._isFrozen })) {
               this.clearStyleLoadPoll();
-              const kind = 'style-timeout' as const;
-              console.error(
-                '[gk-map]',
-                mapUnavailableLogDetail(kind),
-                { _isFrozen: this._isFrozen, check: fallbackCount },
-              );
-              mapEl(this).showPlaceholder(mapUnavailableMessage(kind));
-              this.isInitialized = false;
-              this.dispatchEvent(
-                new CustomEvent('gk-map-failed', {
-                  detail: { element: this, reason: kind },
-                  bubbles: true,
-                }),
-              );
               return;
             }
-          }, fallbackMs) as number;
+            const kind = 'style-timeout' as const;
+            console.error(
+              '[gk-map]',
+              mapUnavailableLogDetail(kind),
+              { _isFrozen: this._isFrozen, timeoutMs: 15000 },
+            );
+            mapEl(this).showPlaceholder(mapUnavailableMessage(kind));
+            this.isInitialized = false;
+            this.dispatchEvent(
+              new CustomEvent('gk-map-failed', {
+                detail: { element: this, reason: kind },
+                bubbles: true,
+              }),
+            );
+          });
         }
       }
     } catch (error) {

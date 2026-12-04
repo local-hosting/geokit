@@ -32,72 +32,47 @@ type MapLike = {
 };
 
 /**
- * Wait for map style to be loaded. Resolves after timeout if events don't fire.
+ * Wait for map style readiness through actual provider events.
+ * Returns true on style/load readiness and false on the bounded timeout.
  */
-export function whenStyleReady(map: MapLike | null, timeout: number = 2000): Promise<void> {
+export function waitForMapStyleReady(
+  map: MapLike | null,
+  timeout: number = 15000,
+): Promise<boolean> {
   if (!map) {
-    throw new Error('[gk-map] No map instance');
+    return Promise.resolve(false);
   }
 
   if (typeof map.isStyleLoaded === 'function') {
     if (map.isStyleLoaded()) {
-      return Promise.resolve();
+      return Promise.resolve(true);
     }
-    // Do not treat loaded() as equivalent — MapTiler can return loaded() while style is still loading.
-  } else if (typeof map.loaded === 'function' && map.loaded()) {
-    return Promise.resolve();
   }
 
   return new Promise((resolve) => {
-    const timeoutId = setTimeout(() => {
+    let settled = false;
+    const finish = (ready: boolean) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeoutId);
       map.off?.('style.load', handleStyleLoad);
       map.off?.('load', handleLoad);
-      resolve();
+      resolve(ready);
+    };
+    const handleStyleLoad = () => finish(true);
+    const handleLoad = () => finish(map.isStyleLoaded?.() !== false);
+    const timeoutId = setTimeout(() => {
+      finish(map.isStyleLoaded?.() === true);
     }, timeout);
-
-    const handleStyleLoad = () => {
-      clearTimeout(timeoutId);
-      map.off?.('load', handleLoad);
-      resolve();
-    };
-
-    const handleLoad = () => {
-      if (map.isStyleLoaded?.()) {
-        clearTimeout(timeoutId);
-        map.off?.('style.load', handleStyleLoad);
-        resolve();
-      }
-    };
 
     map.on?.('style.load', handleStyleLoad);
     map.on?.('load', handleLoad);
-
-    const isSurfaceAlive = () => {
-      const getContainer = (map as { getContainer?: () => HTMLElement | null }).getContainer;
-      if (typeof getContainer !== 'function') return true;
-      const container = getContainer.call(map);
-      return container != null && container.isConnected;
-    };
-
-    const checkReady = () => {
-      if (!isSurfaceAlive()) {
-        clearTimeout(timeoutId);
-        map.off?.('style.load', handleStyleLoad);
-        map.off?.('load', handleLoad);
-        resolve();
-        return;
-      }
-      if (map.isStyleLoaded?.()) {
-        clearTimeout(timeoutId);
-        map.off?.('style.load', handleStyleLoad);
-        map.off?.('load', handleLoad);
-        resolve();
-      } else {
-        requestAnimationFrame(checkReady);
-      }
-    };
-    requestAnimationFrame(checkReady);
   });
+}
+
+/** Backward-compatible void wrapper for existing UI callers. */
+export async function whenStyleReady(map: MapLike | null, timeout: number = 15000): Promise<void> {
+  await waitForMapStyleReady(map, timeout);
 }
 
 /**
