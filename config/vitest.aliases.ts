@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildWaystoneVitestAliases } from '../scripts/geokit-vitest-aliases.mjs';
+import { buildWaystoneVitestAliases } from '../scripts/waystone-vitest-aliases.mjs';
 
 const defaultRepoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
