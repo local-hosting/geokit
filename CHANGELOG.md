@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.4
+
+- Add README badges and the Waystone map banner to the repository and npm package so npm renders the images.
+
 ## 0.4.17
 
 - **Publish maptiler / mapbox / google provider dists** (same pattern as foursquare) and include them in the npm pack.
