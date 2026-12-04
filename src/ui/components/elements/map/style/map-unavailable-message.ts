@@ -45,7 +45,7 @@ export function mapUnavailableLogDetail(kind: MapUnavailableKind, detail?: strin
       case 'missing-provider':
         return 'No UI provider or api-key (set MAPTILER_KEY / provider on gk-map)'
       case 'style-timeout':
-        return 'Style never loaded after 5s (check MapTiler key, network, or WebGL limits)'
+        return 'Style never loaded after 15s (check map credentials, network, or WebGL limits)'
       case 'webgl':
         return 'WebGL context unavailable (budget / too many maps)'
       case 'generic':

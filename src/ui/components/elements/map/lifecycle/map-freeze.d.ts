@@ -13,8 +13,9 @@ type MapLike = {
     once?: (event: string, fn: () => void) => void;
 };
 /**
- * Wait for map style to be loaded. Resolves after timeout if events don't fire.
+ * Wait for map style readiness through provider events or a bounded timeout.
  */
+export declare function waitForMapStyleReady(map: MapLike | null, timeout?: number): Promise<boolean>;
 export declare function whenStyleReady(map: MapLike | null, timeout?: number): Promise<void>;
 /**
  * Wait for map to be fully ready (idle state).

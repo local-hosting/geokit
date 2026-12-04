@@ -185,13 +185,13 @@ export class MapBase extends BaseElement {
   /** True after map has fired 'idle' (tiles painted). Used by map-collection for status. */
   public hasPainted: boolean = false;
 
-  /** Polls isStyleLoaded when the MapLibre `load` event is slow; cleared on teardown/freeze. */
-  protected _styleLoadPollInterval: number | null = null;
+  /** Bounded fallback timeout for provider style-load events; cleared on teardown/freeze/load. */
+  protected _styleLoadFallbackTimeout: number | null = null;
 
   protected clearStyleLoadPoll(): void {
-    if (this._styleLoadPollInterval != null) {
-      window.clearInterval(this._styleLoadPollInterval);
-      this._styleLoadPollInterval = null;
+    if (this._styleLoadFallbackTimeout != null) {
+      window.clearTimeout(this._styleLoadFallbackTimeout);
+      this._styleLoadFallbackTimeout = null;
     }
   }
 
