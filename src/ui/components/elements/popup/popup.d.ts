@@ -12,9 +12,9 @@
  * PopupElement.showPointPopup(popup, map, lngLat, title, properties)
  */
 import { MapChildElement } from '../../map-child-element';
-import type { StyledPopupOptions, PointPopupProperties, PopupContentOptions } from '@local-hosting/geokit/core/types';
+import type { StyledPopupOptions, PointPopupProperties, PopupContentOptions } from '@local-hosting/waystone/core/types';
 import { fadeOutPopup as fadeOutPopupApi } from './popup-api';
-export type { PopupOptions, StyledPopupOptions, PointPopupProperties, PopupTag, PopupAction, PopupContentOptions, } from '@local-hosting/geokit/core/types';
+export type { PopupOptions, StyledPopupOptions, PointPopupProperties, PopupTag, PopupAction, PopupContentOptions, } from '@local-hosting/waystone/core/types';
 export declare class PopupElement extends MapChildElement {
     static observedAttributes: string[];
     private popupInstance;

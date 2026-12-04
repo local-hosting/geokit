@@ -1,4 +1,4 @@
-import type { MapLocalPersistScope } from '@local-hosting/geokit/core/contract/offline';
+import type { MapLocalPersistScope } from '@local-hosting/waystone/core/contract/offline';
 import { type Ref } from 'vue';
 import type { GkMapElement } from '../shared/types';
 export type UseGkMapLocalCameraOptions = {

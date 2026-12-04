@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Symlink this package as node_modules/@local-hosting/geokit so dist imports resolve
+ * Symlink this package as node_modules/@local-hosting/waystone so dist imports resolve
  * when running export-parity-fixtures or other core scripts from source.
  */
 import fs from "node:fs";
@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 
 const geokitRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const linkDir = path.join(geokitRoot, "node_modules", "@local-hosting");
-const linkPath = path.join(linkDir, "geokit");
+const linkPath = path.join(linkDir, "waystone");
 
 fs.mkdirSync(linkDir, { recursive: true });
 
@@ -26,4 +26,4 @@ try {
 
 fs.symlinkSync(geokitRoot, linkPath, "dir");
 
-console.log(`@local-hosting/geokit → ${geokitRoot}`);
+console.log(`@local-hosting/waystone → ${geokitRoot}`);

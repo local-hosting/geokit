@@ -3,13 +3,13 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "geokit/*": [
+      "waystone/*": [
         "../../src/core/*"
       ],
-      "@local-hosting/geokit/service": [
+      "@local-hosting/waystone/service": [
         "../../src/service/src/index.ts"
       ],
-      "@local-hosting/geokit/service/*": [
+      "@local-hosting/waystone/service/*": [
         "../../src/service/src/*"
       ]
     }

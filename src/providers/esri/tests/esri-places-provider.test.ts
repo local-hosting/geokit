@@ -5,7 +5,7 @@ import {
   normalizeEsriPlace,
 } from '../src/esri-places-service';
 
-describe('@local-hosting/geokit/esri', () => {
+describe('@local-hosting/waystone/esri', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });

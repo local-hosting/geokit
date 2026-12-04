@@ -11,11 +11,11 @@
  * Note: Behavioral/ratings API was deprecated by Foursquare - use placeSearch only
  */
 
-import { Service } from '@local-hosting/geokit/service';
-import { type ServiceConfig, type ServiceCapability, type PlaceSearchOptions, type PlaceSearchResult } from '@local-hosting/geokit/service/types';
-import { ProviderCache, buildPlaceSearchCacheKey } from '@local-hosting/geokit/service';
-import { RequestQueue } from '@local-hosting/geokit/service';
-import { requireAPIKey, fetchWithRetry } from '@local-hosting/geokit/service';
+import { Service } from '@local-hosting/waystone/service';
+import { type ServiceConfig, type ServiceCapability, type PlaceSearchOptions, type PlaceSearchResult } from '@local-hosting/waystone/service/types';
+import { ProviderCache, buildPlaceSearchCacheKey } from '@local-hosting/waystone/service';
+import { RequestQueue } from '@local-hosting/waystone/service';
+import { requireAPIKey, fetchWithRetry } from '@local-hosting/waystone/service';
 import {
   buildFoursquarePlacesSearchUrl,
   foursquarePlacesHeaders,

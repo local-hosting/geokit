@@ -1,5 +1,5 @@
 {
-  "name": "@local-hosting/geokit-formats",
+  "name": "@local-hosting/waystone-formats",
   "version": "0.1.0",
   "description": "Convert CSV and ZIP archives to GeoJSON (shapefile support via injected readers)",
   "license": "MPL-2.0",
@@ -18,7 +18,7 @@
     "build": "tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json"
   },
   "peerDependencies": {
-    "@local-hosting/geokit": ">=0.3.6",
+    "@local-hosting/waystone": ">=0.3.6",
     "h3-js": "^4.3.0"
   },
   "peerDependenciesMeta": {
@@ -38,7 +38,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/local-hosting/geokit.git"
+    "url": "git+https://github.com/local-hosting/waystone.git"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",

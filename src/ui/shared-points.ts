@@ -23,7 +23,7 @@ export {
   GKH3,
   GKDMA,
   GeoKind,
-} from '@local-hosting/geokit/crosswalk';
+} from '@local-hosting/waystone/crosswalk';
 
 export {
   POINT_DMA_PROPERTY,

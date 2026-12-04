@@ -6,11 +6,11 @@ import {
   createMapTilerDevTransformRequest,
   type MapTilerTransformRequest,
 } from './maptiler-dev-proxy';
-import { firstEnv, readRuntimeEnv } from '@local-hosting/geokit/env/primitives';
-import type { GeokitEnv } from '@local-hosting/geokit/env';
-import { MAP_STYLE_URL_KEYS, TILE_API_URL_KEYS, TILE_CDN_URL_KEYS } from '@local-hosting/geokit/env';
+import { firstEnv, readRuntimeEnv } from '@local-hosting/waystone/env/primitives';
+import type { WaystoneEnv } from '@local-hosting/waystone/env';
+import { MAP_STYLE_URL_KEYS, TILE_API_URL_KEYS, TILE_CDN_URL_KEYS } from '@local-hosting/waystone/env';
 
-export type TileCdnEnv = GeokitEnv;
+export type TileCdnEnv = WaystoneEnv;
 
 const DEFAULT_MAPTILER_API = 'https://api.maptiler.com/';
 const DEFAULT_MAPTILER_CDN = 'https://cdn.maptiler.com/';

@@ -1,5 +1,5 @@
 /** Trimmed string map — process.env, Vite import.meta.env, or injected test env. */
-export type GeokitEnv = Record<string, string | undefined>;
+export type WaystoneEnv = Record<string, string | undefined>;
 
 export const MAP_PROVIDER_KEYS = ['GEOKIT_MAP_PROVIDER', 'MAP_PROVIDER'] as const;
 
@@ -63,7 +63,7 @@ export type EnvAliasGroup = {
 };
 
 /** Mirror keys across legacy names so one configured value satisfies all readers. */
-export const GEOKIT_ENV_ALIAS_GROUPS: EnvAliasGroup[] = [
+export const WAYSTONE_ENV_ALIAS_GROUPS: EnvAliasGroup[] = [
   {
     sources: [...MAP_GENERIC_API_KEY_KEYS, ...MAPTILER_KEY_KEYS],
     targets: ['MAPTILER_KEY', 'GEOKIT_MAP_API_KEY', 'GEOKIT_MAPTILER_KEY'],

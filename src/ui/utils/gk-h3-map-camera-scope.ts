@@ -5,17 +5,17 @@ export {
   panLockH3CellFromMapCamera,
   type MapCameraScopeH3Cells,
   type MapCameraScopeViewport,
-} from '@local-hosting/geokit/h3/map-camera-scope-cells';
+} from '@local-hosting/waystone/h3/map-camera-scope-cells';
 
 export {
   resolveMapScopeHoverH3Cell,
   resolveMapScopeHoverH3Cells,
   resolveMapScopeHoverOuterFromInner,
   type MapScopeHoverH3Cells,
-} from '@local-hosting/geokit/h3/map-scope-hover-h3-cells';
+} from '@local-hosting/waystone/h3/map-scope-hover-h3-cells';
 
 export {
   h3CellAtMapCameraCenter,
   h3CellsFillingMapViewport,
   type MapViewportSizePx,
-} from '@local-hosting/geokit/h3/map-viewport-h3';
+} from '@local-hosting/waystone/h3/map-viewport-h3';

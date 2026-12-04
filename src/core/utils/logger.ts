@@ -7,7 +7,7 @@
 
 import { createBrowserLogger } from '@local-hosting/logger/browser';
 import type { PBLogger } from '@local-hosting/logger';
-import { GEOKIT_LOG_THEME } from './geokit-log-theme';
+import { WAYSTONE_LOG_THEME } from './waystone-log-theme';
 
 export interface LoggerOptions {
   windowFlag?: string;
@@ -32,7 +32,7 @@ const GEOKIT_TAG_PREFIX = /^\[(?:gk-[^\]]+|layer-styles)\]\s*/;
 
 const DEFAULT_MODULE = 'gk-core';
 
-const rootPb = createBrowserLogger('geokit', { theme: GEOKIT_LOG_THEME });
+const rootPb = createBrowserLogger('geokit', { theme: WAYSTONE_LOG_THEME });
 const pbByModule = new Map<string, PBLogger>();
 
 function moduleNameForScope(scope: string | undefined): string {
@@ -60,7 +60,7 @@ function resolveEmitTarget(
   if (legacy) {
     return { pb: pbForModule(legacy.module), text: legacy.text };
   }
-  return { pb: defaultPb, text: formatGeokitMessage(scope, message) };
+  return { pb: defaultPb, text: formatWaystoneMessage(scope, message) };
 }
 
 function pbForModule(module: string): PBLogger {
@@ -78,7 +78,7 @@ export function geokitTag(scope: string): string {
 }
 
 /** Strip a legacy `[gk-*]` prefix from `msg`; scope tag comes from @local-hosting/logger `module`. */
-export function formatGeokitMessage(scope: string | undefined, message: string): string {
+export function formatWaystoneMessage(scope: string | undefined, message: string): string {
   void scope;
   return message.replace(GEOKIT_TAG_PREFIX, '');
 }

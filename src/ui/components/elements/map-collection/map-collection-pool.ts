@@ -6,10 +6,10 @@
  */
 
 import { type MapElement } from '../map/map';
-import { geokitDebug } from '@local-hosting/geokit/core';
+import { waystoneDebug } from '@local-hosting/waystone/core';
 import { debug } from '../../../utils/logger';
 
-const mapCollectionLog = geokitDebug('map-collection');
+const mapCollectionLog = waystoneDebug('map-collection');
 import { getProviderConfig } from '../../../providers/registry';
 import {
   delayForWebGLRelease,

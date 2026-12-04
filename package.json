@@ -1,12 +1,12 @@
 {
-  "name": "@local-hosting/geokit",
-  "version": "0.4.19",
+  "name": "@local-hosting/waystone",
+  "version": "0.5.0",
   "description": "Geospatial SDK for map hosts and place search",
   "license": "MPL-2.0",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/local-hosting/geokit.git"
+    "url": "git+https://github.com/local-hosting/waystone.git"
   },
   "publishConfig": {
     "access": "public",
@@ -31,9 +31,9 @@
   "scripts": {
     "verify:toolchain": "node scripts/verify-toolchain.mjs",
     "clean": "node scripts/clean-dist.mjs",
-    "build": "node scripts/run-geokit-build.mjs full",
-    "build:consumer": "node scripts/run-geokit-build.mjs consumer",
-    "build:spatial": "node scripts/run-geokit-build.mjs spatial",
+    "build": "node scripts/run-waystone-build.mjs full",
+    "build:consumer": "node scripts/run-waystone-build.mjs consumer",
+    "build:spatial": "node scripts/run-waystone-build.mjs spatial",
     "build:fix-dist-esm-imports": "node scripts/fix-dist-esm-relative-imports.mjs",
     "build:rewrite-dist-imports": "node scripts/rewrite-dist-package-imports.mjs",
     "build:postprocess-dist": "node scripts/fix-dist-esm-relative-imports.mjs && node scripts/rewrite-dist-package-imports.mjs && node scripts/check-dist-self-imports.mjs",
@@ -83,7 +83,7 @@
     "validate:exports": "node scripts/validate-package-exports.mjs && node scripts/tests/consumer-export-surface.smoke.mjs && node scripts/tests/parity-swift-fixture-path.smoke.mjs",
     "validate:exports:publish": "node scripts/validate-package-exports.mjs && node scripts/tests/consumer-export-surface.smoke.mjs && node scripts/tests/strip-publish-exports.smoke.mjs && node scripts/tests/cjs-import-meta-stub.smoke.mjs",
     "prepublishOnly": "yarn prepare:publish",
-    "generate:tsconfig-paths": "node scripts/generate-geokit-tsconfig-paths.mjs",
+    "generate:tsconfig-paths": "node scripts/generate-waystone-tsconfig-paths.mjs",
     "generate:dev-config": "node scripts/generate-dev-config.mjs",
     "build:core:bundle": "node src/core/scripts/check-build-tsconfig.mjs && cd src/core && tsup --config config/tsup.config.js && node ../../scripts/check-no-src-declarations.mjs",
     "build:core:types": "cd src/core && NODE_OPTIONS='--max-old-space-size=4096' tsc -p config/tsconfig.build.json",

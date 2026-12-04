@@ -4,16 +4,16 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const imports = JSON.parse(readFileSync(join(repoRoot, 'config/tsconfig.geokit-imports.json'), 'utf8'));
+const imports = JSON.parse(readFileSync(join(repoRoot, 'config/tsconfig.waystone-imports.json'), 'utf8'));
 
 const uiSelfPaths = {
-  '@local-hosting/geokit/ui': ['src/ui/index.ts'],
-  '@local-hosting/geokit/ui/*': ['src/ui/*'],
+  '@local-hosting/waystone/ui': ['src/ui/index.ts'],
+  '@local-hosting/waystone/ui/*': ['src/ui/*'],
 };
 
 const importPaths = { ...(imports.compilerOptions?.paths ?? {}) };
 for (const key of Object.keys(importPaths)) {
-  if (key === '@local-hosting/geokit/ui' || key.startsWith('@local-hosting/geokit/ui/')) {
+  if (key === '@local-hosting/waystone/ui' || key.startsWith('@local-hosting/waystone/ui/')) {
     delete importPaths[key];
   }
 }

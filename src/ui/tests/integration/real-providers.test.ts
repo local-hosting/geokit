@@ -20,8 +20,8 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { MapTilerUIProvider } from '../../providers/maptiler-provider';
 import { MapboxUIProvider } from '../../providers/mapbox-provider';
-import { MapboxService } from '@local-hosting/geokit/mapbox';
-import type { IsochroneOptions } from '@local-hosting/geokit/service/types';
+import { MapboxService } from '@local-hosting/waystone/mapbox';
+import type { IsochroneOptions } from '@local-hosting/waystone/service/types';
 
 // Load API keys from environment
 // In browser tests, use import.meta.env; in node/jsdom, use process.env

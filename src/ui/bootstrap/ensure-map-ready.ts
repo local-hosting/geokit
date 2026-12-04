@@ -85,7 +85,7 @@ export function prefetchMapTilerSdk(apiKey?: string): Promise<MapTilerSdkModule>
 async function initMapboxProvider(accessToken?: string, maptilerApiKey?: string): Promise<void> {
   try {
     const { ensureCapabilityRoutersReady } = await import(
-      '@local-hosting/geokit/service/builtins'
+      '@local-hosting/waystone/service/builtins'
     );
     await ensureCapabilityRoutersReady({
       mapboxAccessToken: accessToken,

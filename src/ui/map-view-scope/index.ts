@@ -17,10 +17,10 @@ export {
   resolveMapScopeHoverH3Cells,
   resolveMapScopeHoverOuterFromInner,
   type MapScopeHoverH3Cells,
-} from '@local-hosting/geokit/h3/map-scope-hover-h3-cells';
+} from '@local-hosting/waystone/h3/map-scope-hover-h3-cells';
 export {
   MAP_VIEW_SCOPE_CONTROL_ACTIONS,
   mapViewScopeControlActionsJson,
   type MapViewScopeControlAction,
 } from './map-view-scope-control-actions';
-export { readMapViewportSizePx } from '@local-hosting/geokit/h3/h3-pan-lock-resolution-containing-viewport';
+export { readMapViewportSizePx } from '@local-hosting/waystone/h3/h3-pan-lock-resolution-containing-viewport';

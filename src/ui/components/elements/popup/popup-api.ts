@@ -9,7 +9,7 @@ import type {
   StyledPopupOptions,
   PointPopupProperties,
   PopupContentOptions,
-} from '@local-hosting/geokit/core/types';
+} from '@local-hosting/waystone/core/types';
 import { injectPopupStyles } from './popup-styles';
 import {
   takePopupCloseReason,

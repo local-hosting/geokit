@@ -1,7 +1,7 @@
 {
   "extends": [
     "../tsconfig.json",
-    "../../../config/tsconfig.geokit-imports.json"
+    "../../../config/tsconfig.waystone-imports.json"
   ],
   "compilerOptions": {
     "noEmit": false,

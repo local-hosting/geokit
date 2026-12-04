@@ -1,12 +1,12 @@
 /**
  * OpenStreetMap place search via Overpass API.
  *
- * Reference implementation for @local-hosting/geokit/osm.
+ * Reference implementation for @local-hosting/waystone/osm.
  */
 
-import { Service } from '@local-hosting/geokit/service';
-import { type ServiceConfig, type ServiceCapability, type PlaceSearchOptions, type PlaceSearchResult } from '@local-hosting/geokit/service/types';
-import { fetchWithRetry } from '@local-hosting/geokit/service';
+import { Service } from '@local-hosting/waystone/service';
+import { type ServiceConfig, type ServiceCapability, type PlaceSearchOptions, type PlaceSearchResult } from '@local-hosting/waystone/service/types';
+import { fetchWithRetry } from '@local-hosting/waystone/service';
 
 const DEFAULT_OVERPASS_URL = 'https://overpass-api.de/api/interpreter';
 

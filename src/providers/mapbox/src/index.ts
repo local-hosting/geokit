@@ -1,5 +1,5 @@
-import { createKeyedPluginRegistrar, type GeokitServicePlugin } from '@local-hosting/geokit/service/plugin';
-import { resolveRoutingAccessToken } from '@local-hosting/geokit/env/service-keys';
+import { createKeyedPluginRegistrar, type GeokitServicePlugin } from '@local-hosting/waystone/service/plugin';
+import { resolveRoutingAccessToken } from '@local-hosting/waystone/env/service-keys';
 import { MapboxService } from './mapbox-service';
 
 export const mapboxPlugin: GeokitServicePlugin = {

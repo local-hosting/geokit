@@ -1,4 +1,4 @@
-import type { MapRuntime } from '@local-hosting/geokit/core/map-runtime';
+import type { MapRuntime } from '@local-hosting/waystone/core/map-runtime';
 import type { BaseUIProvider, MapInstance, MapOptions, UIProviderConfig } from './providers/types';
 export type MountGeokitMapOptions = {
     runtime: MapRuntime;

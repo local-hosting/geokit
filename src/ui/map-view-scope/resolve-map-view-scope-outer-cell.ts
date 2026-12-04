@@ -1,5 +1,5 @@
-import type { MapCameraScopeViewport } from '@local-hosting/geokit/h3/map-camera-scope-cells';
-import type { MapViewportSizePx } from '@local-hosting/geokit/h3/map-viewport-h3';
+import type { MapCameraScopeViewport } from '@local-hosting/waystone/h3/map-camera-scope-cells';
+import type { MapViewportSizePx } from '@local-hosting/waystone/h3/map-viewport-h3';
 
 import { viewScopeCells } from './resolve-map-view-scope-cells';
 

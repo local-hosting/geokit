@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   publish:
-    name: publish @local-hosting/geokit to npmjs
+    name: publish @local-hosting/waystone to npmjs
     runs-on: ubuntu-latest
     env:
       NODE_OPTIONS: --max-old-space-size=4096

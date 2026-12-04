@@ -1,6 +1,6 @@
-# GitHub Packages visibility (`@local-hosting/geokit`)
+# GitHub Packages visibility (`@local-hosting/waystone`)
 
-**Status (2026-11):** **`@local-hosting/geokit` `latest` on [npmjs](https://www.npmjs.com/package/@local-hosting/geokit)** is the primary consumer install; see [npm-publish.md](./npm-publish.md). GitHub Packages may still publish via `scripts/publish-packages.sh` — verify with `gh api /orgs/local-hosting/packages/npm/geokit --jq .visibility`.
+**Status (2026-11):** **`@local-hosting/waystone` `latest` on [npmjs](https://www.npmjs.com/package/@local-hosting/waystone)** is the primary consumer install; see [npm-publish.md](./npm-publish.md). GitHub Packages may still publish via `scripts/publish-packages.sh` — verify with `gh api /orgs/local-hosting/packages/npm/geokit --jq .visibility`.
 
 Consumers still set `NODE_AUTH_TOKEN` (`read:packages`) for Yarn/npm against `npm.pkg.github.com` — same as other GitHub Packages scopes, even when the package is public.
 
@@ -13,7 +13,7 @@ For **organization** npm packages, GitHub gates per-package visibility on **org-
 That is separate from:
 
 - **`publishConfig.access: public`** (npm scoped publish mode — already set in this repo)
-- **Repository visibility** ([`local-hosting/geokit`](https://github.com/local-hosting/geokit) is a public repo)
+- **Repository visibility** ([`local-hosting/geokit`](https://github.com/local-hosting/waystone) is a public repo)
 
 ## Fix (org setting, one time)
 
@@ -37,7 +37,7 @@ GitHub Packages under `@local-hosting` cannot be marked **public** in the regist
 
 | Approach | Tradeoff |
 | --- | --- |
-| **Publish to [npmjs.com](https://www.npmjs.com)** (public `@local-hosting/geokit` or unscoped name) | Second registry; need npm org/token CI |
+| **Publish to [npmjs.com](https://www.npmjs.com)** (public `@local-hosting/waystone` or unscoped name) | Second registry; need npm org/token CI |
 | **`@local-hosting/logger` on npmjs** | Public install; geokit resolves logger from registry.npmjs.org |
 | **Keep GH Packages “private” badge** | Linked **public** repo still grants read to anyone with repo access + `read:packages` PAT; not discoverable as a public package |
 

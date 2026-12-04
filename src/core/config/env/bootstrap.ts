@@ -1,2 +1,2 @@
-/** @deprecated Import from `@local-hosting/geokit/env/bootstrap` instead. */
-export { applyLoadedEnvToProcess, bootstrapGeokitMcpEnv, loadGeokitProcessEnv } from '@local-hosting/geokit/env/bootstrap';
+/** @deprecated Import from `@local-hosting/waystone/env/bootstrap` instead. */
+export { applyLoadedEnvToProcess, bootstrapWaystoneMcpEnv, loadWaystoneProcessEnv } from '@local-hosting/waystone/env/bootstrap';

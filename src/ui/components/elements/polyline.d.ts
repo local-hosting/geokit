@@ -7,7 +7,7 @@
  * <gk-polyline points="[[40.7,-74],[40.8,-74],[40.8,-73.9]]" color="#ff0000" width="3"></gk-polyline>
  */
 import { MapChildElement } from '../map-child-element';
-import type { Bounds } from '@local-hosting/geokit/core/types';
+import type { Bounds } from '@local-hosting/waystone/core/types';
 export interface PolylineOptions {
     points: number[][];
     color?: string;

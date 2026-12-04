@@ -5,7 +5,7 @@ import {
   normalizeHereDiscoverItem,
 } from '../src/here-places-service';
 
-describe('@local-hosting/geokit/here', () => {
+describe('@local-hosting/waystone/here', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });

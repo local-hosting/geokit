@@ -1,9 +1,9 @@
-export type { GeokitEnv, EnvAliasGroup } from './types/env';
+export type { WaystoneEnv, EnvAliasGroup } from './types/env';
 export type { MapStaticProviderId, MapUiProviderId } from './types/map-provider';
 export {
   FOURSQUARE_KEY_KEYS,
   GOOGLE_PLACES_KEY_KEYS,
-  GEOKIT_ENV_ALIAS_GROUPS,
+  WAYSTONE_ENV_ALIAS_GROUPS,
   MAPBOX_KEY_KEYS,
   PROTOMAPS_KEY_KEYS,
   MAP_GENERIC_API_KEY_KEYS,
@@ -29,7 +29,7 @@ export {
   writeEnvKeys,
 } from './primitives';
 
-export { applyGeokitEnvAliases } from './aliases';
+export { applyWaystoneEnvAliases } from './aliases';
 
 export {
   resolveDedicatedMapKeysFromEnv,

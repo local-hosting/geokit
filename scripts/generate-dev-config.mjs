@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const scriptsDir = dirname(fileURLToPath(import.meta.url));
 
 for (const script of [
-  'generate-geokit-tsconfig-paths.mjs',
+  'generate-waystone-tsconfig-paths.mjs',
   'generate-pre-ui-tsconfig-paths.mjs',
   'generate-ui-tsconfig-paths.mjs',
 ]) {

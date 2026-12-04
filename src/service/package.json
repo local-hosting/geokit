@@ -1,5 +1,5 @@
 {
-  "name": "@local-hosting/geokit-service",
+  "name": "@local-hosting/waystone-service",
   "version": "0.1.0",
   "description": "Geokit service registry, routing, and shared HTTP utilities",
   "license": "MPL-2.0",
@@ -57,30 +57,30 @@
     "build": "tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json"
   },
   "peerDependencies": {
-    "@local-hosting/geokit-core": ">=0.2.33",
-    "@local-hosting/geokit-foursquare": ">=0.1.0",
-    "@local-hosting/geokit-google": ">=0.1.0",
-    "@local-hosting/geokit-mapbox": ">=0.1.0",
-    "@local-hosting/geokit-maptiler": ">=0.1.0",
-    "@local-hosting/geokit-osm": ">=0.1.0"
+    "@local-hosting/waystone-core": ">=0.2.33",
+    "@local-hosting/waystone-foursquare": ">=0.1.0",
+    "@local-hosting/waystone-google": ">=0.1.0",
+    "@local-hosting/waystone-mapbox": ">=0.1.0",
+    "@local-hosting/waystone-maptiler": ">=0.1.0",
+    "@local-hosting/waystone-osm": ">=0.1.0"
   },
   "peerDependenciesMeta": {
-    "@local-hosting/geokit-core": {
+    "@local-hosting/waystone-core": {
       "optional": false
     },
-    "@local-hosting/geokit-foursquare": {
+    "@local-hosting/waystone-foursquare": {
       "optional": true
     },
-    "@local-hosting/geokit-google": {
+    "@local-hosting/waystone-google": {
       "optional": true
     },
-    "@local-hosting/geokit-mapbox": {
+    "@local-hosting/waystone-mapbox": {
       "optional": true
     },
-    "@local-hosting/geokit-maptiler": {
+    "@local-hosting/waystone-maptiler": {
       "optional": true
     },
-    "@local-hosting/geokit-osm": {
+    "@local-hosting/waystone-osm": {
       "optional": true
     }
   },
@@ -90,6 +90,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/local-hosting/geokit.git"
+    "url": "git+https://github.com/local-hosting/waystone.git"
   }
 }

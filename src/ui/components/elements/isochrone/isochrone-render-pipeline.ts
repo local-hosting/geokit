@@ -1,4 +1,4 @@
-import { smoothFeatureCollection } from '@local-hosting/geokit/core';
+import { smoothFeatureCollection } from '@local-hosting/waystone/core';
 import { convertIsochroneToH3 } from './isochrone-h3-load';
 
 export type PrepareIsochroneDisplayDataInput = {

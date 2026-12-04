@@ -14,7 +14,7 @@ export type {
   Geometry,
   Feature,
   FeatureCollection
-} from '@local-hosting/geokit/core'
+} from '@local-hosting/waystone/core'
 
 // Export geodrop-specific types
 export type {

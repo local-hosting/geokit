@@ -1,2 +1,2 @@
-/** @deprecated Import from `@local-hosting/geokit/env` instead. */
-export { applyGeokitEnvAliases } from '@local-hosting/geokit/env';
+/** @deprecated Import from `@local-hosting/waystone/env` instead. */
+export { applyWaystoneEnvAliases } from '@local-hosting/waystone/env';

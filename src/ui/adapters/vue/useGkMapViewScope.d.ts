@@ -1,6 +1,6 @@
 import { type ComputedRef, type Ref, type ShallowRef } from 'vue';
-import type { MapCameraScopeViewport } from '@local-hosting/geokit/h3/map-camera-scope-cells';
-import type { MapViewportSizePx } from '@local-hosting/geokit/h3/map-viewport-h3';
+import type { MapCameraScopeViewport } from '@local-hosting/waystone/h3/map-camera-scope-cells';
+import type { MapViewportSizePx } from '@local-hosting/waystone/h3/map-viewport-h3';
 import type { ViewScopeCells } from '../../map-view-scope/resolve-map-view-scope-cells';
 export type UseGkMapViewScopeOptions = {
     gkMapEl: Ref<HTMLElement | null>;

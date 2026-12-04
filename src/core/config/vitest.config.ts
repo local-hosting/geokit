@@ -2,7 +2,7 @@ import { defineConfig } from 'vitest/config';
 import dotenv from 'dotenv';
 import path from 'path';
 import { existsSync } from 'fs';
-import { loadGeokitVitestAliases, vitestAliasEntries } from '../../../config/vitest.aliases.js';
+import { loadWaystoneVitestAliases, vitestAliasEntries } from '../../../config/vitest.aliases.js';
 
 const envPath = path.resolve(__dirname, '..', '.env');
 if (existsSync(envPath)) {
@@ -13,7 +13,7 @@ const geokitRoot = path.resolve(__dirname, '..');
 
 export default defineConfig({
   resolve: {
-    alias: vitestAliasEntries(loadGeokitVitestAliases()),
+    alias: vitestAliasEntries(loadWaystoneVitestAliases()),
   },
   test: {
     globals: true,
