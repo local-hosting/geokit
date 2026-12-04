@@ -29,6 +29,7 @@ const ALLOWED_REPO_DOCS = new Set([
   'src/ui/README.md',
   'src/core/utils/README.md',
 ]);
+const ALLOWED_README_ASSETS = /^docs\/(?:assets\/[^/]+|badges\/[^/]+\.svg)$/;
 
 function main() {
   const result = spawnSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], {
@@ -70,6 +71,9 @@ function main() {
       continue;
     }
     if (ALLOWED_REPO_DOCS.has(normalized)) {
+      continue;
+    }
+    if (ALLOWED_README_ASSETS.test(normalized)) {
       continue;
     }
     if (FORBIDDEN.some((re) => re.test(normalized))) {

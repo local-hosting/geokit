@@ -43,14 +43,9 @@ export function waitForMapStyleReady(
     return Promise.resolve(false);
   }
 
-  if (typeof map.isStyleLoaded === 'function') {
-    if (map.isStyleLoaded()) {
-      return Promise.resolve(true);
-    }
-  }
-
   return new Promise((resolve) => {
     let settled = false;
+    let timeoutId: ReturnType<typeof setTimeout>;
     const finish = (ready: boolean) => {
       if (settled) return;
       settled = true;
@@ -60,13 +55,25 @@ export function waitForMapStyleReady(
       resolve(ready);
     };
     const handleStyleLoad = () => finish(true);
-    const handleLoad = () => finish(map.isStyleLoaded?.() !== false);
-    const timeoutId = setTimeout(() => {
-      finish(map.isStyleLoaded?.() === true);
-    }, timeout);
+    const handleLoad = () => finish(true);
 
     map.on?.('style.load', handleStyleLoad);
     map.on?.('load', handleLoad);
+
+    timeoutId = setTimeout(() => {
+      finish(false);
+    }, timeout);
+
+    if (typeof map.getStyle === 'function') {
+      try {
+        const style = map.getStyle();
+        if (style && typeof style === 'object' && 'version' in style) {
+          finish(true);
+        }
+      } catch {
+        // The style is still being initialized; provider events will settle it.
+      }
+    }
   });
 }
 

@@ -8,7 +8,7 @@ on:
   pull_request:
 
 permissions:
-  contents: read
+  contents: write
   packages: read
 
 env:
@@ -28,7 +28,7 @@ jobs:
         run: |
           set -euo pipefail
           parent="$(dirname "${GITHUB_WORKSPACE}")"
-          git clone --depth 1 https://github.com/local-hosting/geokit-swift.git "${parent}/geokit-swift"
+          git clone --depth 1 https://github.com/local-hosting/waystone-swift.git "${parent}/geokit-swift"
 
       - run: yarn install --immutable
         env:
@@ -37,3 +37,12 @@ jobs:
       - run: yarn build
       - run: yarn check:parity-fixtures
       - run: yarn check
+      - name: Refresh README badges
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          yarn badges
+          git add docs/badges README.md
+          git diff --cached --quiet || git commit -m "chore(docs): refresh README badges"
+          git push
