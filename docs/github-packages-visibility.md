@@ -13,7 +13,7 @@ For **organization** npm packages, GitHub gates per-package visibility on **org-
 That is separate from:
 
 - **`publishConfig.access: public`** (npm scoped publish mode — already set in this repo)
-- **Repository visibility** ([`local-hosting/geokit`](https://github.com/local-hosting/waystone) is a public repo)
+- **Repository visibility** ([`local-hosting/waystone`](https://github.com/local-hosting/waystone) is a public repo)
 
 ## Fix (org setting, one time)
 

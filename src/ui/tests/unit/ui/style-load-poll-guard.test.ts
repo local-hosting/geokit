@@ -17,24 +17,30 @@ describe('shouldSilenceStyleLoadPoll', () => {
 });
 
 describe('waitForMapStyleReady', () => {
-  it('uses style.load events instead of polling', async () => {
+  it('uses style.load events instead of polling or isStyleLoaded', async () => {
     const handlers = new Map<string, () => void>();
+    let styleLoadedChecks = 0;
     const map = {
-      isStyleLoaded: () => false,
+      isStyleLoaded: () => {
+        styleLoadedChecks += 1;
+        return false;
+      },
       on: (event: string, handler: () => void) => handlers.set(event, handler),
       off: (event: string, handler: () => void) => {
         if (handlers.get(event) === handler) handlers.delete(event);
       },
+      getStyle: () => null,
     };
 
     const ready = waitForMapStyleReady(map, 100);
     handlers.get('style.load')?.();
     await expect(ready).resolves.toBe(true);
+    expect(styleLoadedChecks).toBe(0);
   });
 
-  it('returns immediately when style is already loaded', async () => {
+  it('returns immediately from an already-present style object', async () => {
     await expect(waitForMapStyleReady({
-      isStyleLoaded: () => true,
+      getStyle: () => ({ version: 8 }),
     }, 100)).resolves.toBe(true);
   });
 

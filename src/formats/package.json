@@ -18,7 +18,7 @@
     "build": "tsup --config config/tsup.config.js && tsc -p config/tsconfig.build.json"
   },
   "peerDependencies": {
-    "@local-hosting/waystone": ">=0.3.6",
+    "@local-hosting/waystone": "^0.5.0",
     "h3-js": "^4.3.0"
   },
   "peerDependenciesMeta": {
